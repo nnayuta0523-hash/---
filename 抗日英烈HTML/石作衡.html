@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石作衡 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>石作衡</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1905 - 1941</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <img src="../images/石作衡.png" alt="英烈照片">
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1905年 - 1941年</span></div><div class="info-item"><strong>籍贯</strong><span>山西省浑源县人</span></div><div class="info-item"><strong>职务</strong><span>九旅参谋长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>石作衡(1905—1941)，山西省浑源县人，自幼勤奋好学，在1921年考入山西陆军学兵团，后又入北方军校。在学习期间，石作衡怀着富国强兵、救国救民的爱国主义愿望，努力学习，刻苦钻研军事学术。毕业以后，石作衡分到第九师第十五旅。由于他为人禀性正直，办事认真负责，后晋升为本旅特务连中尉排长。</p>
+                    <p>1931年日寇侵占东北后，1933年又向华北进攻，石作衡奉命率部出师参加长城抗战，并晋升第二十七旅四三三团一营营长。1937年抗日战争全面爆发后，石作衡因战功升任第二。九旅参谋长，1938年秋又调任第八旅代理旅长，1939年初升任旅长，1940年秋因战功卓越晋升为第四十三军第七十师少将师长。</p>
+                    <p>1941年在中条山战役中，石作衡率第七十师在山西垣曲的天盘山、望仙庄一带与日军血战，重创日军。1941年9月，石作衡率部在绛县的丁家洼阻击大举进攻的日寇。9月6日第七十师陷入日军重围，石作衡在率部突围时，不幸中弹，壮烈殉国。</p>
+                    <p>个人简介</p>
+                    <p>石作衡(1905—1941)，山西省浑源县泉头村人。</p>
+                    <p>石作衡自幼勤奋好学，在本县高小毕业后，于一九二一年考入山西陆军学兵团，后又入北方陆军军官学校、中央军校高教班第四期。在学习期间，他怀着富国强兵，救国救民的爱国主义愿望，努力学习，刻苦钻研军事学术。</p>
+                    <p>毕业以后，石作衡分到第九师第十五旅。由于他为人禀性正直，办事认真负责，后晋升为本旅特务连中尉排长。</p>
+                    <p>1931年日寇侵占中国东北后，1933年又向华北进攻，石作衡奉命率部出师参加长城抗战，并晋升第二十七旅四三三团一营营长。</p>
+                    <p>1937年抗日战争全面爆发后，石作衡因战功升任第二。九旅参谋长，1938年秋又调任第八旅代理旅长，</p>
+                    <p>1939年初升任旅长，1940年秋因战功卓越晋升为第四十三军第七十师少将师长。</p>
+                    <p>1941年在中条山战役中，石作衡率第七十师在山西垣曲的天盘山、望仙庄一带与日军血战，重创日军。1941年9月，石作衡率部在绛县的丁家洼阻击大举进攻的日军。9月6日第七十师陷入日军重围，石作衡在率部突围时，不幸中弹，壮烈殉国，时年36岁。</p>
+                    <p>屡挫日军</p>
+                    <p>百战名将</p>
+                    <p>一九二七年底，阎锡山率晋军参加北伐，讨伐奉系军阀张作霖。石作衡率部参加了北伐军的战斗行列，在蔚县西河营及繁峙县分水岭诸战役中作战勇敢，屡挫敌锋。</p>
+                    <p>一九二八年，晋军进入平、津地区，石作衡升任本旅第三十八团八连连长。他善于带兵，赏罚分明，部队训练颇有成效，深受师长李生达将军的赏。</p>
+                    <p>一九三三年，日寇侵占东北后，仍野心不死，将魔爪继续伸向华北，</p>
+                    <p>1933年2月，日寇又南下进犯中国热河，进攻我长城一线军队，我奋起反抗，开始了著名的长城抗战，重创日军。石作衡因也奉令率部出师古北口，率部抗击日寇有功，被晋升为第二十七旅第四三三团一营营长。同时，他苦读兵书，带头训练部队，随时准备为国家效命疆场。</p>
+                    <p>1934年夏，石作衡奉命赴南京高级军校进修学习。</p>
+                    <p>一九三七年夏，日寇发动了大规模的侵华战争，在民族生死存亡的关头，全国各党派、各团体、各民族人民都团结在抗日民族统一战线的旗帜下，奋起反抗日本帝国主义的侵略，阎锡山将军也命令晋军投入全面的抗日战争，保家卫国，消灭入侵的日本强盗。石作衡营曾参加南口、大同、平型关、忻口诸战役，他每战必身先士卒，奋勇杀敌。</p>
+                    <p>救援南口</p>
+                    <p>山西境内地势雄固，易守难攻，是华北的天然堡垒，自此东进可以控制河北，南下可以逐鹿中原。中国军队固守山西，可以从侧背威胁日军，并牵制其进一步南下进攻。日军为解除侧背之忧，调集主力第二十师团全部，第五师团、第十师团各一部，配合酒井旅团沿平绥线，向退守神池、雁门关内长城一线的中国守军发起猛攻。当时，中国军队奉命于山西各地纵深疏散配置，多线设防，节节阻击，以迟滞、消耗日军。中国守军前敌总指挥汤恩伯率第七集团军防守晋北南口正面阵地，在日军飞机大炮的猛攻下，疲于防守，形势万分危急。石作衡奉命率部从右翼侧击日军，以解燃眉之急。与敌鏖战数日，怎奈日军炮火猛烈，石部阵地终被日寇突破。8月15日，日军突入内长城一线。</p>
+                    <p>忻口负伤</p>
+                    <p>南口陷落后，石作衡所在部队退入平型关内休整补充，被编为第一预备军，作为机动部队，策应各方友军。</p>
+                    <p>9月24日，日军第五师团主力进攻平型关，石作衡率部在团城口正面出击，与日军遭遇于关隘内。石作衡指挥部队乘敌受地形限制。不能发挥火力优势之机，与之肉搏近战，打退日军进攻，部队坚守平型关阵地十日，令日军主力第二十一旅团寸步不前。</p>
+                    <p>10月，雁门关一线被日军突破。石作衡部只好撤至忻口一带设防。</p>
+                    <p>忻口右托五台，左倚云中，是太原北面的屏障。</p>
+                    <p>10月13日， 日军第五师团、关东军第一师团、第十二师团等部约5万余人直扑忻口，在飞机、大炮等猛烈火力的掩护下，采取中央突破的战法，以坦克为先导，拼命进攻中国守军中央阵地的南怀化高地。石作衡率全营士兵，冒着枪林弹雨顽强抵抗，与日军反复争夺南怀化东北高地，所部将士大多阵亡，石作衡亦身受重伤。此战也给日军造成重大伤亡.极大地打击了日军的嚣张气焰。</p>
+                    <p>伏击韩村</p>
+                    <p>1937年冬，石作衡伤愈归队。因战功调任第二零九旅上校参谋长，协助旅长王鸿蒲克复浦、隰各县。次年秋，又调任独立第八旅参谋长，率部驻防汾东地区，并在浮山一带积极整训部队。是年冬，临汾日军倾巢出动，向中国军队发起进攻。石作衡率部进驻洪洞、赵城、临汾之间地区，袭击日军之侧背，并迫敌撤退。1939年春，日军再次进犯浮山、韩村。石作衡侦知敌情后预设伏兵，痛歼日军，消灭日军数百人。之后不久，独立第八旅旅长田树梅因病离职，石作衡奉命代行旅长职务，驻守高平、马游、社寨一带。石作衡率部屡挫强敌，战功累累，威名远扬，成为令日寇胆寒的名将。</p>
+                    <p>殒命东凹</p>
+                    <p>1940年8月，独立第八旅因与日军频繁作战，损伤过大，被调往河南休整补充。同年秋，阎锡山整编部队，以独立第八旅和第二一七旅合编为第七十师，任命赵世铃为师长。不久，又将驻防晋西的暂编第四十六师与第七十师合并，组建国民革命军第四十三军，任命赵世铃为军长。石作衡因英勇善战，晋升为第七十师少将师长，驻防垣曲县望仙村一带。</p>
+                    <p>1941年春，日军一个联队及伪警备队千余人向垣曲和绎县之间的横岭关发起攻击，并攻陷了该地区。第四十三军派一部夺回横岭关阵地，同时命令石作衡师在东西桑池、跑马池设置第二道防线.阻止日军继续推进。同年5月，日军调集6个师团、两个独立混成旅团及伪军一部，共计十余万人，且装备精良，并配以第三飞行集团协同，经过充分准备，对驻守黄河北岸中条山地区中国军队实施包围作战，发起中条山战役(又称中条山会战)。中条山位于晋南地区，南临黄河，北通I临汾，东连太行山，西北与吕梁山相望，进可攻，退可守，是地势险要的天然屏障，又是进入关中的重要通道，自古以来，为兵家必争之地。</p>
+                    <p>1941年5月7日下午4时.日军第四十一师团主力及独立第九旅团大部共计3万余人，采取中央突破的战法，猛攻横岭关方向的第四十三军阵地。激战至次日凌晨2时，日军突破第四十三军正面阵地。当时，石作衡正率部在垣曲天盘山、望仙庄阵地坚守。因各路日军先后突破防线，向刘张、同善方向深入，第七十师退路被日军截断，形势万分危急。为缓解不利局面，石作衡奉军长赵世铃命令率部向阳城方向撤退，先退入东西哄哄一带的山林，再寻机突围。</p>
+                    <p>至同年8月，石作衡得知中条山内中国军队主力已经陆续渡过黄河，退出战场，日军陆续攻占黄河北岸各渡口，以围歼尚未渡河的中国军队。经过艰苦努力，石作衡部与第十五军和第九十三军余部取得了联络，并约定同向敌后防守薄弱地区展开游击。石作衡率部从阳城东西哄哄山上下来，经沁水撤至绛县，暂驻丁家洼，开展瓦解敌伪势力的工作。</p>
+                    <p>1941年9月3日下午，日军集结重兵，携大炮十余门，装甲车数辆，兵分五路突袭第七十师驻地。日军在空袭之后，包围了第七十师驻地，9月4日拂晓，日军攻占塔儿梁。此时，石作衡指挥部队主力经东沟凹，翻茅连沟向东撤退，先头部队行至茅连沟东坡时，遭遇日军阻击。因日军炮火猛烈，遂退回茅连沟。石作衡亲率第二。九团向南突围，行至沟东凹前，猝遇日寇援军，腹背受敌，形势危急。石作衡临危不惧，沉着指挥，用宁死不当亡国奴的道理鼓励所部官兵浴血奋战，杀敌报国。在他的带领下，官兵们不顾日军的猛烈炮火，拼死抵抗，与数倍之敌血战两天一夜，终于打开了小神殿方向的缺口。</p>
+                    <p>9月6日晨8时，部队开始突围。不料，部队行抵东凹时，又与大批日军援军遭遇，双方展开了激烈的白刃肉搏战。石作衡亲率所部将士猛烈进攻，并最终突破日寇阵地，占领了沟东凹。在激战中，石作衡不幸被日军炮弹击中，身受重伤。在生命垂危之际，石作衡将军留下遗言谆谆叮嘱部下石伯英： “要协同一致，亲爱团结，以铁血保卫祖国，完成复兴大业，吾死亦无憾矣!”说罢，壮烈殉国，时年36岁。</p>
+                    <p>石作衡将军殉国后，为了纪念石作衡将军，丁家洼曾改名子玉村。国民政府明令褒扬石作衡将军的英勇事迹，并追晋其为陆军中将。</p>
+                    <p>1997年4月，石作衡将军的后人在绛县人民政府的大力协助下，终于寻找到将军忠骸，安葬在太原市双塔革命烈士陵园。</p>
+                    <p>子玉村由来</p>
+                    <p>一九四0年驻防山西垣曲县望仙村一带。一九四一年，日军发动中条山战役。当时的情况是，日军占据着大部分城镇，四郊除八路军外，有第一战区司令长 官卫立煌部刘戡、高桂滋、刘茂恩、孙殿英、庞炳勋等部。此外，还有第二战区第四十三军的三个师，即第七十师、暂编第四十六师、暂编第四一卜七师，以及第一 九六旅的第二团。第二战区的部队都由第八集团军副总司令兼山西省第三行署主任楚溪春指挥。行署驻在垣曲，副主任是李冠洋。楚、李是于一九四一年阴历正月接 替前主任孙楚而来的。第四十三军驻在垣曲行署附近。日军这次大“扫荡”，在一九四一年春天就开始了。日伪军一千多人，向垣曲和绛县之间的横岭关我守军进 攻，经过几天的争夺战，暂编第四十六师打退日军，收复了横岭关。五月，日本华北派遣军司令部又调集日伪军数万人，大举“扫荡”。日军分数路围攻垣曲，首先 攻破横岭关。第四十三军边打边撤。最后撤到阳城东西哄哄一带山林里。这次大“扫荡”，由于日军不仅使用飞机和大炮，并且由空降伞兵占据了垣曲县城，因而我 方损失很大。这时，第一战区部队大都退出中条山，第三行署也撤到黄河以南。七、八月间，第四十三军从阳城东西哄哄山上下来，经沁水县撤到绛县，第七十师驻 扎丁家洼。日军两千余人跟踪追击，在空袭后继以炮火掩护步兵猛攻。经过两天一夜的苦战，石作衡将军于九月六日(阴历七月十五)晨八时率部突出，行至沟东 凹，不幸中弹殉国，终年三十六岁。此战结束后，为了纪念石作衡烈士，丁家洼村曾改名为子玉村。第二战区司令长官阎锡山在吉县克难坡召开了追悼会，宣布石作 衡为抗日烈士，特追赠石作衡为陆军中将。一九四三年，国民政府颁发了褒扬令，令入忠烈祠并按规定供给石的遗孀、儿子和副官共三人的生活费用。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

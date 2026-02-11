@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抗战简报</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #f5f1e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #4e342e;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    /* 历史遗迹和战火贴纸 */
+    .historical-item {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.05;
+      z-index: 0;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .bullet-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #000;
+    }
+
+    .shrapnel {
+      width: 20px;
+      height: 5px;
+      background: #666;
+      transform: rotate(45deg);
+    }
+
+    .stamp {
+      width: 80px;
+      height: 80px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="%238b0000" stroke-width="3"/><text x="50" y="50" text-anchor="middle" fill="%238b0000" font-size="12" font-family="Arial">抗戰</text></svg>');
+    }
+              /* 工具箱样式 */
+        .toolbox-container {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 1000;
+        }
+        
+        .toolbox-toggle {
+            width: 60px;
+            height: 60px;
+            background: #b89f7a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f4e9;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(90, 70, 50, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 2px solid #8c6d46;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toolbox-toggle:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toolbox-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(90, 70, 50, 0.4);
+        }
+        
+        .toolbox-toggle:hover:before {
+            opacity: 1;
+        }
+        
+        .toolbox-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #f8f4e9;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(90, 70, 50, 0.2);
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 10px 0;
+            border: 1px solid #d9c7a6;
+        }
+        
+        .toolbox-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .toolbox-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #5a4a30;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .toolbox-item:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d9c7a6, transparent);
+        }
+        
+        .toolbox-item:last-child:before {
+            display: none;
+        }
+        
+        .toolbox-item:hover {
+            background: rgba(184, 159, 122, 0.1);
+            border-left: 4px solid #8c6d46;
+            padding-left: 24px;
+        }
+        
+        .toolbox-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: #8c6d46;
+        }
+        
+        .toolbox-header {
+            padding: 10px 20px;
+            font-weight: bold;
+            color: #6b4c2a;
+            text-align: center;
+            border-bottom: 1px solid #d9c7a6;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+        }
+
+    .paper-tear {
+      width: 100px;
+      height: 100px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 Q50,20 100,0 Q80,50 100,100 Q50,80 0,100 Q20,50 0,0" fill="%238b0000"/></svg>');
+      opacity: 0.03;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    /* 旧纸张纹理 */
+    body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f9f3e9" opacity="0.1"/><path d="M0,0 L400,400 M400,0 L0,400" stroke="%23d4c19c" stroke-width="1" opacity="0.1"/></svg>');
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      margin: 20px 0 30px;
+      color: #8b0000;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+    }
+
+    .header h1 {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+      letter-spacing: 5px;
+      position: relative;
+      display: inline-block;
+      font-weight: normal;
+    }
+
+    .header h1::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #b22222, transparent);
+      margin: 15px auto 0;
+    }
+
+    .header p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: #5d4037;
+      letter-spacing: 1px;
+    }
+
+    /* 主容器 - 修复布局问题 */
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    /* 书本容器 - 修复定位问题 */
+    .book-container {
+      width: 100%;
+      max-width: 1000px;
+      height: 65vh;
+      min-height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1500px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* 书本封面 - 3D立体效果 */
+    .book-cover-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.5s ease;
+      cursor: pointer;
+      transform: rotateY(-5deg);
+    }
+
+    .book-cover-3d:hover {
+      transform: rotateY(-15deg) translateZ(20px);
+    }
+
+    .book-cover-3d .cover-front {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #5d0000, #8b0000);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      color: #f9e5c8;
+      transform: translateZ(25px);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 0 5px #2c0f0f,
+        0 0 0 10px #5d0000,
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .book-cover-3d .cover-side {
+      position: absolute;
+      width: 50px;
+      height: 100%;
+      background: linear-gradient(to right, #2c0f0f, #5d0000, #2c0f0f);
+      right: -25px;
+      transform: rotateY(90deg);
+      border-radius: 0 15px 15px 0;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .book-cover-3d h1 {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 4.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+      letter-spacing: 8px;
+      font-weight: normal;
+    }
+
+    .book-cover-3d h2 {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      font-weight: normal;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 3px;
+    }
+
+    .book-cover-3d .divider {
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #f9e5c8, transparent);
+      margin: 30px 0;
+    }
+
+    .book-cover-3d p {
+      font-size: 1.3rem;
+      max-width: 80%;
+      line-height: 1.8;
+      margin-top: 30px;
+      font-style: italic;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .book-cover-3d .seal {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      width: 100px;
+      height: 100px;
+      border: 3px solid #f9e5c8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      opacity: 0.6;
+      transform: rotate(15deg);
+      background: rgba(139, 0, 0, 0.2);
+    }
+
+    .start-button {
+      margin-top: 40px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #8b0000, #b22222);
+      color: #f9e5c8;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(139, 0, 0, 0.5);
+      letter-spacing: 2px;
+      font-family: 'Ma Shan Zheng', cursive;
+    }
+
+    .start-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(139, 0, 0, 0.7);
+    }
+
+         /* 书本内容区域 - 3D翻页效果 */
+     .book-content {
+       width: 100%;
+       height: 100%;
+       position: absolute;
+       top: 0;
+       left: 0;
+       display: none;
+       transform-style: preserve-3d;
+       perspective: 1500px;
+     }
+
+     /* 书页样式 - 3D翻页结构 */
+     .leaf {
+       position: absolute;
+       transform-style: preserve-3d;
+       height: 100%;
+       width: 50%;
+       background-color: transparent;
+       left: 50%;
+       transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+       transform: rotate3d(0, 1, 0, 0deg);
+       transform-origin: left 0px;
+       display: block;
+       will-change: transform;
+     }
+     
+     .leaf::after {
+       content: "";
+       position: absolute;
+       inset: 0;
+       pointer-events: none;
+       background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0));
+       opacity: 0;
+       transition: opacity 0.6s ease;
+       border-radius: 10px 0 0 10px;
+     }
+     
+     .leaf.turning::after {
+       opacity: 0.25;
+     }
+    
+    /* 默认显示第一页 */
+    .leaf:first-child {
+      display: flex;
+    }
+    
+         .page {
+       transform-style: preserve-3d;
+       position: absolute;
+       width: 100%;
+       height: 100%;
+       top: 0;
+       background-color: #f9f3e9;
+       border-radius: 10px;
+       padding: 40px;
+       box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+       overflow: hidden;
+       border: 1px solid #e8e0cd;
+     }
+     
+     .page.front {
+       transform: rotate3d(0, 1, 0, 0deg) translate3d(0, 0, 0.1px);
+       border-radius: 0 10px 10px 0;
+       box-shadow: inset -5px 0 15px -5px rgba(0,0,0,0.1);
+     }
+     
+     .page.back {
+       transform: rotate3d(0, 1, 0, 180deg) translate3d(0, 0, 0.1px);
+       border-radius: 10px 0 0 10px;
+       box-shadow: inset 5px 0 15px -5px rgba(0,0,0,0.1);
+     }
+    
+    /* 纸张纹理和旧书效果 */
+    .page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="none" stroke="%23d4c19c" stroke-width="0.3" opacity="0.2"/></svg>'),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 200px 200px, 100% 24px;
+      z-index: 0;
+    }
+    
+    .page.front {
+      border-right: 1px solid #e0d6c0;
+      box-shadow: 
+        inset -5px 0 15px -5px rgba(0,0,0,0.1),
+        5px 0 15px -5px rgba(0,0,0,0.1);
+    }
+    
+    .page.back {
+      position: absolute;
+      right: 0;
+      top: 0;
+      box-shadow: 
+        inset 5px 0 15px -5px rgba(0,0,0,0.1),
+        -5px 0 15px -5px rgba(0,0,0,0.1);
+    }
+    
+    /* 页面装饰元素 */
+    .page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        rgba(0,0,0,0.02) 0%, 
+        rgba(0,0,0,0) 10%, 
+        rgba(0,0,0,0) 90%, 
+        rgba(0,0,0,0.02) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .pageNumber {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      color: #8b5a2b;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      z-index: 2;
+      font-family: 'Ma Shan Zheng', cursive;
+    }
+    
+    .page-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 15px;
+      /* 自定义滚动条 */
+      scrollbar-width: thin;
+      scrollbar-color: #d4c19c #f9f3e9;
+    }
+    
+    .page-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .page-content::-webkit-scrollbar-track {
+      background: #f9f3e9;
+    }
+    
+    .page-content::-webkit-scrollbar-thumb {
+      background-color: #d4c19c;
+      border-radius: 20px;
+    }
+    
+    .event-title {
+      color: #8b0000;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #d4c19c;
+      letter-spacing: 2px;
+      font-family: 'Ma Shan Zheng', cursive;
+    }
+    
+    .event-content {
+      line-height: 1.9;
+      font-size: 1.1rem;
+      color: #4e342e;
+    }
+    
+    .event-text {
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+    
+    .image-container {
+      margin: 30px 0;
+      text-align: center;
+      position: relative;
+    }
+    
+    /* 多样化图片展示样式 */
+    .single-image {
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 10px solid #fff;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+    
+    .single-image:hover {
+      transform: scale(1.02);
+    }
+    
+    /* 轮播图样式 */
+    .carousel {
+      position: relative;
+      max-width: 100%;
+      max-height: 250px;
+      overflow: hidden;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 10px solid #fff;
+      margin-bottom: 15px;
+    }
+    
+    .carousel-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: none;
+    }
+    
+    .carousel-img.active {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+    
+    .carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+    
+    .carousel-control:hover {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .carousel-prev {
+      left: 10px;
+    }
+    
+    .carousel-next {
+      right: 10px;
+    }
+    
+    /* 胶片式滚动样式 */
+    .filmstrip {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      padding: 10px 0;
+      margin-bottom: 15px;
+    }
+    
+    .filmstrip-inner {
+      display: inline-block;
+      animation: filmScroll 20s linear infinite;
+    }
+    
+    .film-img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      margin: 0 10px;
+      border: 8px solid #000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transform: rotate(-2deg);
+      transition: all 0.3s ease;
+    }
+    
+    .film-img:nth-child(even) {
+      transform: rotate(2deg) translateY(5px);
+    }
+    
+    .filmstrip:hover .filmstrip-inner {
+      animation-play-state: paused;
+    }
+    
+    .film-img:hover {
+      transform: scale(1.1) rotate(0deg) !important;
+      z-index: 10;
+      position: relative;
+    }
+    
+    /* 淡入淡出图片样式 */
+    .fade-container {
+      position: relative;
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border: 10px solid #fff;
+      margin-bottom: 15px;
+      height: 250px;
+    }
+    
+    .fade-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    
+    .fade-image.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    
+    .fade-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    
+    .fade-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .fade-dot.active {
+      background: white;
+      transform: scale(1.2);
+    }
+    
+    .image-caption {
+      font-size: 0.9rem;
+      color: #7d6b4f;
+      font-style: italic;
+      margin-top: 10px;
+    }
+    
+    /* 目录样式 */
+    .contents-row {
+      display: flex;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      color: #4e342e;
+      align-items: center;
+    }
+    
+    .contents-row .spacer {
+      flex-grow: 1;
+      border-bottom: 1px dashed #d4c19c;
+      margin: 0 10px;
+      align-self: center;
+    }
+    
+               /* 翻页控制按钮 */
+      .page-controls {
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 10;
+        justify-content: center;
+        align-items: center;
+        width: auto;
+      }
+     
+     .page-btn {
+       padding: 12px 24px;
+       background: linear-gradient(135deg, #8b0000, #b22222);
+       color: #f9e5c8;
+       border: none;
+       border-radius: 25px;
+       font-size: 1rem;
+       cursor: pointer;
+       transition: all 0.3s ease;
+       box-shadow: 0 4px 12px rgba(139, 0, 0, 0.4);
+       letter-spacing: 1px;
+       font-family: 'Ma Shan Zheng', cursive;
+     }
+     
+     .page-btn:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 6px 16px rgba(139, 0, 0, 0.6);
+     }
+     
+     .page-btn:disabled {
+       opacity: 0.5;
+       cursor: not-allowed;
+       transform: none;
+     }
+     
+     /* 翻页提示 */
+     .turn-page-hint {
+       position: absolute;
+       bottom: -40px;
+       left: 50%;
+       transform: translateX(-50%);
+       color: #8b5a2b;
+       font-size: 1rem;
+       opacity: 0.7;
+       display: flex;
+       align-items: center;
+       animation: pulse 2s infinite;
+       z-index: 10;
+       font-family: 'Ma Shan Zheng', cursive;
+       letter-spacing: 1px;
+     }
+    
+    .turn-page-hint i {
+      margin-left: 8px;
+      animation: arrowPulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes arrowPulse {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes filmScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* 书本封底 */
+    .book-end {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: none;
+      perspective: 1500px;
+    }
+
+    .book-end-content {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #d4a171, #d0a77e);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      color: #f9f3e9;
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        inset 0 0 50px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-end-content::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%23f9f3e9" stroke-width="0.5" opacity="0.1"/></svg>');
+    }
+
+    .book-end-content h3 {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      font-weight: normal;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      color: #5d0000;
+    }
+
+    .book-end-content p {
+      font-size: 1.2rem;
+      max-width: 80%;
+      line-height: 1.9;
+      margin-bottom: 20px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      color: #4e342e;
+    }
+
+    .book-end-content .seal {
+      width: 150px;
+      height: 150px;
+      border: 4px solid #8b0000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-top: 40px;
+      flex-direction: column;
+      padding: 20px;
+      text-align: center;
+      line-height: 1.5;
+      opacity: 0.8;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 20px rgba(139, 0, 0, 0.3);
+      color: #5d0000;
+      font-family: 'Ma Shan Zheng', cursive;
+    }
+
+    .explore-button {
+      margin-top: 50px;
+      padding: 20px 40px;
+      background: linear-gradient(135deg, #8b0000, #b22222);
+      color: #f9e5c8;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(139, 0, 0, 0.5);
+      letter-spacing: 2px;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Ma Shan Zheng', cursive;
+      /* 添加文字居中属性 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .explore-button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .explore-button:hover::before {
+      left: 100%;
+    }
+
+    .explore-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(139, 0, 0, 0.7);
+    }
+
+    .cosmic-text {
+      font-size: 1.4rem;
+      margin-top: 30px;
+      color: #8b0000;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      line-height: 1.8;
+      max-width: 80%;
+      font-weight: bold;
+      font-family: 'Ma Shan Zheng', cursive;
+    }
+
+    .footer {
+      color: #5d4037;
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 1rem;
+      max-width: 1000px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .footer a {
+      color: #8b0000;
+      text-decoration: none;
+      border-bottom: 1px dashed #8b0000;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover {
+      text-decoration: none;
+      border-bottom: 1px solid #8b0000;
+      color: #b22222;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 1200px) {
+      .book-container {
+        width: 90%;
+        height: 60vh;
+      }
+      
+      .header h1 {
+        font-size: 2.8rem;
+      }
+      
+      .header p {
+        font-size: 1.2rem;
+      }
+      
+      .book-cover-3d h1 {
+        font-size: 3.8rem;
+      }
+      
+      .book-cover-3d h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .book-container {
+        width: 95%;
+        height: 55vh;
+        min-height: 500px;
+      }
+      
+      .header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .header p {
+        font-size: 1.1rem;
+      }
+      
+      .book-cover-3d h1 {
+        font-size: 2.8rem;
+      }
+      
+      .book-cover-3d h2 {
+        font-size: 1.6rem;
+      }
+      
+      .start-button, .explore-button {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+      
+      .page {
+        padding: 25px;
+      }
+      
+      .event-title {
+        font-size: 1.5rem;
+      }
+      
+      .film-img {
+        width: 150px;
+        height: 110px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-container {
+        height: 60vh;
+        min-height: 450px;
+      }
+      
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .header p {
+        font-size: 1rem;
+      }
+      
+      .book-cover-3d h1 {
+        font-size: 2rem;
+      }
+      
+      .book-cover-3d h2 {
+        font-size: 1.3rem;
+      }
+      
+      .start-button, .explore-button {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+      }
+      
+      .book-end-content h3 {
+        font-size: 2rem;
+      }
+      
+      .cosmic-text {
+        font-size: 1.1rem;
+      }
+      
+      .page {
+        padding: 15px;
+      }
+      
+      .event-title {
+        font-size: 1.3rem;
+      }
+      
+      .event-content {
+        font-size: 1rem;
+      }
+      
+      .film-img {
+        width: 120px;
+        height: 90px;
+      }
+      
+      .turn-page-hint {
+        font-size: 0.9rem;
+        bottom: -35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 动态生成历史遗迹和战火贴纸 -->
+  <div id="historicalItems"></div>
+
+  <div class="header">
+    <h1><i class="fas fa-landmark"></i>抗战简报——抗战大事记</h1>
+    <p>1931-1945年上海人民英勇抗战的历史记录，以3D立体书效果呈现重要历史时刻</p>
+  </div>
+
+  <div class="main-container">
+    <!-- 书本容器 - 确保居中在上部 -->
+    <div class="book-container">
+      <div class="book-cover-3d">
+        <div class="cover-front">
+          <h1>上海抗战</h1>
+          <h2>大事记</h2>
+          <div class="divider"></div>
+          <p>1931-1945 · 浴血奋战十四载</p>
+          <p>一寸山河一寸血</p>
+          <div class="seal">歷史<br>記憶</div>
+        </div>
+        <div class="cover-side"></div>
+      </div>
+      
+      <button class="start-button" id="startButton">
+        <i class="fas fa-book-open"></i> 开始翻阅
+      </button>
+      
+             <!-- 翻页控制 -->
+       <div class="page-controls" id="pageControls" style="display: none;">
+         <button id="prevPage" class="page-btn">&lt; 上一页</button>
+         <button id="nextPage" class="page-btn">下一页 &gt;</button>
+       </div>
+
+      <!-- 书本内容区域 -->
+      <div class="book-content" id="bookContent">
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">目录</div>
+            <div class="page-content animate-page">
+              <h3 style="color: #8b0000; font-size: 1.8rem; margin-bottom: 30px; padding-bottom: 10px; border-bottom: 1px solid #d4c19c; font-family: 'Ma Shan Zheng', cursive;">历史事件目录</h3>
+              <div class="event-content">
+                <div class="contents-row">
+                  <div class="text">一·二八事变</div>
+                  <div class="spacer"></div>
+                  <div class="text">1</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">虹桥机场事件</div>
+                  <div class="spacer"></div>
+                  <div class="text">3</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">八一三淞沪会战</div>
+                  <div class="spacer"></div>
+                  <div class="text">5</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">四行仓库保卫战</div>
+                  <div class="spacer"></div>
+                  <div class="text">7</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">上海孤岛</div>
+                  <div class="spacer"></div>
+                  <div class="text">9</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">上海抗日救亡运动</div>
+                  <div class="spacer"></div>
+                  <div class="text">11</div>
+                </div>
+                <div class="contents-row">
+                  <div class="text">抗日胜利与光复</div>
+                  <div class="spacer"></div>
+                  <div class="text">13</div>
+                </div>
+              </div>
+              <div style="margin-top: 20px; text-align: center; font-style: italic; color: #7d6b4f;">
+                <p>翻开下一页，走进历史</p>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">1</div>
+            <div class="page-content animate-page">
+              <div class="event-title">一·二八事变 (1932年1月28日)</div>
+              <div class="event-content">
+                <p class="event-text">1932年1月28日，日本海军陆战队突然进攻上海闸北，中国守军第19路军奋起抵抗，史称"一·二八事变"或"第一次淞沪抗战"。</p>
+                <p class="event-text">战役持续一个多月，中国军队在武器装备落后的情况下英勇抵抗，粉碎了日军"四小时占领上海"的狂妄计划。</p>
+                
+                <div class="image-container" id="carousel1">
+                  <div class="carousel">
+                    <img src="image/一二八事变.jpg" alt="一·二八事变战场照片" class="carousel-img active">
+                    <img src="image/一二八事变中.jpg" alt="一·二八事变战场照片" class="carousel-img">
+                    <img src="image/一二八事变（日军）.jpg" alt="一·二八事变日军照片" class="carousel-img">
+                  </div>
+                  <button class="carousel-control carousel-prev"><i class="fas fa-chevron-left"></i></button>
+                  <button class="carousel-control carousel-next"><i class="fas fa-chevron-right"></i></button>
+                  <div class="image-caption">一·二八事变历史照片</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第一事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">2</div>
+            <div class="page-content animate-page">
+              <div class="event-title">一·二八事变后续</div>
+              <div class="event-content">
+                <p class="event-text">战役中，中国军队伤亡约1.4万人，日军伤亡3千余人。上海市民全力支援前线，组织救护队、运输队和募捐活动。</p>
+                <p class="event-text">5月5日，中日签订《淞沪停战协定》，中国军队撤出上海，日本取得在沪驻军权。此次抗战虽以妥协告终，但极大鼓舞了全国抗日士气。</p>
+                
+                <div class="image-container">
+                  <img src="image/一二八纪念馆.jpg" alt="一·二八事变纪念碑" class="single-image">
+                  <div class="image-caption">一·二八事变纪念碑</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">3</div>
+            <div class="page-content animate-page">
+              <div class="event-title">虹桥机场事件 (1937年8月9日)</div>
+              <div class="event-content">
+                <p class="event-text">1937年8月9日，日本海军陆战队中尉大山勇夫和一等水兵斋藤要藏驾车闯入上海虹桥机场警戒线，被中国机场卫兵击毙。</p>
+                <p class="event-text">这一事件成为八一三淞沪会战的直接导火索，日本以此为借口发动全面侵华战争。</p>
+                
+                <div class="image-container">
+                  <img src="image/事件现场.jpg" alt="虹桥机场事件现场" class="single-image">
+                  <div class="image-caption">虹桥机场事件现场照片</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第二事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">4</div>
+            <div class="page-content animate-page">
+              <div class="event-title">事件后续与影响</div>
+              <div class="event-content">
+                <p class="event-text">事件发生后，张治中立刻召见第二师补充旅副旅长杨文瑔，要杨文瑔亲自到上海调查事件真相（机场守卫部队隶属于第二师补充旅）。经实地调查核实，认为此事件属突发事件，并非中日两国蓄意而为之。</p>
+                <p class="event-text">8月11日下午，上海市政府、上海警备司令部、日本驻沪领事馆、日本海军陆战队司令部四方在市府开会谈判。日方代表冈本季正蛮横地提出包括中方撤退上海保安部队，撤除所有防御工事等无理要求，遭中方代表俞鸿钧严辞拒绝。事件愈演愈烈，日本驻上海第三舰队司令官长谷川清随即命令日舰开进黄浦江、长江各口岸，所属舰队紧急开赴上海待战，同时命令在日本佐世保待命的海军第一特别陆战队以及其他部队增援上海。</p>
+                <p class="event-text">中国政府及军队毫不示弱，张治中部8月11日晚九时许得到开进上海、准备围攻日军的命令后，迅速行动，第八十七师、第八十八师、第二师补充旅（已更名为独立第二十二旅）分别从常熟、无锡、苏州等地推进至上海市区附近。</p>
+                <p class="event-text">12日上午，先头部队即进入市区。</p>
+                <p class="event-text">8月13日，日军遂以虹桥机场事件为借口发动了侵略战争，大举进攻上海。</p>
+                <p class="event-text">8月14日，中国政府发表《国民政府自卫抗战声明书》，明确表示了"抵抗暴力，抗战自卫"的立场和决心。同时，军委会命令京沪警备部队改编为第九集团军，张治中任总司令，辖三个师一个旅及上海警察总队、江苏保安团等部，担负反击虹口及杨树浦之敌的任务；苏浙边区部队改编为第八集团军，张发奎任总司令，守备杭州湾北岸，并扫荡浦东之敌。八一三淞沪会战爆发。</p>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">5</div>
+            <div class="page-content animate-page">
+              <div class="event-title">八一三淞沪会战 (1937年8月13日)</div>
+              <div class="event-content">
+                <p class="event-text">1937年8月13日，日军再次进攻上海，中国军队展开全面抵抗，抗日战争中第一场大型会战爆发。</p>
+                <p class="event-text">蒋介石调集70余万精锐部队，与30万日军展开血战。战役持续三个月，是抗战初期规模最大、战斗最惨烈的战役。</p>
+                
+                <div class="image-container">
+                  <div class="filmstrip">
+                    <div class="filmstrip-inner">
+                      <img src="image/淞沪会战.jpg" alt="淞沪会战战场" class="film-img">
+                      <img src="image/淞沪会战实录.jpg" alt="淞沪会战战场" class="film-img">
+                      <img src="image/淞沪会战图解.png" alt="淞沪会战图解" class="film-img">
+                      <img src="image/淞沪会战军队.jpg" alt="淞沪会战中的军队" class="film-img">
+                      <!-- 重复前两张以实现无缝滚动 -->
+                      <img src="image/淞沪会战.jpg" alt="淞沪会战战场" class="film-img">
+                      <img src="image/淞沪会战实录.jpg" alt="淞沪会战战场" class="film-img">
+                    </div>
+                  </div>
+                  <div class="image-caption">淞沪会战历史影像</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第三事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">6</div>
+            <div class="page-content animate-page">
+              <div class="event-title">淞沪会战意义</div>
+              <div class="event-content">
+                <p class="event-text">中国军队以巨大牺牲粉碎了日本"三个月灭亡中国"的狂妄计划，为沿海工业内迁赢得了宝贵时间。</p>
+                <p class="event-text">此役中，中国军人展现出顽强斗志，如守卫宝山的姚子青营全部殉国，谢晋元率"八百壮士"死守四行仓库等英雄事迹永载史册。</p>
+                
+                <div class="image-container">
+                  <img src="image/淞沪会战纪念馆.jpg" alt="淞沪会战纪念馆" class="single-image">
+                  <div class="image-caption">淞沪会战纪念馆</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">7</div>
+            <div class="page-content animate-page">
+              <div class="event-title">四行仓库保卫战 (1937年10月)</div>
+              <div class="event-content">
+                <p class="event-text">1937年10月26日，谢晋元副团长率领第88师524团1营452名官兵（号称"八百壮士"），坚守苏州河北岸的四行仓库。</p>
+                <p class="event-text">在日军重重包围下，孤军奋战四天四夜，击退日军多次进攻，击毙敌军200余人，自身伤亡仅20余人。</p>
+                
+                <div class="image-container" id="fadeContainer1">
+                  <div class="fade-container">
+                    <img src="image/四行仓库保卫战遗迹.jpg" alt="四行仓库历史照片" class="fade-image active">
+                    <img src="image/谢晋元团长.png" alt="谢晋元团长照片" class="fade-image">
+                    <img src="image/四行仓库保卫战.jpg" alt="四行仓库战斗场景" class="fade-image">
+                  </div>
+                  <div class="fade-dots">
+                    <div class="fade-dot active" data-index="0"></div>
+                    <div class="fade-dot" data-index="1"></div>
+                    <div class="fade-dot" data-index="2"></div>
+                  </div>
+                  <div class="image-caption">四行仓库保卫战历史照片</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第四事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">8</div>
+            <div class="page-content animate-page">
+              <div class="event-title">八百壮士精神永存</div>
+              <div class="event-content">
+                <p class="event-text">战斗期间，上海市民隔河声援，女童子军杨惠敏冒着枪林弹雨将国旗送入仓库，升起在硝烟弥漫的战场。</p>
+                <p class="event-text">四行仓库保卫战成为中国人民抗战精神的象征，极大鼓舞了全国军民的抗战斗志。2015年，四行仓库抗战纪念馆正式开放。</p>
+                
+                <div class="image-container">
+                  <img src="image/四行仓库纪念馆.jpg" alt="今日四行仓库" class="single-image">
+                  <div class="image-caption">今日四行仓库抗战纪念馆</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">9</div>
+            <div class="page-content animate-page">
+              <div class="event-title">上海孤岛时期 (1937年11月-1941年12月)</div>
+              <div class="event-content">
+                <p class="event-text">1937年11月上海沦陷后，公共租界和法租界成为日军包围中的"孤岛"，成为抗战时期重要的文化、经济和政治中心。</p>
+                <p class="event-text">这一时期，租界内聚集了大量难民、知识分子和工商业者，形成了独特的"孤岛文化"现象。</p>
+                
+                <div class="image-container">
+                  <img src="image/租界图.jpg" alt="上海租界地图" class="single-image">
+                  <div class="image-caption">上海租界地图（孤岛时期）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第五事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">10</div>
+            <div class="page-content animate-page">
+              <div class="event-title">孤岛文化与抗日斗争</div>
+              <div class="event-content">
+                <p class="event-text">在日军包围下，租界成为"文化孤岛"，中共地下文委在此领导作家开展抗日爱国创作。</p>
+                <p class="event-text">该运动以左翼文学为核心，夏衍的《包身工》等报告文学揭露社会现实，鲁迅杂文批判侵略本质，萧军、萧红的《八月的乡村》《生死场》展现沦陷区抗争。</p>
+                <p class="event-text">戏剧领域，《夜上海》《碧血花》等激发民众爱国热情，群众性戏剧活动活跃。刊物《文艺阵地》《鲁迅风》传播抗战思想。</p>
+                
+                <div class="image-container" id="fadeContainer3">
+                  <div class="fade-container">
+                    <img src="image/孤岛文学.png" alt="孤岛文学作品" class="fade-image active">
+                    <img src="image/孤岛时期概述.png" alt="孤岛时期概述" class="fade-image">
+                    <img src="image/孤岛文学作品集.jpg" alt="孤岛文学作品集" class="fade-image">
+                  </div>
+                  <div class="fade-dots">
+                    <div class="fade-dot active" data-index="0"></div>
+                    <div class="fade-dot" data-index="1"></div>
+                    <div class="fade-dot" data-index="2"></div>
+                  </div>
+                  <div class="image-caption">孤岛文化作品</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">11</div>
+            <div class="page-content animate-page">
+              <div class="event-title">上海抗日救亡运动</div>
+              <div class="event-content">
+                <p class="event-text">上海沦陷后，抗日救亡运动转入地下。中共江苏省委领导工人、学生、文化界人士开展多种形式的抗日斗争。</p>
+                <p class="event-text">上海成为地下抗日情报中心，搜集传递大量日军情报；出版《译报》《每日译报》等抗日报刊；组织罢工、破坏日军生产等。</p>
+                
+                <div class="image-container" id="carousel2">
+                  <div class="carousel">
+                    <img src="image/抗日歌曲.jpg" alt="抗日歌曲" class="carousel-img active">
+                    <img src="image/抗日文艺.jpg" alt="抗日文艺" class="carousel-img">
+                    <img src="image/抗战中的报刊.jpg" alt="抗日报刊" class="carousel-img">
+                  </div>
+                  <button class="carousel-control carousel-prev"><i class="fas fa-chevron-left"></i></button>
+                  <button class="carousel-control carousel-next"><i class="fas fa-chevron-right"></i></button>
+                  <div class="image-caption">上海抗日救亡运动史料</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 第六事件 -->
+        <div class="leaf">
+          <div class="page front">
+            <div class="pageNumber">12</div>
+            <div class="page-content animate-page">
+              <div class="event-title">抗日文化战线</div>
+              <div class="event-content">
+                <p class="event-text">上海文化界成立救亡协会，田汉、聂耳等创作《义勇军进行曲》等抗日歌曲；戏剧界演出《保卫卢沟桥》等抗日剧目。</p>
+                <p class="event-text">进步出版机构大量出版抗日书籍，如《西行漫记》《论持久战》等，成为沦陷区的精神灯塔。</p>
+                
+                <div class="image-container" id="fadeContainer2">
+                  <div class="fade-container">
+                    <img src="image/《义勇军进行曲》.jpg" alt="抗日歌曲手稿" class="fade-image active">
+                    <img src="image/《保卫卢沟桥》.png" alt="抗日戏剧演出" class="fade-image">
+                    <img src="image/抗战中的申报.jpg" alt="抗日报刊" class="fade-image">
+                  </div>
+                  <div class="fade-dots">
+                    <div class="fade-dot active" data-index="0"></div>
+                    <div class="fade-dot" data-index="1"></div>
+                    <div class="fade-dot" data-index="2"></div>
+                  </div>
+                  <div class="image-caption">抗日文化作品</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page back">
+            <div class="pageNumber">13</div>
+            <div class="page-content animate-page">
+              <div class="event-title">抗日胜利与上海光复</div>
+              <div class="event-content">
+                <p class="event-text">1945年8月15日，日本宣布无条件投降。9月9日，中国战区受降仪式在南京举行。</p>
+                <p class="event-text">9月12日，第三方面军司令汤恩伯在上海接受日军投降，上海人民涌上街头欢庆胜利，结束了长达八年的沦陷苦难。</p>
+                
+                <div class="image-container">
+                  <div class="filmstrip">
+                    <div class="filmstrip-inner">
+                      <img src="image/黄浦公园日军无条件投降.jpeg" alt="日本投降仪式" class="film-img">
+                      <img src="image/抗战胜利（市民）.jpg" alt="上海市民欢庆胜利" class="film-img">
+                      <img src="image/抗战胜利（游船）.jpg" alt="胜利游船" class="film-img">
+                      <!-- 重复前两张以实现无缝滚动 -->
+                      <img src="image/黄浦公园日军无条件投降.jpeg" alt="日本投降仪式" class="film-img">
+                      <img src="image/抗战胜利（市民）.jpg" alt="上海市民欢庆胜利" class="film-img">
+                    </div>
+                  </div>
+                  <div class="image-caption">抗战胜利历史影像</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div>
+
+      <!-- 书本封底 -->
+      <div class="book-end" id="bookEnd">
+        <div class="book-end-content">
+          <h3>铭记历史 珍爱和平</h3>
+          <p>上海抗战是中华民族伟大抗战的重要组成部分，展现了中国人民不屈不挠、英勇抗争的民族精神。</p>
+          <p>在十四年抗战中，上海军民付出了巨大牺牲，为全国抗战胜利作出了重要贡献。</p>
+          
+          <div class="cosmic-text">
+            看过了历史书上的历史脉络，我们现在去看看浩瀚星河吧
+          </div>
+          
+          <button class="explore-button" id="exploreButton">
+            <i class="fas fa-rocket"></i> 探索星河
+          </button>
+          
+          <div class="seal">抗戰精神<br>永垂不朽</div>
+        </div>
+      </div>
+    </div>
+  </div>
+     <!-- 工具箱导航栏 -->
+   <div class="toolbox-container">
+    <div class="toolbox-toggle" id="toolboxToggle">
+        <i class="fas fa-tools"></i>
+    </div>
+    <div class="toolbox-menu" id="toolboxMenu">
+        <div class="toolbox-header">情报导航</div>
+        <a href="AI.html" class="toolbox-item">
+            <i class="fas fa-comments"></i>讯号对话
+        </a>
+        <a href="Kgraph.html" class="toolbox-item">
+            <i class="fas fa-project-diagram"></i>情报图谱
+        </a>
+        <a href="map selection.html" class="toolbox-item">
+            <i class="fas fa-map-marked-alt"></i>战地坐标
+        </a>
+        <a href="music AI.html" class="toolbox-item">
+            <i class="fas fa-music"></i>频段旋律
+        </a>
+        <a href="today history.html" class="toolbox-item">
+            <i class="fas fa-history"></i>电波记忆
+        </a>
+        <a href="3D book.html" class="toolbox-item">
+            <i class="fas fa-newspaper"></i>抗战简报
+        </a>
+        <a href="mail board.html" class="toolbox-item">
+            <i class="fas fa-envelope"></i>心声电文
+        </a>
+    </div>
+</div>
+  
+  <div class="footer">
+    <p>本展示基于历史资料制作，旨在弘扬爱国主义精神 </p>
+    <p><a href="#">铭记历史</a> · <a href="#">珍爱和平</a> · <a href="#">共创未来</a></p>
+  </div>
+
+  <script>
+    // 生成随机历史遗迹和战火贴纸
+    function createHistoricalItems() {
+      const container = document.getElementById('historicalItems');
+      const itemTypes = ['bullet-hole', 'shrapnel', 'stamp', 'paper-tear'];
+      const count = Math.floor(Math.random() * 10) + 15; // 15-25个元素
+      
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('div');
+        const type = itemTypes[Math.floor(Math.random() * itemTypes.length)];
+        
+        item.classList.add('historical-item', type);
+        item.style.top = `${Math.random() * 100}%`;
+        item.style.left = `${Math.random() * 100}%`;
+        item.style.animationDelay = `${Math.random() * 5}s`;
+        item.style.transform = `rotate(${Math.random() * 360}deg)`;
+        
+        container.appendChild(item);
+      }
+    }
+
+    // 初始化轮播图
+    function initCarousels() {
+      const carousels = document.querySelectorAll('.carousel');
+      
+      carousels.forEach(carousel => {
+        const images = carousel.querySelectorAll('.carousel-img');
+        const prevBtn = carousel.nextElementSibling;
+        const nextBtn = prevBtn.nextElementSibling;
+        let currentIndex = 0;
+        
+        // 自动轮播
+        let interval = setInterval(() => {
+          currentIndex = (currentIndex + 1) % images.length;
+          updateCarousel();
+        }, 5000);
+        
+        // 暂停自动轮播当鼠标悬停
+        carousel.addEventListener('mouseenter', () => {
+          clearInterval(interval);
+        });
+        
+        // 恢复自动轮播当鼠标离开
+        carousel.addEventListener('mouseleave', () => {
+          interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateCarousel();
+          }, 5000);
+        });
+        
+        // 上一张按钮
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation(); // 防止触发翻页
+          currentIndex = (currentIndex - 1 + images.length) % images.length;
+          updateCarousel();
+        });
+        
+        // 下一张按钮
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation(); // 防止触发翻页
+          currentIndex = (currentIndex + 1) % images.length;
+          updateCarousel();
+        });
+        
+        // 更新轮播图显示
+        function updateCarousel() {
+          images.forEach((img, index) => {
+            img.classList.toggle('active', index === currentIndex);
+          });
+        }
+      });
+    }
+
+    // 初始化淡入淡出图片
+    function initFadeGalleries() {
+      const galleries = document.querySelectorAll('.fade-container');
+      
+      galleries.forEach(gallery => {
+        const images = gallery.querySelectorAll('.fade-image');
+        const dots = gallery.nextElementSibling.querySelectorAll('.fade-dot');
+        let currentIndex = 0;
+        
+        // 自动切换
+        let interval = setInterval(() => {
+          currentIndex = (currentIndex + 1) % images.length;
+          updateGallery();
+        }, 5000);
+        
+        // 暂停自动切换当鼠标悬停
+        gallery.addEventListener('mouseenter', () => {
+          clearInterval(interval);
+        });
+        
+        // 恢复自动切换当鼠标离开
+        gallery.addEventListener('mouseleave', () => {
+          interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateGallery();
+          }, 5000);
+        });
+        
+        // 点击指示点切换图片
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation(); // 防止触发翻页
+            currentIndex = index;
+            updateGallery();
+          });
+        });
+            document.addEventListener('DOMContentLoaded', function() {
+            const toolboxToggle = document.getElementById('toolboxToggle');
+            const toolboxMenu = document.getElementById('toolboxMenu');
+            
+            // 点击切换菜单显示状态
+            toolboxToggle.addEventListener('click', function() {
+                toolboxMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!toolboxToggle.contains(event.target) && !toolboxMenu.contains(event.target)) {
+                    toolboxMenu.classList.remove('active');
+                }
+            });
+            
+            // 防止菜单内部点击事件冒泡
+            toolboxMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+        
+        // 更新画廊显示
+        function updateGallery() {
+          images.forEach((img, index) => {
+            img.classList.toggle('active', index === currentIndex);
+          });
+          
+          dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+          });
+        }
+      });
+    }
+
+         // 3D翻页类
+     class FlipBook {
+       constructor(bookElem) {
+         this.elems = {
+           book: bookElem,
+           leaves: bookElem.querySelectorAll(".leaf"),
+           buttons: {
+             next: document.getElementById("nextPage"),
+             prev: document.getElementById("prevPage")
+           }
+         };
+         this.currentPagePosition = 0;
+         this.setupEvents();
+         this.turnPage(0);
+       }
+
+       setPagePosition(page, position, index) {
+         var transform = "";
+         transform = "translate3d(0,0," + ((position < 0 ? 1 : -1) * Math.abs(index)) + "px)";
+
+         if (position < 0) {
+           transform += "rotate3d(0,1,0,-180deg)";
+           page.classList.add("turned");
+         } else {
+           page.classList.remove("turned");
+         }
+         if (page.style.transform != transform) {
+           page.style.transform = transform;
+         }
+       }
+
+       turnPage(delta) {
+         this.currentPagePosition += delta;
+         if (this.currentPagePosition < 0) {
+           this.currentPagePosition = 0;
+           return;
+         }
+         if (this.currentPagePosition > this.elems.leaves.length) {
+           this.currentPagePosition = this.elems.leaves.length;
+           return;
+         }
+         
+         this.elems.leaves.forEach((page, index) => {
+           var pageNumber = index;
+           this.setPagePosition(page, pageNumber - this.currentPagePosition, index);
+         });
+
+         // 添加翻页动画效果
+         const previous = this.currentPagePosition - delta;
+         if (delta > 0 && previous >= 0) {
+           const affectedLeaf = this.elems.leaves[previous];
+           if (affectedLeaf) {
+             affectedLeaf.classList.add('turning');
+             setTimeout(() => {
+               affectedLeaf.classList.remove('turning');
+             }, 700);
+           }
+         }
+
+         if (this.currentPagePosition == 0) {
+           this.elems.buttons.prev.setAttribute("disabled", "disabled");
+         } else if (this.currentPagePosition == this.elems.leaves.length) {
+           this.elems.buttons.next.setAttribute("disabled", "disabled");
+           // 显示书本封底
+           setTimeout(() => {
+             const bookContent = document.getElementById('bookContent');
+             const pageControls = document.getElementById('pageControls');
+             const turnHint = document.getElementById('turnHint');
+             const bookEnd = document.getElementById('bookEnd');
+             
+             fadeOut(bookContent, 500, -12, 0.98, () => {
+               if (bookContent) bookContent.style.display = 'none';
+             });
+             fadeOut(pageControls, 400, -8, 0.98, () => {
+               if (pageControls) pageControls.style.display = 'none';
+             });
+             fadeOut(turnHint, 400, -8, 0.98, () => {
+               if (turnHint) turnHint.style.display = 'none';
+             });
+             fadeIn(bookEnd, 550, 14, 0.98, 'block');
+           }, 900);
+         } else {
+           this.elems.buttons.next.removeAttribute("disabled");
+           this.elems.buttons.prev.removeAttribute("disabled");
+         }
+       }
+
+       setupEvents() {
+         document.getElementById("nextPage").addEventListener("click", () => {
+           this.turnPage(1);
+         });
+         document.getElementById("prevPage").addEventListener("click", () => {
+           this.turnPage(-1);
+         });
+       }
+     }
+
+     // 淡入淡出动画函数
+     function fadeIn(el, duration = 500, translateY = 0, scale = 1, displayValue = 'block') {
+       if (!el) return;
+       
+       el.style.display = displayValue;
+       el.style.opacity = '0';
+       el.style.transform = `translateY(${translateY}px) scale(${scale})`;
+       el.style.transition = 'none';
+       
+       setTimeout(() => {
+         el.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
+         el.style.opacity = '1';
+         el.style.transform = 'translateY(0) scale(1)';
+       }, 10);
+     }
+
+     function fadeOut(el, duration = 500, translateY = 0, scale = 1, after) {
+       if (!el) return;
+       
+       el.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
+       el.style.opacity = '0';
+       el.style.transform = `translateY(${translateY}px) scale(${scale})`;
+       
+       setTimeout(() => {
+         if (after) after();
+       }, duration);
+     }
+
+     // 页面切换逻辑
+     function setupPageTransitions() {
+       const startButton = document.getElementById('startButton');
+       const exploreButton = document.getElementById('exploreButton');
+       const bookCover = document.querySelector('.book-cover-3d');
+       const bookContent = document.getElementById('bookContent');
+       const bookEnd = document.getElementById('bookEnd');
+       const turnHint = document.getElementById('turnHint');
+       const pageControls = document.getElementById('pageControls');
+       let flipBook;
+       
+       // 开始翻阅按钮
+       startButton.addEventListener('click', function() {
+         // 淡出封面和按钮
+         fadeOut(bookCover, 500, -12, 0.98, () => {
+           bookCover.style.display = 'none';
+         });
+         fadeOut(startButton, 400, -8, 0.98, () => {
+           startButton.style.display = 'none';
+         });
+         
+         // 淡入书本内容
+         fadeIn(bookContent, 550, 14, 0.98, 'block');
+         fadeIn(turnHint, 550, 10, 1, 'flex');
+         fadeIn(pageControls, 550, 10, 1, 'block');
+         
+         // 初始化图片展示效果
+         initCarousels();
+         initFadeGalleries();
+         
+         // 初始化3D翻页
+         setTimeout(() => {
+           flipBook = new FlipBook(bookContent);
+         }, 100);
+       });
+       
+       // 探索星河按钮
+       exploreButton.addEventListener('click', function() {
+         alert('即将探索浩瀚星河...');
+         window.location.href = 'today history.html';
+       });
+     }
+
+         // 图片加载失败处理
+     function addImageFallbacks() {
+       const images = document.querySelectorAll('#bookContent img, .book-end img');
+       images.forEach((img) => {
+         const applyFallback = () => {
+           const svg = 'data:image/svg+xml;utf8,' +
+             '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+             '<rect width="100%" height="100%" fill="%23e0d6c0"/>' +
+             '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="28" fill="%238b5a2b">图片加载中</text>' +
+             '</svg>';
+           img.src = svg;
+           img.classList.add('img-fallback');
+         };
+         
+         img.onerror = function() {
+           this.onerror = null;
+           applyFallback();
+         };
+         
+         if (img.complete && img.naturalWidth === 0) {
+           applyFallback();
+         }
+       });
+     }
+
+     // 页面加载完成后初始化
+     document.addEventListener("DOMContentLoaded", function() {
+       createHistoricalItems();
+       setupPageTransitions();
+       addImageFallbacks();
+       
+       // 添加页面加载动画
+       document.body.style.opacity = 0;
+       setTimeout(() => {
+         document.body.style.transition = "opacity 1.5s ease-in";
+         document.body.style.opacity = 1;
+       }, 100);
+     });
+  </script>
+</body>
+</html>

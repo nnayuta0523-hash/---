@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高志航 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>高志航</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">未知 - 未知</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <img src="../images/高志航.png" alt="英烈照片">
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>籍贯</strong><span>吉林通化市政协的王维良等人</span></div><div class="info-item"><strong>职务</strong><span>抗日战争期间中国著名的空军抗日英雄、中国空军驱逐机部队司令兼第4航空大队大队长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                    <div class="tab " onclick="switchTab(2)">人物轶事</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>高志航(1907年5月14日—1937年11月21日) [1] ，原名高铭久，字子恒，辽宁通化(今吉林通化)人。中国空军王牌飞行员，民族英雄。1920年投笔从戎，考入东北陆军军官教育班，后到法国学习两年飞机驾驶，回国后在空军任职。抗日战争期间中国著名的空军抗日英雄、中国空军驱逐机部队司令兼第4航空大队大队长。2014年9月1日，被列入民政部公布的第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>高志航原名高铭久，1907年，出生在通化县三棵榆树镇三棵榆树村，为家中长子。</p>
+                    <p>1924年，东北军扩建空军后，他改名高志航，报名赴法国学习飞行。</p>
+                    <p>1926年，开始主修驱逐机专科，毕业后又授军士军衔前往南锡的法国陆军航空队第23驱逐团见习。</p>
+                    <p>1927年1月，19岁的高志航以优异成绩学成回国，随后被张学良将军任命为东北航空处飞鹰队少校(陆军衔)驾驶员，旋转任东北航空教育班少校教官。</p>
+                    <p>1931年9月18日，日本发动事变，占领沈阳。当晚高志航不顾家人劝阻，从皇姑屯车站南下寻求抗日出路。由北平奔南京航空署的朋友而去，来到军政部航空署所属的第四队，当了一名少校飞行员。</p>
+                    <p>1935年，高志航奉命去意大利考察空中驱逐技术及购买飞机。</p>
+                    <p>1937年8月13日，爆发了淞沪大战。因大雨中断联系多日的高志航，再也按捺不住焦躁的心情，强迫一架因雷雨迷航降落周家口的外国大福特运输机飞往南京，参加了空军高级将领会议，领受飞往杭州笕桥轰炸日军第三舰队的任务。</p>
+                    <p>1937年8月14日14点50分，日本海军第三舰队司令长谷川清命令驻台北的18架“九六式”陆上攻击机于空袭杭州笕桥机场，企图摧毁中国空军力量和机场设备。高志航率领第四空军大队上空迎击，缔造6比0的战果，首开对日抗战空战全胜纪录，被誉为“空军战神”。</p>
+                    <p>1937年11月21日，周家口机场接到报告，有11架日机向该机场飞来。他立即下令作战，然而此时日军战机已飞至机场上空，在日机的俯冲轰炸下高志航登上座机，刚进入机舱既被早有准备的日军战机投下的炮弹炸中而殉国，时年30岁。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>赴法学习</p>
+                    <p>张学良组建飞行大队，选拔学生到法国学习飞行技术。高志航因身高仅1.67米而落选，但他用法语给张学良写了一封信，并将名字“铭久”改成“志航”，表明决心。最终，他如愿前往法国牟拉纳航空学校和伊斯特陆军航空学校学习军事飞行。</p>
+                    <p>暂露头角</p>
+                    <p>1927年1月，19岁的高志航以优异成绩学成回国，随后被张学良将军任命为东北航空处飞鹰队少校(陆军衔)驾驶员，旋转任东北航空教育班少校教官。此间，由于他对技术精益求精，故每次演习均获得奖励。一次演习，他的右腿被弹出的操纵杆打断。经过两次手术，高志航的腿比原来短了一分。但他坚持要求重上蓝天，并提出试飞。当时的飞机简陋，飞行员没有玻璃罩子，整个身体露在外面。那张学良被高志航的精神打动，任命他为东北航空处飞鹰队队长。</p>
+                    <p>1931年，九一八事变后，由于南京国民政府“不抵抗”的命令，高志航誓死救国的壮志难酬。悲愤之下，他带着两个弟弟，躲在火车厕所里逃往关内。经同学介绍，他加入了南京航委会，获得空军第8队中尉分队长职位。之后，他通过自修，掌握了夜间不打灯起飞、倒飞和弧形飞等飞行绝技。当时掌握这些技术的人在国际飞行界凤毛麟角，在中国飞行员中更是独一无二，他因此晋升为空军教导总队少校总队副。</p>
+                    <p>拒绝挽留</p>
+                    <p>1935年，高志航奉命去意大利考察空中驱逐技术及购买飞机。他的特技表演征服了酷爱飞行的墨索里尼。墨索里尼希望以最高的酬金和最好的职位留下他。但是高志航回复：“我的职位在中国，我只愿做一名中国军人!”</p>
+                    <p>培养飞行员</p>
+                    <p>回国后，国民政府随即组建5个飞行大队，高志航调至南昌任第四大队大队长，并晋升中校，任空军教导团总队总队副。辖21、22、23中队，协助总队长毛邦初工作，同时在杭州笕桥中央航校开始训练新招募的飞行员。高志航为人严肃、刚直、忠厚，深得部下的信赖和拥护。</p>
+                    <p>培养出如刘粹刚、柳哲生、董明德、李桂丹、郑少愚、乐以琴、罗英德等空战英雄，如在武汉保卫战中英勇牺牲的李桂丹。他的另一学生刘善本1946年6月驾机飞抵延安，开创国民党空军驾机起义的先例，后为新中国空军的创建做出重大贡献。</p>
+                    <p>1936年，高志航任空军第四驱逐大队大队长。他对部下除在飞行技术上严格要求外，还经常向部下揭露日军侵略中国的罪行，用以激励部下仇恨敌人，保卫祖国的斗志。他常说：“现在你们都是具有很强战斗力的飞行员，今后一定要击落敌机，保卫祖国，否则就不是忠实的战斗员。大家要记住为国争光、为民出力、勇敢杀敌，使我们第四驱逐大队能够留名千古。”</p>
+                    <p>家喻户晓</p>
+                    <p>1936年10月31日蒋介石50华诞大庆。这天，航委会特别在南京举行了一次有英、德、意等国空军参加的空战技术和飞行特技表演。当时正留守杭州的高志航闻讯后，主动驾机前往参加。鹰三型战轰机为抗日战争初期，中国空军主力战机，又称霍克三(Hawk III)。第一次公开在国人面前是由第四大队大队长高志航少校率三十五架霍克三，在南京市明故宫机场上空编成“中正”二字的空中分列式，其间，他以自己的拿手好戏在空中尽情展示，博得场上各路嘉宾的阵阵喝彩，亦使几支欲争高下的外军特技队相形见绌。蒋介石观看后，询问表演的飞行员是谁。毛邦初说：“是高志航总队副在表演。”蒋介石立即命令召见。蒋介石对高志航说：“你的技术很高，赶超世界水平。”当即把自己的“天窗”号飞机奖给了高志航使用。很快，消息就通过国内外的各种媒体传了出去。从此，高志航的名字在军中几乎人人皆知。</p>
+                    <p>空军节</p>
+                    <p>1937年8月13日，淞沪会战爆发。日本海军第三舰队司令长谷川清计划空袭杭州、南昌、虹桥等几个中国机场，一举摧毁中国空军。当时，正值台风过境，中国空军决定主动进攻。8月13日，中国空军出动飞机76架次，分9批轰炸了日军司令部、弹药库、登陆码头等重要军事目标。</p>
+                    <p>长谷川清命令驻台北的18架“九六式”陆上攻击机于8月14日14点50分出动，空袭杭州笕桥机场，企图摧毁中国空军力量和机场设备。</p>
+                    <p>当天18时10分，杭州发出空袭警报。此时，中国空军第4大队第21、22、23中队已由河南周口起飞，经过恶劣气象条件的长途飞行，油料将尽，即将在笕桥机场降落。</p>
+                    <p>由于没有通讯设备，雨中的高志航只能以喊话、手势等命令降落的战机再次起飞，利用最后一点余油拦截日机。而他也迅速跳上美制霍克-3型飞机，带领两架僚机冲上天空。不到30分钟的战斗，第4大队共击落日机3架，击伤1架，己方仅1架战机轻伤。</p>
+                    <p>“八一四”空战告捷，打破了“日本空军不可战胜”的神话。8月15日，中日空军在南京、上海、杭州等地再次展开大规模空战。中国空军击落敌机17架，8月16日，再击落日机8架。为纪念首次空战胜利，南京国民政府将8月14日这一天定为“空军节”。</p>
+                    <p>而中国的“空军战魂”高志航也被各国媒体竞相报道。之后，高志航又屡建功勋，被晋升为空军上校驱逐机部队司令，直辖3个驱逐大队，并兼任第4大队大队长，第4航空大队亦被命名为“志航大队”。</p>
+                    <p>牺牲</p>
+                    <p>1937年11月21日，高志航奉命赴兰州接收苏联援华战机，转场至河南周口机场时，部队遭遇敌机空袭，伤亡惨重。高志航跨进座舱准备起飞迎战，但座机发动不了，战友们劝他暂时避一避。他说：“身为中国空军，怎么能让敌人的飞机飞在头上?” 就在他们第3次开机之时，密集的炸弹从空中投下，高志航连同14架飞机消失在一片火海中。殉国时的高志航，双手还紧紧握着飞机的操纵杆，时年30岁。</p>
+                    <p>个人生活</p>
+                    <p>情感经历</p>
+                    <p>高志航从法国回来后，在内蒙古执行任务的时候，遇见白俄流亡贵族葛莉儿，育有两女，夫妻感情极好。1932年，高志航进入中央航空署，但当时中央航空署规定，空军军官不能与外籍女子通婚。在“救国”和“爱情”只能选其一的情况下，高志航和妻子痛苦别离，葛莉儿被驱逐出境，从此音信全无。因为打仗，高志航将4岁的大女儿高丽良留在家乡，之后再未谋面。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

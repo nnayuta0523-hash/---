@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心声电文</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 便利贴颜色 - 柔和色调
+                        noteYellow: '#FFF9C4',
+                        notePink: '#FFCDD2',
+                        noteBlue: '#BBDEFB',
+                        noteGreen: '#C8E6C9',
+                        notePurple: '#EDE7F6',
+                        noteOrange: '#FFE0B2',
+                        // 木质色调
+                        woodLight: '#F2E4D0',
+                        woodMedium: '#D4B998',
+                        woodDark: '#A67C52',
+                        woodBrown: '#8B5A2B',
+                        woodAccent: '#704214',
+                        woodDarker: '#5D3A0F',
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'serif'],
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        handwriting: ['Ma Shan Zheng', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .note-shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1); }
+            
+            /* 木质纹理背景 - 留言板内部 */
+            .wood-grain-inner {
+                background-image: 
+                    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238B5A2B' fill-opacity='0.07' fill-rule='evenodd'/%3E%3C/svg%3E"),
+                    linear-gradient(145deg, #F2E4D0, #E8D6B5);
+            }
+            
+            /* 改进的木质边框 - 更真实的木条效果 */
+            .wood-frame {
+                position: relative;
+                border: 24px solid transparent;
+                border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='75' height='75' viewBox='0 0 75 75'%3E%3Cpath d='M0,0 L75,0 L75,75 L0,75 Z' fill='none' stroke='%235D3A0F' stroke-width='5' stroke-opacity='0.3'/%3E%3Cpath d='M0,0 L75,0 L75,75 L0,75 Z' fill='none' stroke='%23704214' stroke-width='3'/%3E%3C/svg%3E") 30 round;
+                border-radius: 6px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 5px 15px rgba(0, 0, 0, 0.2);
+                background-clip: padding-box;
+            }
+            
+            .wood-frame::before {
+                content: '';
+                position: absolute;
+                top: -24px;
+                left: -24px;
+                right: -24px;
+                bottom: -24px;
+                z-index: -1;
+                border-radius: 8px;
+                background-image: 
+                    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
+                    linear-gradient(30deg, #8B5A2B 0%, #A67C52 30%, #D4B998 70%, #A67C52 100%),
+                    url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.720-.264.888-.14 1.24.916 1.976 1.548 2.965 1.548 1.14 0 2.43-.864 2.43-2.14 0-1.52-1.694-2.466-3.375-3.002C25.137 15.272 24.701 15 24.25 15c-.477 0-.95.272-1.153.798-.467-1.17-1.392-2.466-3.375-3.002-1.24-.36-2.358.262-2.674.94.378-.104.758-.208 1.137-.312-1.24-.76-2.875-.542-3.813.76C12.277 13.242 12 14.017 12 14.814c0 1.42.952 2.662 2.66 3.188.153.04.305.082.456.124-.002-.14-.002-.282-.002-.424 0-2.208 1.892-4 4-4s4 1.792 4 4c0 .142-.001.284-.002.426.150-.04.303-.083.456-.124 1.708-.526 2.66-1.768 2.66-3.188 0-.797-.277-1.572-.761-2.236-.938-1.302-2.573-1.52-3.813-.76.379.104.76.208 1.137.312-.316-.678-1.434-1.3-2.674-.94-1.68.536-3.375 1.482-3.375 3.002 0 1.276 1.29 2.14 2.43 2.14.989 0 1.725-.632 2.965-1.548.168-.124.53-.001.888.14 1.17.466 1.856 1.638 1.856 2.908 0 1.76-1.44 3.2-3.2 3.2-1.76 0-3.2-1.44-3.2-3.2 0-.26.032-.516.094-.768-.01-.056-.018-.112-.028-.168C10.39 19.222 9.284 20 8 20 4.686 20 2 17.314 2 14s2.686-6 6-6c1.284 0 2.39.778 2.934 1.936-.01.056-.018.112-.028.168.062.252.094.508.094.768 0 1.76-1.44 3.2-3.2 3.2S5.6 18.24 5.6 16.48c0-2.436 2.42-4.416 5.458-4.896.06.01.12.018.18.028 1.804-1.18 3.946-1.856 6.28-1.856 5.334 0 9.6 4.266 9.6 9.6 0 2.334-.676 4.476-1.856 6.28.01.06.018.12.028.18.48.538 1.46 5.458 4.896 5.458 1.76 0 3.2-1.44 3.2-3.2-.002-.846-.358-1.638-.956-2.26-.01-.056-.018-.112-.028-.168.062-.252.094-.508.094-.768 0-1.76-1.44-3.2-3.2-3.2z' fill='%23704214' fill-opacity='0.25' fill-rule='evenodd'/%3E%3C/svg%3E");
+                background-size: 200px, 100% 100%, 100px;
+                background-blend-mode: overlay, multiply, screen;
+            }
+            
+            /* 边框内侧细节 */
+            .wood-frame::after {
+                content: '';
+                position: absolute;
+                top: -20px;
+                left: -20px;
+                right: -20px;
+                bottom: -20px;
+                border: 4px solid rgba(112, 66, 20, 0.15);
+                pointer-events: none;
+                border-radius: 6px;
+            }
+            
+            /* 木质边框角钉装饰 */
+            .wood-frame-corner {
+                position: absolute;
+                width: 24px;
+                height: 24px;
+                background-image: radial-gradient(circle at center, #C0C0C0 30%, #8A8A8A 70%);
+                border-radius: 50%;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+                z-index: 10;
+            }
+            
+            .wood-frame-corner:nth-child(1) { top: -12px; left: -12px; }
+            .wood-frame-corner:nth-child(2) { top: -12px; right: -12px; }
+            .wood-frame-corner:nth-child(3) { bottom: -12px; left: -12px; }
+            .wood-frame-corner:nth-child(4) { bottom: -12px; right: -12px; }
+            
+            .note-appear {
+                animation: fadeIn 0.6s ease-out forwards;
+                opacity: 0;
+            }
+            @keyframes fadeIn { to { opacity: 1; } }
+            
+            
+            .header-wood {
+                position: relative;
+                background-image: 
+                    url("image/bkgd2.jpg"),
+                    linear-gradient(to bottom, rgba(166, 124, 82, 0.85), rgba(139, 90, 43, 0.9));
+                border-bottom: 2px solid rgba(112, 66, 20, 0.4);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                overflow: hidden;
+            }
+            
+            /* 添加半透明历史背景图片 */
+            .header-wood::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-image: url("image/bkgd3.jpg" );
+                background-size: cover;
+                background-position: center;
+                opacity: 0.3;
+                z-index: 0;
+            }
+            
+            .header-content {
+                position: relative;
+                z-index: 1;
+            }
+            
+            .page-bg {
+                background-color: #F2E4D0;
+                background-image: 
+                    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a67c52' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            
+            /* 便利贴卷角效果 */
+            .note-curled {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .note-curled::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                border-width: 0 16px 16px 0;
+                border-style: solid;
+                border-color: rgba(0, 0, 0, 0.1) rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.3) rgba(0, 0, 0, 0.1);
+                box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+            
+            /* 石板留言墙内部装饰 */
+            .stone-wall-effect {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .stone-wall-effect::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-image: 
+                    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+                    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+                    radial-gradient(circle at 40% 90%, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+                    radial-gradient(circle at 60% 10%, rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+                background-size: 100px 100px;
+                pointer-events: none;
+                z-index: 0;
+            }
+            
+            /* 石板纹理 */
+            .stone-texture {
+                background-image: 
+                    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L100 0 L100 100 L0 100 Z' fill='transparent'/%3E%3Cpath d='M10,10 C20,5 30,15 40,10 C50,5 60,15 70,10 C80,5 90,15 90,10 L90,90 C90,95 80,85 70,90 C60,95 50,85 40,90 C30,95 20,85 10,90 Z' fill='none' stroke='%23000000' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M15,15 C25,10 35,20 45,15 C55,10 65,20 75,15 C85,10 85,20 85,15 L85,85 C85,90 85,80 75,85 C65,90 55,80 45,85 C35,90 25,80 15,85 Z' fill='none' stroke='%23000000' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E"),
+                    linear-gradient(to bottom, rgba(242, 228, 208, 0.9), rgba(232, 214, 181, 0.9));
+                background-blend-mode: overlay;
+            }
+            
+            /* 分隔线装饰 */
+            .section-divider {
+                height: 3px;
+                background: linear-gradient(90deg, transparent, rgba(139, 90, 43, 0.5), transparent);
+                margin: 2rem 0;
+            }
+
+            /* 打字机效果 */
+            .typewriter {
+                overflow: hidden;
+                border-right: 2px solid #8B5A2B;
+                white-space: nowrap;
+                margin: 0 auto;
+                letter-spacing: 0.05em;
+                animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            }
+
+            @keyframes typing {
+                from { width: 0; }
+                to { width: 100%; }
+            }
+
+            @keyframes blink-caret {
+                from, to { border-color: transparent; }
+                50% { border-color: #8B5A2B; }
+            }
+        }
+    </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-bg min-h-screen py-8">
+    <!-- 标题区域 - 添加半透明背景图片 -->
+    <header class="header-wood py-12 shadow-md mb-8">
+        <div class="container mx-auto px-4 text-center header-content">
+            <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-serif font-bold text-white mb-2 text-shadow drop-shadow-md">心声电文</h1>
+            <p class="text-white/90 max-w-2xl mx-auto text-base md:text-lg">公共留言板 · 让历史记忆被更多人看见</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4">
+        <!-- 宽木质边框的留言板容器 -->
+        <div class="max-w-6xl mx-auto wood-frame rounded-sm mb-12 relative">
+            <!-- 四个角钉 -->
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            
+            <div class="wood-grain-inner p-6 md:p-10 stone-texture stone-wall-effect">
+                <h2 class="text-xl md:text-2xl font-serif font-bold text-woodBrown mb-6 text-center drop-shadow-md relative z-10">历史记忆留言区</h2>
+                
+                <!-- 装饰性分隔线 -->
+                <div class="section-divider mb-8"></div>
+                
+                <!-- 便利贴容器 -->
+                <div id="stickyNotesContainer" class="relative min-h-[550px] mb-6">
+                    <div id="emptyState" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center text-woodBrown/60 z-10">
+                        <i class="fa fa-book text-5xl text-woodBrown/40 mb-3"></i>
+                        <p>暂无留言，成为第一个留下记忆的人吧</p>
+                    </div>
+                    
+                    <!-- 石板墙装饰元素 -->
+                    <div class="absolute top-4 left-4 w-16 h-16 rounded-full bg-woodBrown/5 border-2 border-woodBrown/10"></div>
+                    <div class="absolute bottom-8 right-6 w-12 h-12 rounded-full bg-woodBrown/5 border-2 border-woodBrown/10"></div>
+                    <div class="absolute top-1/3 right-10 w-10 h-10 rotate-45 bg-woodBrown/5 border-2 border-woodBrown/10"></div>
+                </div>
+                
+                <!-- 装饰性分隔线 -->
+                <div class="section-divider mt-8"></div>
+                
+                <!-- 留言墙说明 -->
+                <div class="text-center text-woodBrown/70 text-sm mt-6 italic">
+                    <p>每一张便利贴都是一段珍贵的历史记忆</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 留言按钮 -->
+        <button id="writeNoteBtn" class="fixed bottom-6 right-6 bg-woodDark hover:bg-woodAccent text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-xl transition-all transform hover:scale-110 z-40">
+            <i class="fa fa-pencil"></i>
+        </button>
+        
+        <!-- 留言表单 -->
+        <div id="messageFormContainer" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+            <div class="wood-frame bg-woodLight max-w-md w-full p-6 relative">
+                <!-- 四个角钉 -->
+                <div class="wood-frame-corner"></div>
+                <div class="wood-frame-corner"></div>
+                <div class="wood-frame-corner"></div>
+                <div class="wood-frame-corner"></div>
+                
+                <h2 class="text-xl font-serif font-bold mb-4 text-woodBrown">写下您的记忆</h2>
+                <form id="messageForm" class="space-y-4">
+                    <div>
+                        <label class="block text-woodBrown/80 mb-1 text-sm">姓名（可选）</label>
+                        <input type="text" id="name" class="w-full px-3 py-2 border border-woodMedium/40 rounded bg-white/90 focus:border-woodDark focus:outline-none focus:ring-1 focus:ring-woodDark/30 transition-colors" placeholder="您的姓名">
+                    </div>
+                    <div>
+                        <label class="block text-woodBrown/80 mb-1 text-sm">留言内容</label>
+                        <textarea id="message" rows="4" class="w-full px-3 py-2 border border-woodMedium/40 rounded bg-white/90 font-handwriting text-lg focus:border-woodDark focus:outline-none focus:ring-1 focus:ring-woodDark/30 transition-colors" placeholder="请写下您的记忆或感悟..." required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-woodBrown/80 mb-2 text-sm">是否公开</label>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center text-woodBrown/80">
+                                <input type="radio" name="display" value="true" checked class="mr-2 text-woodDark focus:ring-woodDark">
+                                <span>公开</span>
+                            </label>
+                            <label class="flex items-center text-woodBrown/80">
+                                <input type="radio" name="display" value="false" class="mr-2 text-woodDark focus:ring-woodDark">
+                                <span>不公开</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-woodDark hover:bg-woodAccent text-white py-2 rounded transition-colors shadow-md hover:shadow-lg transform hover:scale-[1.02] active:scale-100">
+                        提交留言
+                    </button>
+                </form>
+                <button id="closeForm" class="absolute top-4 right-4 text-woodBrown/60 hover:text-woodBrown text-lg transition-colors">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 结尾弹窗 -->
+    <div id="endPopup" class="fixed inset-0 bg-black/70 flex items-center justify-center hidden z-50">
+        <div class="wood-frame bg-woodLight max-w-2xl w-full mx-4 p-8 relative">
+            <!-- 四个角钉 -->
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            <div class="wood-frame-corner"></div>
+            
+            <div class="text-center">
+                <h3 class="text-2xl font-serif font-bold text-woodBrown mb-4">致各位访客</h3>
+                <p id="typewriterText" class="text-lg text-woodBrown/90 leading-relaxed typewriter"></p>
+            </div>
+            <button id="closePopup" class="absolute top-4 right-4 text-woodBrown/60 hover:text-woodBrown text-lg transition-colors">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-woodMedium/30 py-6 text-center text-woodBrown/70 text-sm mt-12 rounded-lg mx-4 shadow-inner">
+        <p>抗日战争记忆留言板 · 让历史永远被铭记</p>
+    </footer>
+
+    <script>
+        // 后端API地址
+        const API_URL = "http://localhost:3000";
+        
+        // 结尾弹窗文本
+        const endMessage = "小同志，时间差不多啦！知往鉴来，向史而新，我们下次再会。铭记历史，珍爱和平，让我们共同守护这份来之不易的安宁。";
+        
+        // 加载所有公开留言
+        async function loadPublicNotes() {
+            try {
+                const response = await fetch(`${API_URL}/notes`);
+                const notes = await response.json();
+                
+                const container = document.getElementById('stickyNotesContainer');
+                const emptyState = document.getElementById('emptyState');
+                
+                // 清空现有内容
+                Array.from(container.children).forEach(child => {
+                    if (child.id !== 'emptyState' && !child.classList.contains('absolute')) child.remove();
+                });
+                
+                if (notes.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                
+                emptyState.classList.add('hidden');
+                // 便利贴颜色选项
+                const colors = [
+                    'noteYellow', 'notePink', 'noteBlue', 
+                    'noteGreen', 'notePurple', 'noteOrange'
+                ];
+                const containerWidth = container.offsetWidth - 280;
+                const containerHeight = container.offsetHeight - 220;
+                
+                notes.forEach((note, index) => {
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const rotation = (Math.random() * 5 - 2.5).toFixed(1); // 较小的旋转角度
+                    const left = Math.floor(Math.random() * containerWidth);
+                    const top = Math.floor(Math.random() * containerHeight);
+                    
+                    const noteEl = document.createElement('div');
+                    noteEl.className = `absolute note-shadow p-4 w-56 md:w-64 rounded note-curled ${color} note-appear cursor-pointer transition-transform hover:scale-105 hover:z-10`;
+                    noteEl.style.left = `${left}px`;
+                    noteEl.style.top = `${top}px`;
+                    noteEl.style.transform = `rotate(${rotation}deg)`;
+                    noteEl.style.animationDelay = `${index * 0.1}s`;
+                    noteEl.style.zIndex = index;
+                    
+                    const date = new Date(note.timestamp);
+                    const formattedDate = `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2, '0')}-${date.getDate()}`;
+                    
+                    noteEl.innerHTML = `
+                        <div class="font-handwriting text-base md:text-lg mb-3 leading-relaxed">${note.content}</div>
+                        <div class="border-t border-gray-300/40 pt-2 text-xs md:text-sm text-gray-700/80 flex justify-between">
+                            <span>${note.name || '匿名'}</span>
+                            <span>${formattedDate}</span>
+                        </div>
+                    `;
+                    container.appendChild(noteEl);
+                });
+            } catch (error) {
+                console.error('加载留言失败:', error);
+                alert('加载留言失败，请稍后再试');
+            }
+        }
+        
+        // 提交新留言到服务器
+        async function submitNote(name, content, display) {
+            try {
+                const response = await fetch(`${API_URL}/notes`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        content,
+                        display: display === 'true',
+                        timestamp: new Date().toISOString()
+                    })
+                });
+                
+                if (response.ok) {
+                    return true;
+                }
+                throw new Error('提交失败');
+            } catch (error) {
+                console.error('提交留言失败:', error);
+                return false;
+            }
+        }
+        
+        // 打字机效果函数
+        function typeWriter(text, element, speed = 80) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        
+        // 显示结尾弹窗
+        function showEndPopup() {
+            const popup = document.getElementById('endPopup');
+            const typewriterText = document.getElementById('typewriterText');
+            
+            popup.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // 启动打字机效果
+            typeWriter(endMessage, typewriterText, 80);
+        }
+        
+        // 事件监听
+        document.addEventListener('DOMContentLoaded', () => {
+            // 加载留言
+            loadPublicNotes();
+            
+            // 表单控制
+            const formContainer = document.getElementById('messageFormContainer');
+            document.getElementById('writeNoteBtn').addEventListener('click', () => {
+                formContainer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            document.getElementById('closeForm').addEventListener('click', () => {
+                formContainer.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+            
+            // 结尾弹窗控制
+            document.getElementById('closePopup').addEventListener('click', () => {
+                document.getElementById('endPopup').classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+            
+            // 点击表单外部关闭
+            formContainer.addEventListener('click', (e) => {
+                if (e.target === formContainer) {
+                    formContainer.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // 点击弹窗外部关闭
+            document.getElementById('endPopup').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('endPopup')) {
+                    document.getElementById('endPopup').classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // 提交表单
+            document.getElementById('messageForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const content = document.getElementById('message').value.trim();
+                const display = document.querySelector('input[name="display"]:checked').value;
+                
+                if (content) {
+                    const success = await submitNote(name, content, display);
+                    if (success) {
+                        formContainer.classList.add('hidden');
+                        document.body.style.overflow = '';
+                        document.getElementById('messageForm').reset();
+                        loadPublicNotes(); // 重新加载留言
+                        
+                        // 等待3秒后显示结尾弹窗
+                        setTimeout(showEndPopup, 3000);
+                        
+                        alert(display === 'true' ? '留言已公开！' : '留言已保存！');
+                    } else {
+                        alert('提交失败，请稍后再试');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

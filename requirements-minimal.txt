@@ -1,0 +1,8 @@
+# 最小依赖版本 - 只包含运行必需的核心包
+Flask>=2.0.0
+Flask-CORS>=3.0.0
+openai>=1.0.0
+dashscope>=1.0.0
+pydub>=0.25.0
+requests>=2.25.0
+beautifulsoup4>=4.9.0

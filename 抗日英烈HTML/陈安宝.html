@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈安宝 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>陈安宝</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1891 - 未知</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>籍贯</strong><span>浙江省人</span></div><div class="info-item"><strong>职务</strong><span>国民革命军陆军第29军军长兼第79师师长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                    <div class="tab " onclick="switchTab(2)">本地作新小学的一个老师家，离安宝家不远。一次，这位老师对安宝的父亲说：“老陈呵，我看你家的安宝十分聪明伶俐，年纪这么大了，还不送他去读点书，认识几个字，将来要后悔的。” 老陈说：“老师，你也知道，我家十分穷，哪有钱拿来给他读书?”</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>陈安宝(1891年～1939年)，字善夫，1891年出生于浙江黄岩县横街乡马院村  (今台州市路桥区横街镇马院村)，国民革命军陆军第29军军长兼第79师师长，国民政府为陆军上将。 2014年9月，陈安宝名列民政部第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>家境贫寒，少年父母双亡，自幼聪明好学，敢作敢为。得以免费在当地作新小学读书。他学习成绩优秀，尊师敬长，深受老师的喜爱和同学们的拥戴。由于家庭生活窘迫，陈安宝中途辍学。清末时期，朝政腐败，国事衰微，陈安宝立志寻求民族革命，富国强兵之路。不久辛亥革命爆发，陈安宝在革命浪潮影响下，决心从军救国。 1911年底，安宝20岁，他从家乡赶到南京，考入当时南京临时政府属下的入伍生队，不久，又转到湖北陆军预备学堂学习。后转保定军校，成为该校第三期学员。在校期间，他刻苦认真，孜孜不倦，以优异成绩赢得好评。</p>
+                    <p>1916年毕业，在浙江陆军第二师任排、连长。1926年，二师响应北伐，改编为国民革命军第二十六军，先后在该军一师、六师任营长，参加了北伐西征各大战役，身经战斗40多次。1930年升任三十三团团长。1931年升任十七旅旅长。1933年调任七十九师副师长，1935年任师长，部队先后驻扎在黔南和陕西一带。1936年，他率第七十九师驻在贵阳南部的独山镇。</p>
+                    <p>1937年7月7日，卢沟桥事变爆发，多次请缨上阵杀敌。陈安宝将军奉令率全师到河南省辉县一带集结，加入程潜将军领导的第一战区的战斗序列，10月，陈安宝奉命向南开拔到松沪一带;坚持该防线数月，完成了上级交给的阻击牵制敌人的任务。1938年2月，陈安宝奉命率部队从诸暨渡富春江向余杭的敌人攻击;1938年12月，陈安宝专任军长。</p>
+                    <p>1939年3月17日，南昌会战打响，陈安宝在南浔一线阻击101师团。27日南昌失守，陈率79、26、预6师及江西保安12团，守卫鄱阳湖东西两岸和抚河东岸。4月22日，南昌反击战开始，79师划归32集团军总司令上官云相指挥，渡抚河，克谢埠市，攻至南昌附近冈下、关村、莲塘，与各主攻部队向纵深发展，克复机场、车站，突入南昌城防工事。27日，日机狂轰滥炸，并施放毒气;日军增援部队突破阻击。双方主力在莲塘血战，反复争夺，79师伤亡惨重，段朗如被上官云相以“胆怯畏缩，贻误战机”的罪名，军前正法。</p>
+                    <p>5月5日，陈安宝赴莲塘指挥3个师主攻南昌。6日晨，日军增援部队赶到 [，日机狂炸指挥部。日军主力在优势炮火掩护下，疯狂反攻，经激烈反复争夺，阵地逐渐缩小。下午4时，敌军一部分已侵入桐树庙西北高地，直接威胁到整个部队的安全。陈安宝急率师长刘雨卿、参谋长徐志勋督促、带领身边仅余的特务排向敌人反攻，很快夺回了被敌侵占的桐树庙西北高地，而26师师长刘雨卿受重伤。</p>
+                    <p>5时10分在左翼龙里张阵地，战士们与日军展开肉搏战，战况之惨烈前所未有。预备队拼光。陈安宝仅带数人冒炮火往前沿督战，途经姚庄中弹牺牲，壮烈殉国，战场仅拾一腿，终年48岁。南昌会战第二战役失败。灵柩返乡，沿途群众自发设祭。</p>
+                    <p>1940年8月，中国共产党也在延安为抗日民族英雄张自忠、陈安宝、郑作民、钟毅绪将军举行公祭，延安各界举行追悼大会。毛泽东、朱德、周恩来亲自题写了挽词，还以延安各界名义给他们的家属发了慰问电。</p>
+                    <p>浙江省人民政府于1983年12月批准，授予革命烈士称号。</p>
+                    <p>主要事迹</p>
+                    <p>出资建学校</p>
+                    <p>陈安宝，台州市路桥人，一八九一年他生于横街马院的一户农民家庭。由于家境十分贫穷，陈安宝从小就帮助家庭干活，他与当地的孩子一道打猪草给猪吃，抓蚱蜢给鸡吃。稍大一点，就去田里抓泥鳅、黄鳝，拿到街上卖。再大一点，就跟着父亲去田里干活，如摸田、车水。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>老师说：“我也知道你家无钱，我去同校长说，尽量减免学费。”</p>
+                    <p>作新小学的校长是个热道心肠的人，他一心想为国家培养栋梁之材，听了老师的介绍，知道安宝年小懂事，品质优良，于是同意全免他的学费。</p>
+                    <p>安宝没有辜负校长老师的期望，自进入作新读书以来，成绩十分优异，而且尊师爱友，校里的杂务争着去干，校长老师夸奖不已。</p>
+                    <p>但由于家庭经济确实困难，学费虽免，家里却负担不了他的生活费，安宝只好中途辍学，回家帮助父亲干活。校长老师十分惋惜，只好送些书籍给他，叮嘱他闲时不忘学习。</p>
+                    <p>不久辛亥革命爆发，安宝决心从军报国。他把这个想法对校长和老师说，他们都十分赞成。校长说：“安宝呵，这是你报效国家的机会，要好好干，不要辜负我们的期望。”校长拿出自己积蓄下来的钱，其他老师也都买了一些用品，师生依依不舍地告别。</p>
+                    <p>陈安宝每次变化、战斗、提升，都写信告诉作新小学的校长老师，感谢他们的培养。而校长的回信告诉他家乡民众期待着他杀乱立功，为家乡争光，作新小学的学生们把他当作榜样，长大为国出力，使他都感到十分温暖，周身充满力量。 不过后来一段时间，他没有接到校长来信。向家乡的亲人打听，才知道作新小学房屋破损陈旧，无钱修理，校长终日愁眉苦脸，因为学校办不下去了。</p>
+                    <p>安宝得到这样消息，也急得不得了，自思现在战事吃紧，无法回去，立即慷慨解囊，寄钱到家乡，叫校长重新选址，建造新的作新小学。</p>
+                    <p>新校舍建洋屿街边，崭新的小洋房式，是当时当地最好的建筑，周边的群众为之骄傲。家乡的民众十分感谢陈安宝将军的义举，就把作新小学命名为“安宝小学”。</p>
+                    <p>北伐建功勋</p>
+                    <p>1916年，陈安宝从保定军校毕业，服役于当时浙江陆军第二师，担任排长和连长。作为一个军人，他执行命令坚决，作战勇敢，善于与士兵打成一片，颇有大将之才，深受长官的赏识。但当时国内形势混乱，军阀内战连绵不断，黎民百姓痛苦不堪，陈安宝深感救国强兵之志无法实现，经常闷闷不乐。</p>
+                    <p>1926年7月，北伐开始，国民革命军攻势凌厉，势如破竹，进入浙江、湖北、江西等地。陈安宝认为这是实现国家民族统一的好时机，决心参加革命军推翻、扫除腐朽的北洋军阀势力，竭力报效民族和国家。他随当时所在的部队加入北伐军的行列，担任第二十六军第一师营长与第六师第三十三团营长，参与了北伐时期的许多次重大战役。</p>
+                    <p>1930年春天，被提升为第六师第三十三团团长。</p>
+                    <p>1931年，被任命为第十七旅旅长。</p>
+                    <p>1932年，陈安宝调任为第七十九师副师长，</p>
+                    <p>1935年晋升为第七十九师师长。</p>
+                    <p>1936年，他率第七十九师驻在贵阳南部的独山镇。“西安事变”后，第七十九师奉令调到陕西潼关一带驻防，受第四十六军军长樊崧甫节制，与东北军对峙。不久西安事变和平解决，蒋介石同意国共合作，共同抗日，当时陈安宝将军深虑内战大爆发，必引起亡国危险，因而，他对和平解决西安事变，避免内战，一致抗日表示衷心的拥护和赞成。</p>
+                    <p>抗日立大功</p>
+                    <p>1937年7月7日，芦沟桥事变爆发，第二十九军官兵在北平南苑一带奋起抵抗，佟麟阁、赵登禹两将军壮烈殉国。时任第七十九师师长的陈安宝将军闻讯热血沸腾，上书第四预备军司令长官请缨抗战，多次请缨上阵杀敌。不久，陈安宝将军奉令率全师到河南省辉县一带集结，加入程潜将军领导的第一战区的战斗序列，准备在平汉路一线阻止日军。</p>
+                    <p>1937年8月13日，日本侵略军又在上海发动大规模的武装进攻，妄图一举攻占我政治、经济重镇上海，逼迫首都南京，迫使政府投降。在全国抗日高潮的鼓舞下，政府集中全国海、空军三分之一以上的精锐陆军，保卫上海，抵抗日军的进攻。由于上海地区地形狭小，有利于敌人集中海、陆、空军的优势炮火，而我方装备低劣，损失很大。</p>
+                    <p>8月30日，日本侵略军大规模进攻上海。时驻防上海的第八十八、第八十九两师，伤亡惨重，由第十一师接防。日军继续猛攻，敌舰上远程炮弹，如雨点般向我军阵地轰击。敌机三架一组，九架一队轮番轰炸，第十一师也溃不成军，转由胡宗南的第一师接防。</p>
+                    <p>10月，陈安宝奉命向南开拔到松沪一带。</p>
+                    <p>10月底，陈安宝将军奉令率第七十九师星夜增援淞沪前线抗日军队。</p>
+                    <p>11月5日，日本侵略军由于强攻上海不下，于是利用其海空优势火力的掩护，让日军第六、第十八，第一一四师团在杭州湾金山卫登陆突袭，妄图分兵侵犯平湖，从西面截断我沪杭路交通，攻击我上海守军侧背，达到击溃我部，突破上海我部防线的目的。在这万分危急的时刻，第七十九师在陈安宝将军率领下刚好到达嘉兴，马上以急行军速度连夜赶到平湖以东，在独山、虎啸桥、广陈镇一线布防。</p>
+                    <p>6日凌晨，第七十九师刚进入阵地，就与日军展开了激烈的战斗。日军在飞机、海军炮火的掩护下，向第七十九师的防线发起了猛烈冲击。第七十九师担任的防线近八十里，兵力不足，装备也很差，但是陈安宝将军亲临前线，指挥抗战将士，从容应战，打退了日军的一次次进攻。阵地前面躺满了日军的尸体，全军将士却越战越勇，坚守该线阵地达10天之久。</p>
+                    <p>15日夜，陈安宝才奉命率领部队到崇德，扼守临平以东、沪杭路及运河正面等地。坚持该防线数月，完成了上级交给的阻击牵制敌人的任务。</p>
+                    <p>1938年2月，陈安宝奉命率部队从诸暨渡富春江向余杭的敌人攻击。2月14日，陈安宝采取“围城打援”的办法，用一部分兵力直扑余杭城垒，另一部分则在中途设伏，袭击从杭州方面来的敌援军。中途设伏的部队与敌援军激战一昼夜，敌人损失惨重，用20多辆载重车载尸逃回去。</p>
+                    <p>3月1日，部队向东分兵越过京杭国道，突入敌后，在德清、崇德，新市、青镇及铁道、公路、运河沿线一带活动。七十九师在敌后开展政治工作，安抚在侵略军铁蹄下幸存下来的黎民百姓，收编了当地民兵五千多，还在杭州、嘉兴等沦陷城市秘密埋伏人员，组织力量抗日游击队，准备约定日期举行暴动。并多次与日军进行作战，其间击毙敌人、缴获枪械、炸毁车辆、击沉艇船无法统计。粉碎了日军的数次扫荡，使浙西根据地得以巩固发展。 1938年6月，第七十九师奉令沿杭徽路经祁门、浮梁到达东乡一带活动。7月下旬，陈安宝因战功升为第二十九军军长兼七十九师师长，管辖第四十、第七十九两师，他率部队进驻江西永修，在涂家埠、吴城以北地区布防。</p>
+                    <p>8月20日，日军第一百零一师团进攻长江南岸星子。陈安宝率七十九师星夜进占德安以北的乌石门一带阵地，掩护友军安全移动。</p>
+                    <p>9月上旬，德星公路西孤岭、烂泥塘一带友军第五十二、第一百五十九、第一百六十、第一百九十各师伤亡过重，局势相当紧张，陈安宝受命率领七十九师驰赴接替。</p>
+                    <p>11日，在隘口与敌一百零—师团开始接触，四十师也加入了战斗。日军凭借鄱阳湖海炮及陆空军优越武器向我连续进攻。陈不眠不休、督部奋战，并不时组织反攻，坚守了31个昼夜。这一阶段，陈安宝与叶肇、王敬久两军奋勇抵抗，一共坚持三个月。</p>
+                    <p>10月中旬，七十九师因伤亡过重，抽回整休补充。</p>
+                    <p>12月，陈安宝专任军长，七十九师师长一职由副师长段朗如继任。同时，第一百零二师归入二十六军建制，编为甲种军。陈安宝将军率部担任至德湖口和鄱阳湖东南岸守备任务，在该地的第二十六师也归属于陈安宝将军的麾下。</p>
+                    <p>浴血南昌城</p>
+                    <p>1939年2月中旬，东京日军大本营陆军部同意冈村宁茨中将的建议：为了确保武汉几十万日军战养补给，必须确保长江水路交通这条生命线。天皇批准了攻占南昌计划，并派教育总监西尾寿造大将和陆军大臣板垣征四郎中将来华主持协调这次作战。冈村宁茨得到命令，立即着手调动集结部队，抓紧进行战前准备。</p>
+                    <p>2月28日，在重庆的蒋介石和统帅部的将领们，已从武汉日军集结的种种迹象中，判断出：日军第十一军将进攻南昌。当即电令第九战区代理司令长官薛岳将军;速将武长路上可移动之兵力增进永修、武宁一带，而主力出击部队应用于武宁方面。陈安宝率领七十九师从浮梁兼程到东乡部署抚河和鄱阳湖防务。</p>
+                    <p>1939年3月，日军越过修河进犯南昌。日军凭借其大量的汽车、舰船和优良的装备，迅速调动集结了第一零一、第一零六、第一一六、第六等四个主力师团的兵力，以及重炮兵四个半联队，战车一个半联队和海军、空军一部，在第十一军司令官冈村宁次指挥下，从3月17日拂晓开始，分三路向鄱阳湖西面中国军队全线发动进攻。中国各部队措手不及，仓促应战，陷入了全线被动的状态。</p>
+                    <p>3月23日，吴城失守。</p>
+                    <p>3月26日，日军迂回包围了南昌城，并在南昌城和市郊与中国第三十二军一部、南昌市警备队展开激烈巷战和争夺战。全城火光冲天，狼烟四起，喊杀声震天。大街小巷，无处不在展开惨烈的肉搏战。</p>
+                    <p>3月27日夜。南昌城停止了枪声，日军完全占领了市区。</p>
+                    <p>4月上旬，敌二百零—师团佐滕旅团一部窜抵梁家渡西岸。</p>
+                    <p>4月16日。蒋介石命令第九战区反攻，限令薛岳夺回南昌。下旬，七十九师段朗如部奉命与预十师、十六师同归第三十二集团军总司令上官云相指挥，段师接受了攻袭南昌的任务，其抚河遗防由二十六师周旅接替，陈安宝仍然担任鄱阳湖东南岸和抚河东岸的守备。</p>
+                    <p>4月25日，段师开始行动，由于指挥失当，到27日，仍未奏功。陈安宝急忙从东乡驰赴进贤，准备就近从中匡正。</p>
+                    <p>28日，他力促段朗如渡河指挥，要段所部七十九师和二十六师王旅速向南昌进击，并一再劝勉。</p>
+                    <p>29日，得到总司令部电讯，段朗如渡河后同敌人稍有接触就南向新村墟逃走了。陈安宝开始不相信这是事实，因为七十九师是他亲手训练的主力部队，等到证实后，他难过得好几天没有吃饭。</p>
+                    <p>5月3日，上官云相集团军所部第二十九军军长陈安宝中将接到命令，令他率预五师、二十六师和七十九师的二三七团攻击南昌，限5日到达，时间只有三天。当时因日期急迫，陈安宝未等部队全部调齐，就先行带领幕僚奔赴荏港指挥，并命令预五师和二三七团迅速集合从瑶湖经过红门桥，约定本月五日突入南昌。4日晚上，陈安宝带着第七十九师王团和二十六师主力在荏港渡抚河。半夜时分，已进抵抚河以西的支流，由于渡船太少，加上躲避敌机侦察轰炸，到5日上午11时才潜渡完毕。部队渡过河后，立即在敌据点间曲折的田径上跑步前进，准备从铁道西边向南昌挺进。</p>
+                    <p>5日下午2时许，部队通过公铁路抵达沙窝章村，先头部队周团遭到敌人袭击。不久，周团在桐树庙西北高地被敌军粘住，同时，在军、师部后面的通信连，辎重排和王、谢两团也被高坊的敌人拦腰截断。陈安宝当机立断，命令周团迅速赶走正面的敌人继续前进，一起赶跑高坊的敌人，准备和被截断的各部队联络。等到4时30分，因为敌军盘踞的各个据点工事坚固，前面和后面的战斗都没有进展，部队与敌人胶着于高坊北端的夏庄、吴庄、沙窝章村和西北高地山里姚、龙里张一线。</p>
+                    <p>6日拂晓后，日军向陈安宝的部队发起攻击，炮火比昨天更加密集，步兵也增加了，六架飞机不断轮流轰炸，陈部所占地域狭小，伤亡十分严重。他仔细察看周围地形后，知道白天不容易突围，就督令将士沉着应战，准备在天黑后冲破敌人的包围圈继续向南昌挺进。</p>
+                    <p>午后4时，战斗越来越激烈，敌军一部分已侵入桐树庙西北高地，直接威胁到整个部队的安全。陈安宝急率师长刘雨卿、参谋长徐志勖督促带领身边仅余的特务排向敌人反攻，很快夺回了被敌侵占的桐树庙西北高地，而刘师长却负伤了。</p>
+                    <p>5时10分，左翼龙里张方面敌我格斗已陷于混战状态。陈安宝留下的预备队已经用完，他就带着随从官兵冒着猛烈的敌机炮火赶往督战，在中途的田塍上，不幸中了敌弹，伤及心脏，壮烈殉国。时为民国28年(1939)5月6日下午5时15分。</p>
+                    <p>英烈祭奠</p>
+                    <p>5月7日。正在策划组织反攻南昌的薛岳将军，惊闻陈安宝军长以身殉国的噩耗，悲痛欲绝，泪如雨下。</p>
+                    <p>反攻南昌的战斗已进行了半个多月。薛岳将军面对旷野之上尸山血海，深知已无法克复南昌。决心主动承担南昌失守责任，向蒋介石去电：“安宝南浔苦战，迭挫凶锋。今安宝壮烈殉国，伤悼已深，敬请重恤。岳指挥无方，南昌未克，而丧我忠良，敬请重罚，以慰英烈。”蒋介石接收到薛岳电报的当天，向薛岳和第三战区顾祝同上将回电：“国军对南昌之攻击兼旬，师久无功，屯兵坚城之下，敌已有备，难以奏效。令第三、第九两战区停止对南昌之攻击。”</p>
+                    <p>5月9日。我军已完全停止攻城，南昌会战结束。此次会战，日军伤亡共计：24000余人;中国军队伤亡总计：51378人。</p>
+                    <p>1939年夏，陈安宝烈士的灵柩运回家乡，安葬在家乡横街山，沿途数万群众设祭，悼念抗日英雄魂归故里。</p>
+                    <p>1940年7日7日，国民政府发布命令，追赠陈安宝烈士为陆军上将。褒扬令中提到：“陆军第二十九军军长陈安宝，久经战阵，夙著勋劳，珔领军符，盖以捍卫国家自矢，南浔诸役，督率所部，奋勇转战，屡挫凶锋，不幸在莲塘阵地殉职，深堪轸悼，应予明令褒扬，交军事委员会从优议恤，生平事迹，存备宣付国史馆，以彰忠烈。”</p>
+                    <p>1940年8月，中国共产党也在延安为抗日民族英雄张自忠、陈安宝、郑作民、钟毅绪将军举行公祭，延安各界举行追悼大会。在中央大礼堂举行追悼大会时，悬挂着毛泽东主席的《尽忠报国》、朱德总司令的《取义成仁》、周恩来副主席的《为国捐躯》和各方面的挽联很多很多。朱总司令在会上讲了话。会后，大会给张、陈、郑、钟诸将军的家属都发了慰问电。</p>
+                    <p>10月7日《新华日报》第二版曾报导了“延安各界追悼张司令自忠、陈军长安宝、郑师长作民、钟师长毅诸将军大会”的消息。</p>
+                    <p>1983年12月，中华人民共和国民政部正式追认陈安宝为革命烈士。</p>
+                    <p>1984年4月6日，黄岩县人民政府决定，将抗战初期陈将军捐资重建的作新小学，恢复以烈士命名的“安宝小学”。</p>
+                    <p>1995年3月23日，路桥区由横街镇等单位发起修建了安宝小学和安宝将军墓。 安宝墓巍然矗立在横街山顶，从南面上顶，首先看到的是朱总司令、周副主席的题词手迹。陵园前屏为前国防部长张爱萍题写的“陈安宝烈士陵园”，陵右边亦是张爱萍上将的题词：“为国捐躯，名垂青史”，左边是郑洞国的题词：“气壮华夏，国魂永存”。陵正面镶嵌着巨幅将军铸铁人面像浮雕，人面像左下是一巨型铁拳雕塑。左道是原台州市副市长张廷竹撰写的：《重建抗日名将陈安宝烈士墓记》，从陵道上去，则是安宝墓，墓前右前方矗立五米高的碑柱，刻着原中央军委副主席、国务委员兼国防部长迟浩田上将题写的“抗日名将陈安宝之墓”。整个陵园气象恢宏，庄严肃穆。</p>
+                    <p>它弘扬爱国主义，教育子孙后代永记民族历史，树立尽忠报国的思想。</p>
+                    <p>2014年9月，陈安宝将军名列第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

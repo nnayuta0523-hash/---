@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐淮源 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>唐淮源</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1886 - 1941</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1886年 - 1941年</span></div><div class="info-item"><strong>籍贯</strong><span>云南省人</span></div><div class="info-item"><strong>职务</strong><span>国民革命军第三军军长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                    <div class="tab " onclick="switchTab(2)">人物纪念</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>唐淮源(1886—1941)，云南江川人，云南讲武堂毕业，滇军名将，国民革命军第三军军长。1941年中条山会战被日寇围困不得脱身，于山西夏县自杀，壮烈殉国，是国民党军牺牲于抗日战场上的最高级将领之一。</p>
+                    <p>唐淮源牺牲后，国民政府于1942年2月特颁发褒扬令，追赠其为陆军上将。1986年6月，经民政部批准，云南省人民政府追认唐淮源为革命烈士。</p>
+                    <p>2014年9月， 唐淮源将军名列第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1886年，唐淮源出生于江川县翠峰乡麻栗园村(后迁至江城镇)，未满周岁，父亲弃养(有亡故之说)。</p>
+                    <p>1909年9月，唐淮源乡试得中，赴昆明省试考入云南陆军讲武堂，被编入丙班二队，与朱德和同乡金汉鼎等为同学，相交甚厚，义结金兰。唐其间，受李根源民主革命思想的影响，加入同盟会。</p>
+                    <p>1911年10月30日，参加云南“重九”起义。</p>
+                    <p>1911年11月1日，参加辛亥革命，唐淮源与朱德、金汉鼎等同被选入特别班，加紧训练，提前8个月于1911年11月毕业，派往军中，出任排长。</p>
+                    <p>1915年12月25日，云南首发讨袁护国，唐淮源随蔡锷将军率领的护国第一军于次年1月出师四川，与陈宦的北洋军作战，时担任副连长。后升任营长。</p>
+                    <p>1918年，升任步兵第五团团长，旋调四川宜宾县任县长，颇有名声。继后，升任第十五混成旅旅长，参加靖国等役。</p>
+                    <p>1920年底，顾品珍发动“倒唐”政变，珍取代唐继尧主滇。滇军编为七个混成旅，唐淮源为第二旅旅长，被派往通海等地剿匪。</p>
+                    <p>1922年初，滇军内讧，唐继尧回滇复辟。3月10日，唐淮源与朱德、金汉鼎离滇。4月达重庆，投四川督军刘湘，6月，川军混战，唐、朱、金离渝赴沪，住上海孟渊旅社，不久移居苏州虎丘李鸿章祠。6月16日，晋见孙中山，后朱德赴欧学习，唐、金入粤参加北伐，始投于第三军，转战入江西。</p>
+                    <p>1928年，唐淮源任国民党陆军学校南昌分校教育长。在唐淮源和金汉鼎举荐下，朱德到朱培德任军长的第三军，任军官教导团团长，后任南昌市公安局长。</p>
+                    <p>1930年，唐淮源被任命为陆军第十二师副师长兼第三十五旅旅长。</p>
+                    <p>1932年，国民党军卫立煌部进占金家寨期间，唐淮源时任陆军第十二师师长兼三十五旅旅长，驻扎在金家寨油坊店莲花山一带。</p>
+                    <p>1933年3月8日，升任十二师师长，督师赣皖甘宁。</p>
+                    <p>1936年10月，任第三军副军长兼十二师师长。12月12日，西安事变爆发，跟随蒋介石到西安督促张学良、杨虎城“剿共”的唐淮源被东北军扣留。西安事变和平解决后，唐淮源返回部队驻地，随后，即率领部队到河南开封一带整训。</p>
+                    <p>1937年，抗战爆发，升任第三军军长。唐淮源部奉命北上，在冀西一带的高碑店、易水、涞源、保定等地作战。秋，唐淮源率所部参加了山西娘子关保卫战。</p>
+                    <p>1938年，第三军奉令转入中条山区作战，建立抗日游击根据地，以屏蔽陇海路和陕甘门户—潼关，牵制日军兵力，威胁敌人的运输要道。</p>
+                    <p>1938年7月21日，曾万钟军长转任第二集团军副总司令，唐淮源任第三军军长。</p>
+                    <p>1939年4月17日，唐淮源之母不幸病逝于故乡江川县江城。秋，唐淮源赶回家乡江川为母奔丧。</p>
+                    <p>1941年5月7日，日军发动全面进攻中条山的战役。5 月11日，山口与黄河各渡口均被敌占。敌主力以分进合击之势合围第三军，唐淮源部官兵伤亡惨重，弹尽援绝，各路突围部队均未得手。12日，唐淮源率残部占领悬山一带的阵地。敌人集中兵力，向其发起猛攻。唐淮源三次突围受挫，在日军进逼的情势下，悲愤未能达到守卫中条山之责，为保全民族气节，遂举枪自戕于悬山之顶。</p>
+                    <p>主要事迹</p>
+                    <p>· 与朱德友谊</p>
+                    <p>1922年，滇军于“护国、靖国战争”讨伐北洋军获胜后，发生了内讧。唐继尧在昆明追杀异己，唐淮源与朱德、金汉鼎三人被迫离开云南，到上海晋见孙中山，寻找救国之路，时正逢军阀陈炯明在广东叛变，孙中山要讨伐陈炯明。</p>
+                    <p>1927年，唐淮源与回国的朱德在江西南昌相遇，唐淮源时任国民党黄埔军校南昌分校教育长，朱德到南昌则为组织中共南昌起义。当时朱德急需在南昌驻军中有一个身份，以便策动起义，唐淮源帮了朱德的忙，在唐淮源和金汉鼎极力举荐下，朱德到朱培德任军长的第三军，任军官教导团团长。</p>
+                    <p>1938年，唐淮源奉命率第三军进入山西中条山，此时日军正组织精锐，开始车轮式地向中条山发动大规模军事进攻。巧的是这年中秋节唐淮源与朱德在山西阳泉火车站，一列火车上不期而遇，此时，朱德已是八路军总司令，国共两军也于国难当头时握手言和，成为联合抗日的友军，两人这次会面又开始了新的合作。</p>
+                    <p>分别后，唐淮源指挥的第三军与朱德领导的八路军在中条山互通敌情，相互照应，多次联合作战，屡挫日军。日军前后十三次大规模攻击，均被守卫中条山的中国军民挫败。</p>
+                    <p>· 殉国经过</p>
+                    <p>1941年5月，日军调集6个师团又3个旅团，总兵力达10万人，分4路进犯中条山。中条山战役打响时，唐淮源率第三军主力扼守闻喜、夏县以东的结山、唐王山到夏县东南花凸村一线，狠狠打击进犯日军，使中国军队的防线岿然不动。</p>
+                    <p>5月7日晚，日军突破中国军队的王家窑头阵地，冲向第三军左翼第七师的主阵地。8日晚，日军突破第七师涧底河阵地，袭击王家河第七师司令部。唐淮源获此消息后，立刻派兵增援，第七师阵地失而复得。但此时敌人趁机攻占驻在唐回村的第三军军部，并企图消灭中国第五集团军总部指挥机关，唐淮源遂又遣兵牵制这股敌人。</p>
+                    <p>此时，战线犬牙交错，各处战斗激烈，中国军队渐处颓势。中国方面改变部署，退守第二线即设阵地。唐淮源奉命率部占领罗有村、孤子岭、野猪岭至秦家村一线。后在与敌人激战中，与友军失掉联络，不知敌情变化，率军南移。10日，在温峪村附近与敌遭遇，周边日军也前来参战，将唐淮源部团团包围。唐淮源果断决定外线作战，他对各师长们说：“现在情况极险恶，吾人在事有可为之时，应竭尽心力，恢复原态势。否则当为国家民族保全人格，我已抱定不成功便成仁之决心。”随后各师以团为单位，分三面突围。唐淮源亲自率一个团突围。</p>
+                    <p>战斗至11日，唐淮源部官兵伤亡惨重，弹尽援绝，各路突围部队均未得手。12日，唐淮源率残部占领悬山一带的阵地。敌人集中兵力，向其发起猛攻。唐淮源部虽奋勇反攻，但终难挽颓势。唐淮源三次突围受挫，在日军进逼的情势下，悲愤未能达到守卫中条山之责，为保全民族气节，遂举枪自戕于悬山之顶。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1942年1月4日，《云南日报》为悼念唐淮源和中条山战役阵亡将士曾发表社论《哀痛悼忠魂》。</p>
+                    <p>1942年2月2日，国民政府发出《追赠陆军上将第三军军长唐淮源褒扬令》，并准定将唐淮源生平事迹存备宣付史馆，以彰英烈。</p>
+                    <p>1942年6月6日，云南省党部举行追悼会，龙云主祭并送花圈、致悼词。</p>
+                    <p>1942年6月16日，第三军在陕西城固县民众教育馆召开追悼会，陕西省主席主祭并致悼词。</p>
+                    <p>1986年，唐淮源诞生一百周年之际，云南省人民政府追认唐淮源为革命烈士。</p>
+                    <p>1989年9月28日，江川县民政局派人赴山西夏县清道存寻将军遗骸，于10月17日火化后将骨灰护送到江川。</p>
+                    <p>1990年，江川县人民政府在江川革命烈士陵园建成唐将军墓，墓为锥形，水泥青石镶嵌，中间放骨灰盒。墓碑为大理石，上刻“抗日英烈陆军上将唐淮源之墓”，为后世瞻仰。</p>
+                    <p>2014年9月，唐淮源将军名列第一批300名著名抗日英烈和英雄群体名录。</p>
+                    <p>追悼大会</p>
+                    <p>1941年，国民党江川县党部奉令于县城东门营建唐公祠，供奉陆军上将唐淮源将军牌位及肖像。同时，县长主持了隆重的追悼大会。</p>
+                    <p>唐公祠</p>
+                    <p>1941年，国民党江川县党部奉命于县城东门营造唐公祠，供奉唐淮源将军牌位及肖像。唐公祠位于江城镇东门大井旁边，为云南传统的三间四耳倒八尺建筑风格施工，典型的砖木结构。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄永淮 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>黄永淮</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1902 - 未知</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>籍贯</strong><span>四川省人</span></div><div class="info-item"><strong>职务</strong><span>牺牲时任国民革命军陆军第31集团军高级参谋兼新编第29师副师长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>黄永淮(1902——1944)，出生于四川省内江市安岳县龙台乡的一户农民家庭。号泗光，别名黄石夫，因小时候患过天花，脸上留有疤痕，又被家乡人叫做“黄麻子”。</p>
+                    <p>1944年3月，日寇发动豫中会战，黄永淮率部驻守河南许昌城。4月，郑州、新郑等地相继失陷。4月底，日军第27师团将许昌城包围，在飞机的掩护下，向许昌城发动攻击。黄永淮所部官兵浴血奋战阻击日军三日之久，终因势力悬殊，许昌城被攻破。5月1日拂晓，黄永淮奉命率部突围。突围至城东附近，遭遇日寇袭击，黄永淮在与日寇激战中，壮烈牺牲。牺牲时任国民革命军陆军第31集团军高级参谋兼新编第29师副师长，国民政府追赠黄永淮为陆军少将。1986年，四川省人民政府批准黄永淮为革命烈士。2014年9月1日，被列入民政部公布的第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1902年，黄永淮出生于四川省内江市安岳县龙台乡的一户农民家庭。</p>
+                    <p>黄永淮幼时在龙台乡小学念书，后来升入安岳县旧制中学学习。</p>
+                    <p>1926年在族人黄爵高等人的资助下，考入黄埔军校第五期。</p>
+                    <p>1928年，黄永淮以优异的成绩在黄埔军校毕业，被分配到南京国民政府警卫团(团长先为杜从戎，后为俞济时)任见习排长。</p>
+                    <p>1929年，警卫团扩编为警卫第1旅，黄勇淮升任连长。</p>
+                    <p>1930年黄永淮随部队到河南参加了中原大战。</p>
+                    <p>1931年12月，警卫第二师改编为第88师(师长俞济时)黄永淮仍任连长。</p>
+                    <p>1932年，参加“一二八”事变爆发。</p>
+                    <p>1933年，黄永淮升任第88师第262旅第524团第3营营长。</p>
+                    <p>1934年他再次被提拔为第524团团附。</p>
+                    <p>1935年，国民政府重新评定军衔，黄永淮被授予中校军衔。</p>
+                    <p>1937年8月13日，淞沪会战爆发，第88师师长孙元良准备派黄永淮带领部队组成八百壮士守之。岂料此时黄永淮却在一线指挥作战的时候被一粒子弹从左眼角斜穿射入，顿时身负重伤血流如注。他只得被送入德国人开办宝隆医院抢救，其职是由第262旅中校参谋主任谢晋元继任。</p>
+                    <p>黄永淮伤愈后，任中央训练团兵役干部训练班教育长。</p>
+                    <p>1942年，黄永淮调任新编29师副师长。</p>
+                    <p>1944年3月，第1战区长官司令部奉蒋介石命令，派第28集团军暂编第15军新编第29师死守许昌。</p>
+                    <p>1944年4月下旬，许昌战役突围过程中，黄永淮副不幸被俘。敌人将黄永淮押至于庄。他看到日军正在用惨无人道办法杀害中国军队战俘后，十分恼怒，乘日军不备的时候，猛地夺过了一支枪击毙一个鬼子，自己也为国捐躯。黄永淮牺牲之后，被于庄村民埋在于庄袁家祖坟旁边，并立一块木板上写“黄永淮之墓”。</p>
+                    <p>1944年10月20日，国民政府发布命令，追赠已故副师长黄永淮为陆军少将军衔。</p>
+                    <p>1945年抗日战争胜利以后，黄永淮家属将忠骨运回家乡重新安葬。安岳县政府发出讣告，并举行了隆重的追悼仪式。</p>
+                    <p>1986年，四川省人民政府批准黄永淮为革命烈士。</p>
+                    <p>主要事件</p>
+                    <p>在抗击日寇的许昌保卫战中，黄永淮英勇杀敌，舍生取义，使日寇魂飞胆丧，国人有口皆碑，充分体现了中华儿女不畏强暴的英雄气概。</p>
+                    <p>黄永淮，1902年出生于安岳县偏岩乡。他从小学习用功，性格开朗，喜欢交际，同学们都很亲近他。1926年，他怀着一腔爱国热情，立志以身报国，报考黄埔军校，成为黄埔军校第五期学员。</p>
+                    <p>1937年8月13日，日军大举进攻上海，时任第八十八师第五二四团团长的黄永淮率部开赴淞沪前线参加上海保卫战。1937年8月14日下午，全团向日军主力所在的虹口区右翼发动猛烈进攻，在第八十七师两个炮兵团的支持下，连续夺取五卅公墓、粤东中学、日海军操场等据点。在与日军争夺上海法学院据点，进攻驻守浦大纱厂的日军的战斗中，黄永淮身先士卒，冲锋陷阵、奋勇杀敌，并写出了“踏平三岛方雪恨，罢官归耕夙愿成”的诗句鼓舞士气。</p>
+                    <p>1937年9月初，黄永淮率部转移到宝山、吴淞一带，因地形开阔，部队置于敌密集火力之下。黄永淮率将士以血肉之躯抵挡着敌人飞机大炮和地面日军的进攻。战斗中黄永淮指挥全团将士奋勇拼杀，终因日军炮火猛烈，全团伤亡极其惨重。黄永淮也不幸被敌人枪弹击中，右眼角血流如注，不得不离开战场。</p>
+                    <p>黄永淮有着过硬的军事业务素质，在频繁的抗日战斗中，表现相当出色。1939年，被调往中央训练团任少将处长。后又被任命为新编二十九师副师长。</p>
+                    <p>黄永淮在抗日战场上忙碌奔波，战斗不止，多年的戎马生涯导致他劳累过度、咯血病复发，身体难以支撑。在战友们的再三劝说下才不得已移居乡下休养。</p>
+                    <p>1943年4月，黄永淮病愈归队，恰逢日军进攻豫湘桂。1943年4月17日，日军越过黄河向豫中进攻。黄永淮率部开赴河南新郑组织防御。日军混成第七旅团在飞机大炮的掩护下，于1943年4月21日攻下新郑，战斗中，黄永淮与师长吕公良指挥部队进行顽强抵抗，终因敌我力量过于悬殊，不得已撤离新郑，退守许昌，日军不断向南推进，在许昌周围部署了两个师团两个旅团的兵力。1943年4月29日，长野师团从北、南、西三面夹攻许昌，秋山旅团由东南向据守许昌城外围的新二十九师发起进攻。黄永淮等率部奋勇抵抗至黄昏，终因城外阵地工事被摧毁，阵地无法坚守，部队只有退入城内固守。</p>
+                    <p>1943年5月30日拂晓，许昌城内外枪炮齐鸣，火光冲天。日军长野师团、秋山旅团向许昌城发起猛烈进攻，在日军飞机、大炮近一个小时的狂轰滥炸下，许昌城墙上工事尽毁，城内硝烟弥漫，火光四起，我军陷入苦战之中。下午六时，日军破城而入，黄永淮与师长吕公良分头组织与敌展开激烈的白刃战，这时，山野师团又攻入城内，守城部队只有退到城西南角。</p>
+                    <p>1943年5月31日拂晓，黄永淮与师长吕公良率数百人突围，行至城东南外六公里的小于庄附近，被日军工兵联队包围。在与敌激战中，师长吕公良不幸阵亡，黄永淮下肢被敌子弹击中，仍率部突围，终因寡不敌众，未能冲出敌军的包围圈，数百人全部战死疆场。黄永淮眼看自己就要落入敌手，他毅然举枪击毙临近的敌人后，回枪自杀。</p>
+                    <p>1945年抗战胜利后，黄永淮亲属将其忠骨运回安岳龙台安葬，安岳县数千人到龙台夹道迎接英雄骸骨，举行了七天的悼唁仪式，安岳县政府组织了隆重的追悼会。1986年中华人民共和国民政部批准追认黄永淮为革命烈士。</p>
+                    <p>1937年8月13日，淞沪会战爆发，日本侵略军大举进攻上海，第88师首先进入阵地与日军激战。黄永淮曾赋写：“踏平三岛方雪恨，罢官归耕夙愿成”的诗句以铭志。在战斗中，他身先士卒，冲锋陷阵，奋力拼搏。10月下旬，在中国军队撤退前，蒋介石要第88师留下第一部分部队坚守闸北、四行仓库。第88师师长孙元良准备派黄永淮带领部队组成“八百壮士”守之。岂料此时黄永淮却在一线指挥作战时被一粒子弹从左眼角斜穿射入，顿时身负重伤，血流如注。他只得被送入德国人开办的宝降医院抢救，遗职由第262旅中校参谋主任谢晋元继任。谢晋元到任后立即率部进驻四行仓库，成为了名扬中外的民族英雄。如同现居台湾的抗战老兵黄润生所言：“团附谢晋元率领该批战士进入四行仓库，成为历史上名人，而黄副团长(应为团附-笔者注)永淮虽在许昌壮烈殉国，反默默无闻。人之有幸与不幸，实在太微妙了”。</p>
+                    <p>黄永淮伤愈后，到重庆受同乡李如苍(陆军大学第七期毕业，时任中央训练团兵役干部训练班主任)邀请，任训练班教育长。</p>
+                    <p>1942年，河南周家口地区(今周口市)警备司令吕公良(浙江开化县人，黄埔军校第六期生)奉命以周家口警卫团为主力。组建了新编第29师。该师是由地方武装改编而成，急需补充各级干部。于是，黄永淮调任新编29师副师长。据原新编第29师健在营长李树森，连长张访朋回忆，黄永淮副师长生活简，治兵极严，平时练兵有术，是吕公良师长的得力助手。黄永淮原先患有咯血症，由于平时劳累过度，旧病复发，曾一度回家乡休养。</p>
+                    <p>豫中会战前，黄永淮主动请缨抗战，回到部队协助吕公良师长练兵备战。1944年3月，第1战区长官司令部奉蒋介石的命令，派第28集团军暂编第15军新编第29师固守许昌。</p>
+                    <p>1944年4月下旬，侵华日军华北方面军第12军第27、37、62、110师团及战车第3师团、骑兵第4旅团、独立混成第7旅团等部队数万兵力完成了对许昌城全面包围。</p>
+                    <p>1944年4月3日早晨6时，担任主攻任务的第37师团师团长长野佑一朗中将综合各方面情报，判断中国军队要固守许昌城，便下达了进攻许昌的命令。守军新编第29师3000多名官兵奋起抵抗，许昌抗日保卫战打响。</p>
+                    <p>在战斗中，黄永淮身先士卒，冒着枪林弹雨，始终在一线指挥督战。下午4时日军集中火力进攻南门，吕公良师长、黄永淮副师长亲自在城门上指挥，日军在多次冲锋未果的情况下，调来12架飞机及战车、山炮部队使用火里轰炸。傍晚7时，日军坦克轰开了南城门，随即冲入城内对周围目标猛烈炮击，一个步兵中队跟随坦克入城，与守军逐街逐巷展开激烈的肉搏战。黄副师长的侄子黄正道时年22岁，是新编第29师最年轻的连长，此时在战斗中负伤，他正从南方撤退到太平街，却碰上了正在督战的黄永淮。黄副师长当即拔出手枪命令道：“坚决顶住，后退者枪毙!”。他还专门对侄子说：“正道，你应该在战场上拼杀，绝不可做有辱祖先的逃兵。”黄正道眼看着威严的叔父说了声：“叔叔，再见，我走了。”大喊一声：“有种的兄弟跟我来!”率领士兵再次返回城门，同日军展开了拼杀。黄正道自己一连击倒数个日军，自己也壮烈地倒在了血泊中。</p>
+                    <p>经过一天的战斗，新编第29师官兵伤亡惨重。援军无望，许昌失守已成定局。在报请第一战区长官司令部批准同意后，吕公良命令部队于夜24时分两路突围。突围前，吕师长决定将师旗焚烧。黄永淮沉痛地说：“委座训示我们，为国尽忠，不成功便成仁。弟兄们很快就要突围了，若突围成功，要继续同日军战斗下去，为现事报仇，为中华民族雪耻;若不幸牺牲，祖国不会忘记我们，弟兄们光荣，新编第29师也光荣;若战场上万一被俘，要保持名节，做一个宁死不屈的中国军人。”</p>
+                    <p>吕公良、黄永淮与大部分生还官兵从东门突围。部队突围到城东大坑李，十里庙以东许(昌)鄢(陵)大道以北时，陷入了日军第27师团的封锁线，双方当即展开激烈的战斗，喊杀声、枪炮声如山崩地裂，震撼着周围的乡村。第85团长杨尚武、第87团团长李培芹相继中弹牺牲。1944年5月1日清晨，突围部队越过小洪河，向小王庄，采邓庄方向突围。这时天已大亮，日军出动在批步兵、骑兵、炮兵、辎重兵及洋车队包围突围部队。行至烟墩郭时，黄永淮副师长不幸被俘。</p>
+                    <p>敌人将黄永淮押到于庄。他看到日军正在用惨无人道的办法杀害中国军队战俘后，十分恼怒，乘日军不备时，猛地夺过一支枪击毙一个鬼子，自己也为国捐躯。黄永淮牺牲以后，被于庄的村民埋在于庄袁家祖坟旁边，并立了一块本板上写“黄永淮之墓”。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

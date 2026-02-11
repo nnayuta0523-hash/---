@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>战地坐标</title>
+    <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            background-color: #f5e8c9;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(180,160,120,0.2)" stroke-width="1"/></svg>');
+            color: #5c4a30;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #d4c19c, #c0a87c);
+            padding: 15px 30px;
+            border-bottom: 2px solid #a58e63;
+            box-shadow: 0 3px 10px rgba(100, 80, 40, 0.3);
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+            font-weight: normal;
+            color: #4a3a20;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .map-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            margin: 15px;
+            border: 12px solid #c0a87c;
+            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" fill="none" stroke="%23a58e63" stroke-width="10" stroke-dasharray="10,5" stroke-linecap="square"/></svg>') 30 stretch;
+            box-shadow: 0 5px 25px rgba(80, 60, 20, 0.4);
+            background-color: #e7d4b5;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+                /* 工具箱样式 */
+        .toolbox-container {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 1000;
+        }
+        
+        .toolbox-toggle {
+            width: 60px;
+            height: 60px;
+            background: #b89f7a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f4e9;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(90, 70, 50, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 2px solid #8c6d46;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toolbox-toggle:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toolbox-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(90, 70, 50, 0.4);
+        }
+        
+        .toolbox-toggle:hover:before {
+            opacity: 1;
+        }
+        
+        .toolbox-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #f8f4e9;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(90, 70, 50, 0.2);
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 10px 0;
+            border: 1px solid #d9c7a6;
+        }
+        
+        .toolbox-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .toolbox-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #5a4a30;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .toolbox-item:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d9c7a6, transparent);
+        }
+        
+        .toolbox-item:last-child:before {
+            display: none;
+        }
+        
+        .toolbox-item:hover {
+            background: rgba(184, 159, 122, 0.1);
+            border-left: 4px solid #8c6d46;
+            padding-left: 24px;
+        }
+        
+        .toolbox-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: #8c6d46;
+        }
+        
+        .toolbox-header {
+            padding: 10px 20px;
+            font-weight: bold;
+            color: #6b4c2a;
+            text-align: center;
+            border-bottom: 1px solid #d9c7a6;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            background: linear-gradient(rgba(245, 232, 201, 0.15), 
+                        rgba(210, 190, 150, 0.1));
+            z-index: 2;
+        }
+
+        /* 交互按钮样式 */
+        .location-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 3px solid white;
+            transition: all 0.3s ease;
+            transform-origin: center;
+            overflow: visible;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .location-button i {
+            color: white;
+            font-size: 1.5rem;
+            z-index: 3;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            line-height: 1;
+        }
+        
+        .location-button:hover {
+            transform: scale(1.2);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        }
+        
+        .location-button::after {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            border: 3px solid currentColor;
+            animation: buttonPulse 2s infinite;
+            z-index: 1;
+        }
+        
+        @keyframes buttonPulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        
+        /* 四个地点的不同颜色 */
+        .button-baziqiao {
+            background-color: #d9534f;
+            color: #d9534f;
+        }
+        
+        .button-sihang {
+            background-color: #f0ad4e;
+            color: #f0ad4e;
+        }
+        
+        .button-nanshi {
+            background-color: #5cb85c;
+            color: #5cb85c;
+        }
+        
+        .button-customs {
+            background-color: #5bc0de;
+            color: #5bc0de;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 80px;
+            left: 5px;
+            z-index: 5;
+            background: rgba(210, 190, 150, 0.9);
+            border: 2px solid #a58e63;
+            border-radius: 8px;
+            padding: 15px;
+            width: 300px;
+            box-shadow: 0 4px 12px rgba(80, 60, 20, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        .controls h2 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: #4a3a20;
+            border-bottom: 1px dashed #a58e63;
+            padding-bottom: 10px;
+        }
+
+        .controls p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border: 1px solid #a58e63;
+        }
+
+        .mapboxgl-ctrl-top-right {
+            top: 100px;
+            right: 20px;
+        }
+
+        .mapboxgl-ctrl {
+            background: rgba(210, 190, 150, 0.9) !important;
+            border: 2px solid #a58e63 !important;
+            border-radius: 6px !important;
+        }
+
+        .mapboxgl-ctrl button {
+            background-color: transparent !important;
+            border: none !important;
+        }
+
+        .mapboxgl-ctrl button:hover {
+            background-color: rgba(180, 160, 120, 0.6) !important;
+        }
+
+        .mapboxgl-ctrl-icon {
+            filter: sepia(100%) brightness(70%) !important;
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 50px;
+            right: 5px;
+            background: rgba(210, 190, 150, 0.9);
+            border: 2px solid #a58e63;
+            border-radius: 8px;
+            padding: 15px;
+            width: 240px;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(80, 60, 20, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        .info-panel h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #4a3a20;
+        }
+
+        .info-panel ul {
+            padding-left: 20px;
+        }
+
+        .info-panel li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .info-panel li::before {
+            content: "";
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .info-panel li:nth-child(1)::before { background-color: #d9534f; }
+        .info-panel li:nth-child(2)::before { background-color: #f0ad4e; }
+        .info-panel li:nth-child(3)::before { background-color: #5cb85c; }
+        .info-panel li:nth-child(4)::before { background-color: #5bc0de; }
+
+        .info-panel li:hover {
+            color: #4a3a20;
+            font-weight: bold;
+            transform: translateX(5px);
+        }
+
+        .decoration {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .decoration.top-left {
+            top: 30px;
+            left: 30px;
+            font-size: 8rem;
+            transform: rotate(-15deg);
+        }
+
+        .decoration.bottom-right {
+            bottom: 30px;
+            right: 30px;
+            font-size: 12rem;
+            transform: rotate(15deg);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(to top, #d4c19c, #c0a87c);
+            border-top: 2px solid #a58e63;
+            font-size: 0.9rem;
+            color: #5c4a30;
+        }
+
+        .bookmark {
+            position: absolute;
+            top: -10px;
+            right: 50px;
+            width: 40px;
+            height: 70px;
+            background: linear-gradient(to right, #d9534f, #c9302c);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+            z-index: 11;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        /* 交互窗口样式优化 */
+        .custom-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 700px;
+            background: #f5e8c9;
+            border: 2px solid #a58e63;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(60, 45, 15, 0.6);
+            padding: 30px;
+            z-index: 100;
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        .custom-popup.visible {
+            display: block;
+            animation: popupFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: translate(-50%, -45%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 99;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+        
+        .popup-overlay.visible {
+            display: block;
+        }
+        
+        .custom-popup h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            color: #4a3a20;
+            position: relative;
+            text-align: center;
+        }
+        
+        .custom-popup h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #a58e63, transparent);
+        }
+        
+        /* 优化文字排版 */
+        .custom-popup p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            text-align: justify;
+            text-indent: 2em; /* 首行缩进 */
+        }
+        
+        .custom-popup p:first-of-type:first-letter {
+            initial-letter: 2; /* 首字下沉 */
+            font-size: 2.5em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            color: #8c7a56;
+        }
+        
+        /* 轮播图样式 */
+        .carousel-container {
+            height: 320px;
+            width: 100%;
+            position: relative;
+            margin: 25px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(80, 60, 20, 0.4);
+        }
+        
+        .carousel-slides {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            background-size: cover;
+            background-position: center;
+            transform: scale(0.95);
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(165, 142, 99, 0.8);
+            color: #f5e8c9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .carousel-control:hover {
+            background: rgba(140, 122, 86, 0.95);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-control.prev {
+            left: 15px;
+        }
+        
+        .carousel-control.next {
+            right: 15px;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(245, 232, 201, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicator.active {
+            background: #a58e63;
+            transform: scale(1.2);
+        }
+        
+        .carousel-info {
+            position: absolute;
+            bottom: 35px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #f5e8c9;
+            background: rgba(80, 60, 20, 0.5);
+            padding: 5px 10px;
+            z-index: 5;
+            backdrop-filter: blur(2px);
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #a58e63;
+            color: #f5e8c9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .popup-close:hover {
+            background: #8c7a56;
+            transform: scale(1.1);
+        }
+        
+        .additional-content {
+            background: rgba(210, 190, 150, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #a58e63;
+        }
+        
+        .popup-additional-info {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-style: italic;
+            text-align: justify;
+        }
+        
+        /* 加载状态 */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(210, 190, 150, 0.9);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(165, 142, 99, 0.3);
+            border-top-color: #a58e63;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 1.2rem;
+            color: #5c4a30;
+            text-align: center;
+        }
+        
+        /* 错误提示 */
+        .error-message {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(217, 83, 79, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 15;
+            display: none;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .custom-popup {
+                padding: 20px;
+            }
+            
+            .custom-popup h3 {
+                font-size: 1.5rem;
+            }
+            
+            .custom-popup p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .carousel-container {
+                height: 250px;
+            }
+            
+            .info-panel, .controls {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <div class="header">
+            <div>
+                <h1>战地坐标第一幕</h1>
+                <div class="subtitle">探索这座东方明珠在战争中的沉浮脉络</div>
+            </div>
+            <div class="bookmark"></div>
+        </div>
+        
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay"></div>
+            
+            <!-- 加载状态 -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">加载历史地图中...</div>
+            </div>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="controls">
+                <h2><i class="fas fa-map-marked-alt"></i> 地图说明</h2>
+               <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #f5e8c9;"></div>
+                        <span>地图底色</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #d4c19c;"></div>
+                        <span>城市区域</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #a58e63;"></div>
+                        <span>主要道路</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #8c7a56;"></div>
+                        <span>水道</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <h2><i class="fas fa-landmark"></i> 历史地标</h2>
+                <ul>
+                    <li onclick="flyToLocation('八字桥（虹口区）')">八字桥（虹口区）</li>
+                    <li onclick="flyToLocation('四行仓库（静安区光复路21号）')">四行仓库（静安区）</li>
+                    <li onclick="flyToLocation('南市难民区旧址（黄浦区方浜中路）')">南市难民区旧址（黄浦区）</li>
+                    <li onclick="flyToLocation('外滩海关大楼（黄浦区中山东一路13号）')">外滩海关大楼（黄浦区）</li>
+                </ul>
+            </div>
+            
+            <div class="decoration top-left">
+                <i class="fas fa-map"></i>
+            </div>
+            <div class="decoration bottom-right">
+                <i class="fas fa-dragon"></i>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>地图数据 © Mapbox | 历史资料 © 1931频段项目组</p>
+        </div>
+    </div>
+    
+    <!-- 自定义弹窗 -->
+    <div class="popup-overlay" id="popupOverlay"></div>
+    <div class="custom-popup" id="locationPopup">
+        <button class="popup-close" id="popupClose"><i class="fas fa-times"></i></button>
+        <h3 id="popupTitle"></h3>
+        <p id="popupDescription"></p>
+        
+        <!-- 轮播图容器 -->
+        <div class="carousel-container">
+            <div class="carousel-slides" id="carouselSlides">
+                <!-- 图片将由JS动态生成 -->
+            </div>
+            <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- 指示器将由JS动态生成 -->
+            </div>
+            <div class="carousel-info">历史影像展示</div>
+        </div>
+        
+        <div class="additional-content">
+            <p id="popupAdditionalInfo" class="popup-additional-info"></p>
+        </div>
+    </div>
+     <!-- 工具箱导航栏 -->
+   <div class="toolbox-container">
+    <div class="toolbox-toggle" id="toolboxToggle">
+        <i class="fas fa-tools"></i>
+    </div>
+    <div class="toolbox-menu" id="toolboxMenu">
+        <div class="toolbox-header">情报导航</div>
+        <a href="AI.html" class="toolbox-item">
+            <i class="fas fa-comments"></i>讯号对话
+        </a>
+        <a href="Kgraph.html" class="toolbox-item">
+            <i class="fas fa-project-diagram"></i>情报图谱
+        </a>
+        <a href="map selection.html" class="toolbox-item">
+            <i class="fas fa-map-marked-alt"></i>战地坐标
+        </a>
+        <a href="music AI.html" class="toolbox-item">
+            <i class="fas fa-music"></i>频段旋律
+        </a>
+        <a href="today history.html" class="toolbox-item">
+            <i class="fas fa-history"></i>电波记忆
+        </a>
+        <a href="3D book.html" class="toolbox-item">
+            <i class="fas fa-newspaper"></i>抗战简报
+        </a>
+        <a href="mail board.html" class="toolbox-item">
+            <i class="fas fa-envelope"></i>心声电文
+        </a>
+    </div>
+</div>
+    
+    <script>
+        // 初始化地图 - 使用用户原始Mapbox样式
+        mapboxgl.accessToken = 'pk.eyJ1IjoiY2hlbnppaG9uZyIsImEiOiJjbGp2b2h2aGUxOTZpM2Vvam1pa3FsNXk4In0.JK1OvIWLOXaxw-9hI_6rCw';
+        
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/chenzihong/clkal6wyq005001rmgj3l2kzc', // 恢复原始样式
+            zoom: 11.5,
+            center: [121.4737, 31.2304],
+            pitch: 45,
+            bearing: 0,
+            antialias: true,
+            interactive: true
+        });
+        
+        // 获取DOM元素
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const errorMessage = document.getElementById('errorMessage');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const locationPopup = document.getElementById('locationPopup');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupDescription = document.getElementById('popupDescription');
+        const popupAdditionalInfo = document.getElementById('popupAdditionalInfo');
+        const popupClose = document.getElementById('popupClose');
+        
+        // 存储地点数据 - 恢复全部汉字内容
+        const locationData = {
+            '八字桥（虹口区）': {
+                coordinates: [121.4920, 31.2660],
+                description: "八字桥地处上海市虹口和闸北交界处的柳营路、同心路、水电路的交叉口。中国桥取名的方式很多，八字桥堍通同心路和柳营路，桥呈“八”字形，故名八字桥。1932年1月28日夜11时30分，日本海军上海特别陆战队一部从四川北路西侧突然进攻八字桥区的中国守军，十九路军156旅即刻还击，“一·二八事变”就此爆发。一·二八淞沪抗战激战一个半月，日军多次打算通过八字桥迂回攻击上海北站，八字桥阵地三失三得，但最终直到停战，日军都没能完全控制八字桥。战火中东八字桥被毁，仅剩西八字桥。国军在八字桥附近还击毙了日军步兵第7联队长林大八，林大八死后被追赠少将军衔，他是九·一八事变后第一位死在中国军队手中的日军将领。日军为纪念这位早死的联队长，把他毙命的十字路口命名为“大八辻”，后来逐渐演化成了现在的“大柏树”。虽然一·二八抗战最终以中国让步而结束，但是这次血战也使国内外见识了中国军队的不俗实力。经历了这次战火，原来为木结构的西八字桥已经摇摇欲坠，后被上海市政府改修为水泥桥。后来，八字桥作为1937年淞沪会战的重要战场，中日军队在此展开激烈战斗。作为连接虹口与闸北的交通要道，八字桥成为战略要地，见证了上海保卫战的初期交锋。",
+                images: [
+                    "image/八字桥previous.jpeg",
+                    "image/八字桥 inmap.jpg",
+                    "image/八字桥now.jpg"
+                ],
+                additionalInfo: "八字桥因两座桥梁呈'八'字形而得名，是当时华界与公共租界的交界处，战略位置十分重要。1932年一二八事变和1937年八一三事变中均为激战之地。",
+                marker: null
+            },
+            '四行仓库（静安区光复路21号）': {
+                coordinates: [121.4715, 31.2405],
+                description: "四行仓库旧址，即原北方金城、中南、大陆、盐业四家银行，合称“北四行”的仓库。1937年八一三淞沪抗战期间，中国国民党国民革命军第三战区88师524团的谢晋元中校率领四百名士兵，从10月27日下午至10月31日连续抵抗日本军队的进攻四天，掩护88师撤退到上海郊区。十余名士兵战死，三十余人负伤。由于已达到拖延日本军队的目的，于是接受英国调停，10月31日凌晨二时，宋子文电话转达了蒋介石下达的撤退命令后，谢晋元率部撤退到公共租界。在公共租界驻胶州公园内，长达四年。在谢晋元率军进驻仓库的当夜，曾有英国士兵询问驻兵有多少人，谢晋元为了壮大声势，回答为八百人，遂造成了八百壮士死守四行仓库、不畏强暴、英勇抗敌的光辉事迹。解放后收归国有，现属上海百联集团。 四行仓库中，大陆银行仓库建于1921年，其余建于1931年。",
+                images: [
+                    "image/四行仓库实拍.jpg",
+                    "image/四行仓库外部.jpg",
+                    "image/四行仓库（家书）.jpg"
+                    
+                ],
+                additionalInfo: "1937年淞沪会战中著名的'八百壮士'守卫战发生地。这座六层混凝土建筑成为抵抗日军的重要据点，谢晋元率领的官兵在此坚守四昼夜，成为上海抗战精神的象征。",
+                marker: null
+            },
+            '南市难民区旧址（黄浦区方浜中路）': {
+                coordinates: [121.4872, 31.2225],
+                description: "饶家驹神父1913年来到上海，共在上海生活了27年，担任过徐汇公学、震旦大学的教师。1937年，“八一三”淞沪抗战爆发, 面对日本侵略者的凶狠残暴，上海军民万众一心，奋起抗争，以各种形式积极开展斗争，保家卫国，其间涌现出许多如八百壮士般可歌可泣的抗战英雄。在空前惨烈的战争中，上海天主教界也积极投身抗战，将教义信仰融于行动，爱国爱教，谱写了波澜壮阔的壮丽史诗。 被誉为“上海拉贝”、“中国辛德勒”的独臂神父饶家驹，受各方委托,在复旦大学操场、徐家汇等地建立了6所难民收容所,收容难民5万多人次。此外，饶家驹还针对滞留在法租界与南市交界的人民路上的大量难民，提出了设立“南市难民区”的建议。经他奔走，这一最终得到英、美、法等国驻沪外交当局支持,最后取得中日交战双方的同意,11月9日，南市难民区正式成立。成立当天就收容难民2万多人，难民区由以时任国际红十字会难民救济委员会负责人的饶家驹先生领导监督委员会负责管理。为拓宽经费来源,饶家驹于翌年5月赴美在白宫会晤罗斯福总统，获资助约70万美元。在美期间,饶利用一切机会走访政界和社会要人,四处募捐。美国红十字会响应而发起“一碗饭运动”， 饶家驹还在旅美华侨中发动募捐,并去加拿大继续开展此项活动。从1937年11月9日到1940年6月30日，难民区运作32个月。这片难民区位于方浜路以北、民国路（今人民路）以南、毗邻法租界的地区。难民区呈半月形，占据南市老城厢约1/3区域，著名的上海城隍庙就在其中。在32个月的时间内，这片土地保护了30万中国平民的生命安全，成为当时远东最早的国际难民庇护地。由法国神父饶家驹建立的战时安全区，收容了超过30万中国难民。这是世界上第一个战时平民保护区，为后来的国际难民保护提供了重要范例，被誉为'上海的安全岛'。",
+                images: [
+                    "image/难民区生活场景.jpg",
+                    "image/创始人.jpg",
+                    "image/难民区内部.jpg" 
+                ],
+                additionalInfo: "南市难民区成立于1937年11月，占地约1.5平方公里。在饶家驹的斡旋下，中日双方同意不轰炸该区域，使数十万平民免遭战火蹂躏。",
+                marker: null
+            },
+            '外滩海关大楼（黄浦区中山东一路13号）': {
+                coordinates: [121.4905, 31.2392],
+                description: "上海海关历经三次重建：1846年初建为中式衙门式建筑（“江海北关”），1853年毁于小刀会起义，1857年重建为古庙式。1893年改建为英国哥特式教堂风格，增设小型钟楼。1927年现大楼落成，采用新古典主义与希腊复兴风格，成为外滩最高建筑之一。建于1927年的新古典主义建筑，淞沪会战期间成为国际观察点。其顶部的钟楼成为战时上海的重要地标，见证了外滩的炮火与城市变迁，是上海近代史的活化石。",
+                images: [
+                     "image/大楼previous.jpg",
+                     "image/大楼大钟.jpg",
+                     "image/大楼now.jpg"
+                ],
+                additionalInfo: "海关大楼由英商公和洋行设计，钟楼内的大钟由英国制造，与伦敦大本钟属同一制造商。淞沪会战期间，海关大楼因其高度成为各方观察战场态势的重要位置。",
+                marker: null
+            }
+        };
+        
+        // 地图加载事件 - 优化加载逻辑
+        map.on('load', () => {
+            console.log('地图加载完成');
+            
+            // 立即隐藏加载状态，避免长时间显示
+            loadingOverlay.style.opacity = '0';
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+            }, 500);
+            
+            // 重新应用原始样式的自定义颜色设置
+            map.setPaintProperty('background', 'background-color', '#f5e8c9');
+            map.setPaintProperty('water', 'fill-color', '#d1c0a0');
+            map.setPaintProperty('water', 'fill-opacity', 0.7);
+            
+            // 添加导航控件
+            map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+            
+            // 添加比例尺
+            map.addControl(new mapboxgl.ScaleControl({
+                maxWidth: 100,
+                unit: 'metric'
+            }));
+            
+            // 添加地点标记
+            createLocationMarkers();
+            
+            // 初始时显示四行仓库
+            setTimeout(() => {
+                showLocationPopup('四行仓库（静安区光复路21号）');
+            }, 1500);
+        });
+        
+        // 处理地图加载超时
+        setTimeout(() => {
+            if (loadingOverlay.style.display !== 'none') {
+                loadingOverlay.style.display = 'none';
+                errorMessage.textContent = '地图加载超时，请检查网络连接';
+                errorMessage.style.display = 'block';
+            }
+        }, 10000); // 10秒超时
+        
+        // 创建位置标记
+        function createLocationMarkers() {
+            Object.entries(locationData).forEach(([name, data]) => {
+                // 创建自定义标记元素
+                const markerElement = document.createElement('div');
+                markerElement.className = `location-button ${getButtonClass(name)}`;
+                markerElement.title = name;
+                markerElement.innerHTML = '<i class="fas fa-landmark"></i>';
+                
+                // 添加点击事件
+                markerElement.addEventListener('click', () => {
+                    showLocationPopup(name);
+                });
+                
+                // 创建地图标记
+                const marker = new mapboxgl.Marker({
+                    element: markerElement,
+                    anchor: 'center'
+                })
+                .setLngLat(data.coordinates)
+                .addTo(map);
+                
+                // 存储标记引用
+                data.marker = marker;
+            });
+        }
+        
+        // 根据地点名称获取按钮类名
+        function getButtonClass(name) {
+            switch(name) {
+                case '八字桥（虹口区）': return 'button-baziqiao';
+                case '四行仓库（静安区光复路21号）': return 'button-sihang';
+                case '南市难民区旧址（黄浦区方浜中路）': return 'button-nanshi';
+                case '外滩海关大楼（黄浦区中山东一路13号）': return 'button-customs';
+                default: return '';
+            }
+        }
+        
+        // 定位到地点
+        function flyToLocation(locationName) {
+            const data = locationData[locationName];
+            if (!data) return;
+            
+            // 平滑飞行到指定位置
+            map.flyTo({
+                center: data.coordinates,
+                zoom: 16,
+                pitch: 55,
+                bearing: 0,
+                speed: 1.2,
+                curve: 1.42,
+                essential: true
+            });
+        }
+        
+        // 轮播图功能
+        let carouselInterval;
+        let currentSlide = 0;
+        
+        // 初始化轮播图
+        function initCarousel(images) {
+            const carouselSlides = document.getElementById('carouselSlides');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            
+            // 清除现有内容
+            carouselSlides.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            
+            // 创建幻灯片和指示器
+            images.forEach((imgUrl, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.style.backgroundImage = `url('${imgUrl}')`;
+                slide.style.backgroundSize = 'cover';
+                slide.style.backgroundPosition = 'center';
+                if (index === 0) slide.classList.add('active');
+                carouselSlides.appendChild(slide);
+                
+                const indicator = document.createElement('span');
+                indicator.className = 'carousel-indicator';
+                if (index === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => {
+                    goToSlide(index);
+                });
+                carouselIndicators.appendChild(indicator);
+            });
+            
+            // 设置初始状态
+            currentSlide = 0;
+            
+            // 开始自动轮播
+            startCarousel();
+        }
+        
+        // 开始轮播
+        function startCarousel() {
+            clearInterval(carouselInterval);
+            carouselInterval = setInterval(() => {
+                nextSlide();
+            }, 4000);
+        }
+        
+        // 下一张幻灯片
+        function nextSlide() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            
+            // 移除当前激活状态
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            // 计算下一张索引
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            // 添加新激活状态
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+          document.addEventListener('DOMContentLoaded', function() {
+            const toolboxToggle = document.getElementById('toolboxToggle');
+            const toolboxMenu = document.getElementById('toolboxMenu');
+            
+            // 点击切换菜单显示状态
+            toolboxToggle.addEventListener('click', function() {
+                toolboxMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!toolboxToggle.contains(event.target) && !toolboxMenu.contains(event.target)) {
+                    toolboxMenu.classList.remove('active');
+                }
+            });
+            
+            // 防止菜单内部点击事件冒泡
+            toolboxMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+        
+        // 上一张幻灯片
+        function prevSlide() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            
+            // 移除当前激活状态
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            // 计算上一张索引
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            
+            // 添加新激活状态
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+        
+        // 跳转到指定幻灯片
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            
+            // 移除当前激活状态
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            // 设置新索引
+            currentSlide = index;
+            
+            // 添加新激活状态
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+            
+            // 重新开始轮播
+            startCarousel();
+        }
+        
+        // 显示地点信息
+        function showLocationPopup(locationName) {
+            const data = locationData[locationName];
+            if (!data) return;
+            
+            // 平滑飞行到指定位置
+            map.flyTo({
+                center: data.coordinates,
+                zoom: 16,
+                pitch: 55,
+                bearing: 0,
+                speed: 1.2,
+                curve: 1.42,
+                essential: true
+            });
+            
+            // 飞行结束后显示弹窗
+            setTimeout(() => {
+                // 更新弹窗内容
+                popupTitle.textContent = locationName;
+                popupDescription.textContent = data.description;
+                popupAdditionalInfo.textContent = data.additionalInfo;
+                
+                // 设置轮播图
+                initCarousel(data.images);
+                
+                // 显示弹窗
+                popupOverlay.classList.add('visible');
+                locationPopup.classList.add('visible');
+                
+                // 暂时禁用地图交互
+                map.dragPan.disable();
+                map.scrollZoom.disable();
+            }, 1500);
+        }
+        
+        // 关闭弹窗
+        function closePopup() {
+            popupOverlay.classList.remove('visible');
+            locationPopup.classList.remove('visible');
+            
+            // 清除轮播计时器
+            clearInterval(carouselInterval);
+            
+            // 恢复地图交互
+            map.dragPan.enable();
+            map.scrollZoom.enable();
+        }
+        
+        // 关闭弹窗事件
+        popupClose.addEventListener('click', closePopup);
+        popupOverlay.addEventListener('click', closePopup);
+        
+        // 绑定轮播图控制按钮事件
+        document.querySelector('.carousel-control.prev').addEventListener('click', () => {
+            prevSlide();
+            startCarousel();
+        });
+        
+        document.querySelector('.carousel-control.next').addEventListener('click', () => {
+            nextSlide();
+            startCarousel();
+        });
+    </script>
+</body>
+</html>

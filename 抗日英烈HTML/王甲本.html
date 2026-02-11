@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王甲本 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>王甲本</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1901 - 1944</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1901年 - 1944年</span></div><div class="info-item"><strong>籍贯</strong><span>云南省曲靖富源县人</span></div><div class="info-item"><strong>职务</strong><span>国民革命军第七十九军中将军长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物综述</div>
+                    <div class="tab " onclick="switchTab(2)">人物纪念</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>王甲本，(1901—1944)字立基，云南省曲靖富源县人，国民革命军第七十九军中将军长。青年时立志从军报国，考入云南陆军讲武堂第十四期，他学习刻苦认真，在军事方面颇显才华。毕业于中央军校高等教育班第三期。</p>
+                    <p>抗战爆发后，王甲本从“淞沪会战”后到南京保卫战、台儿庄战役、长沙会战乃至1944年的长衡会战，在中国正面战场上的22场会战中，王甲本总共经历了9场和日寇殊死捕杀的残酷激烈大战。因他身先士卒，指挥有方，杀敌无数，战功卓著受奖，王甲本得到“硬仗将军”的光荣称号，获得“云麾勋章”，并依次晋升为九十八师师长，七十九军副军长、军长。</p>
+                    <p>1944年9月，在湖南东安山口铺与日军遭遇，激战中壮烈殉国。年43岁，追晋为陆军上将。</p>
+                    <p>2014年9月，王甲本将军名列第一批300名著名抗日英烈和英雄群体名录。</p>
+                    <p>个人生平</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>王甲本，青年时立志从军报国，考入云南陆军讲武堂第十四期，他学习刻苦认真，头脑冷静，在军事方面颇有才华。</p>
+                    <p>北伐时期，他随范石生将军参加革命，任第五十八师团长。以后又被上级送到军校将官班和陆军大学第十四期深造，并以优异的成绩完成了学业。</p>
+                    <p>1937年8月，淞沪抗战爆发，王甲本当时任第七十九军第九十八师副师长，率部从武汉奔赴战场，他亲临前线，用抗日救国的道理教育全体官兵，鼓励士兵狠狠打击日本侵略者。由于他治军有方，英勇善战，部队完成了预定的战斗任务。王甲本因战功递次晋升为第九十八师师长，第七十九军副军长，1941年，晋升为陆军第七十九军军长。</p>
+                    <p>具体经历</p>
+                    <p>王甲本，1901年生于云南省富源县中安镇一军人世家。其父王国栋曾就读于云南讲武堂，与朱德、范石生同学，曾参加过1911年的云南重九起义和讨伐袁世凯等活动，在朱德手下任过滇南副镇守使。1917年，其母病故，不久其父也患神经失常症病逝。王当时在省立第三师范学校读书。</p>
+                    <p>1918年，王甲本父母双亡后，得家族中四叔王怀仁资助，经父亲好友范石生介绍考进了云南陆军讲武堂第14期炮兵科，并于当年12月以全优的成绩毕业，在滇军统帅第一军顾品珍部下当兵，走上了报国之路。王甲本跟随顾品珍，因作战勇敢，深得器重，擢升排长、连长。</p>
+                    <p>1921年，王甲本投奔干爹范石生的16军，在47师先后任营长、301团团长。并参加了讨伐陈炯明、沈鸿英等战役，参加北伐转战各地，战功卓著。</p>
+                    <p>1929年，范石生16军被改编为51师，王甲本任51师151旅少将旅长。</p>
+                    <p>1935年，被陈诚派往南京陆军大学学习，并进入陆军大学甲级将官班深造。毕业后任国民革命军陆军98师副师长，师长夏楚中。</p>
+                    <p>1937年8月13日，王甲本奉命前往南京担任警卫。8月14日，凇沪会战拉开序幕，王甲本率98师开赴上海前线，并于当日投入战斗。战斗中，王甲本将军身先士卒，亲上火线，亲率一线官兵与敌浴血奋战，战功显赫，以勇猛著称全军。凇沪会战后，王甲本升任98师师长。</p>
+                    <p>1938年，奉命率98师转战皖南，赠新四军罗炳辉部子弹20万发，并与新四军配合，攻下孙家铺等车站，占领宣城。</p>
+                    <p>1939年3月至5月率部参加南昌会战，后转驻湖南湘潭。</p>
+                    <p>1939年秋，率部参加第一次长沙会战，立下战功。战后升任79军中将副军长兼98师师长。</p>
+                    <p>1941年秋，第二次长沙会战开始，任长沙外围作战总指挥，歼敌无数。捞刀河战役，率98师重创日军精锐，98师伤亡上千人，题“是为国殇”以纪念。战后因功受奖，被誉为“硬战将军王甲本”载入军事会议手册。1941年10月后，继夏楚中后擢升为79军中将军长兼98师师长，时年40岁。</p>
+                    <p>1942年，第三次长沙会战期间，密切配合友军坚守长沙。1942年1月5日，王甲本率98师于浏阳河毙敌第三师团第18联队土屋镜次及部下上千人，甲本集尸葬之，并立“倭寇万人冢”石碑，“甲本葬敌”在日本一直传为佳话。</p>
+                    <p>1943年10月，率79军参加常德会战，屡出奇兵，战功赫赫。1943年5月，指挥79军参加鄂西会战。率暂6师、98师和194师机动歼敌，重创日军，打了几场漂亮仗，被授予二等云麾勋章，79军获赠“我武维扬”旌旗。</p>
+                    <p>1944年6月，奉蒋介石之令，千里驰援衡阳。7月在衡阳外围同敌作战，由于友军配合不力，日军防范严密，无法扩展战果。8月8日，衡阳守军方先觉第十军弹尽粮绝而投降，遂奉命撤往冷水滩布防阻击日军。</p>
+                    <p>1944年9月7日，日军数千人化装成友军和农民，袭击王甲本军部。王甲本将军本想亲自指挥部下某团歼灭该部鬼子，但部下一团长缓报军情，师长拉走部队，致使王将军到达预想作战战场时，不见自己部队，却和日军主力数千人遭遇。危急关头，王将军亲率手枪排掩护军部转移，与数十倍于己的敌人血战，最后和敌人拼起了刺刀，惨死于敌人的刺刀之下，时年43岁，成为中国抗战史上牺牲在刺刀战场上的最高级别将领。</p>
+                    <p>主要事迹</p>
+                    <p>长沙会战</p>
+                    <p>第二次长沙会战期间，日军主力一部企图在长沙附近磨盘州偷偷渡河撤退，被我军发觉。王甲本将军亲率其属下第二九四团全体官兵迅速奔袭，在磨盘山北岸建立起防御工事，阻击日军。敌人向我方阵地展开了疯狂的进攻，王甲本身先士卒，率官兵与日军浴血奋战，激战30余小时。敌我双方短兵相接，不时发生肉搏战。王将军指挥若定，全体官兵团结一致，共同杀敌，这一仗共毙伤敌千余人，沉重打击了日寇的嚣张气焰，为第二次长沙会战的胜利作出了贡献。</p>
+                    <p>第三次长沙会战，王甲本将军担任长沙外围守备指挥官。他在整个会战期间，日夜战斗在指挥所中，并亲自巡视阵地，详细了解前线战斗局势的发展和部队的伤亡、士气等情况，适时地作出了正确的兵力调整。他命第九十八师固守霞凝港、捞刀河一线，不久，日军主力在飞机、大炮支持下进攻王部阵地，并派出有力部队偷袭阵地右侧，想一举突破我部阵地。形势万分危急，王甲本将军接到战区长官部的电话命令，亲自率领第二九二团从侧翼攻击日军，迟滞日军行动，阻止日军突破防线，以待主力集结长沙布防，消灭日军。在王甲本率领部队攻击前进的过程中，与日军展开了激烈的战斗，敌机9架不断对我战斗队形进行狂轰滥炸，王将军不避艰险，亲自指挥战斗，命令第二九二团团长率两个营全线强占两侧制高点，坚决阻击进袭的日军。在王将军的正确指挥和其杀敌报国勇气的鼓舞下，全体将士誓死坚守阵地，仅凭借临时挖掘的简易工事和劣势的装备，使敌人寸步难行。深夜，王甲本得悉日军改变策略向我捞刀河主阵地加强攻击的敌情后，他果断地命令第二九二团只留下一个营担任阵地右侧掩护任务，主力迅速返回捞刀河指挥所一线，作增援战斗准备。日军主力数万之众，向我捞刀河主阵地数次猛攻，王部兵力处于劣势，但在王将军的适时调动厂，凭着坚固的阵地以及岳麓山炮火的支持和全体官兵的杀敌斗志，激战了两天三夜，我主阵地巍然不动，日军遗尸遍野，伤亡甚众，已成强弩之未，只得狼狈撤退。在战区长官部的统一部署下，全军展开追击，王甲本将军又率第二九四团奋勇出击，猛追败退的日军直至汨罗江北岸，杀敌无数，缴获甚多。后在战区作战总结会上，王甲本军长因杀敌报国而立功受奖，并得到“硬仗将军王甲本”的光荣称号，受到全军的普遍赞扬。</p>
+                    <p>衡阳之战</p>
+                    <p>1944年5月，日军在中国战场发动豫、湘、桂战役，企图一举打通粤汉、湘桂两铁路线，逼迫中国政府投降，并使其在中国大陆占领区连成一片，与南洋各日军据点连成一片，抵抗盟国军队的进攻。</p>
+                    <p>面对日军的大规模进攻，中国抗日军队进行了顽强的抵抗，但由于各种原因，1944年6月19日，中南重镇长沙城失守，第七十九军在王甲本将军率领下奉命经湘乡、谷水、娄底赶赴邵阳、廉桥一带，受第四方面军司令官王耀武将军节制，控制衡(阳)宝(庆)(即邵阳)公路，策应衡阳前线对敌作战。7月中旬，日军攻至衡阳，第十军陷于重围，军长方先觉向重庆连电告急。蒋介石电令王甲本第七十九军直接归大本营指挥，担任解衡阳之围的重要任务。王甲本将军率第七十九军驰援衡阳，向西北挺进，攻击日军围城部队侧背，想一举打开重围，杀出一条血路，援救友军。在王将军的周密部署下，第七十九军突击部队数次猛攻衡阳外围日军。经过激烈战斗，突破日军重围，一度攻到衡阳西北城区附近。王甲本在城西北鸡窝山彻夜观察敌情，研究解围办法，调整作战部署，但因日军兵力强大，无法扩展战果。衡阳守军激战数十昼夜后，伤亡很大，弹药奇缺，无力配合解围部队发动攻势。</p>
+                    <p>1944年8月8日，衡阳城经过40余天激战终于沦于敌手。王甲本将军奉令率第七十九军从衡阳外围西渡地区迅速向南转进到湘南东安冷水滩和芦洪市一线阻击日军，屏障我广西大后方的安全。王将军率部奔袭300里，赶到指定地点集结待命。</p>
+                    <p>壮烈牺牲</p>
+                    <p>从9月1日起，日军沿湘桂铁路两侧发动钳形攻势，与驻守在冷水滩一线的我第七十九军展开激烈战斗。9月6日，王甲本将军亲临前线指挥作战，带领军部直属部队进驻东安县附近的一个小村庄，这时全线战事异常激烈，各阵地不时报警。9月7日拂晓，日军便衣部队向第七十九军军部准备进行袭击，王甲本将军当机立断，决定军部立即向西转移，命令警卫营加强警戒，其他各部递次出发，然后他亲自率领军部手枪排在前开路。当他率部行至山口铺大树脚附近时，不期正与日军部队遭遇，双方立即展开了激烈的战斗。王甲本将军鼓励士兵沉着射击，宁死不当俘虏，但由于寡不敌众，我方士兵又仅有手枪等短程武器，手枪排士兵不久就全部壮烈殉国。当日军逼近王甲本将军时，他拼死战斗，用手枪击毙几名日军，又赤手空拳与日军肉搏。他的头部、胸、颈都被敌刀砍伤，两手血肉模糊，最后被敌人刺刀刺中腹部，壮烈牺牲。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>王将军牺牲后，举国震动。在武冈县，第七十九军召开了全军追悼会，纪念英勇牺牲的王甲本军长，各界人士的挽联花圈挂满了会场，全军将士痛哭流涕，大家一致表示继承抗日英雄王甲本将军的遗志，狠狠打击日本强盗。追悼会后，王甲本将军的遗体被埋葬在东安县山口铺芭蕉村张家冲后山坡上。八路军总司令朱德派人送来挽联：</p>
+                    <p>“东安县里悲霞日，玉霁亭边混共天”，横批是：抗日民族英雄王甲本</p>
+                    <p>1944年11月7日，国民政府国防部追认他为陆军中将，抗日烈士，王将军故乡的富源县中安镇改名为“立基镇”，该镇的北大街被命名为“甲本街”，中安镇小学被改名为“立基小学”，人民永远怀念这位为反对日本帝国主义而壮烈牺牲的英雄。</p>
+                    <p>解放后，由于种种原因王甲本亲属受到了不公正待遇，将军的墓地杂草丛生，没有立碑，也没有任何纪念物。1985年将军被国家民政部评为革命烈士，也没有改变这一现状。2010年5月27日，草根艺人段星光(艺名星光哥)前来祭拜将军，发现这一窘状，惊呆了。本着对革命烈士的高度敬仰，那以后段星光在网上发帖20多篇，呼吁相关各方为将军修墓立碑，在广大志愿者的支持下，募资修好了一块主碑、两块事迹碑、一块指路碑。2013年9月18日，段星光组织全国各地100余自愿者、黄埔后裔为王甲本将军、吴镇科副官举行了隆重的祭奠仪式，湖南卫视、《云南信息报》、《人民日报·湖南安全频道》、《长沙晚报》、《永州日报》、永州电视台等媒体进行了报道，转载媒体超过40家。为了永久保护王将军墓地，段星光于同年11月4日向湖南东安县文物管理所递交申请报告，请求将王将军墓地列为文物保护单位，并送上九一八祭奠视频和相关报道资料。所长唐芳芳很重视，当即向相关领导汇报。2014年元月23日，从湖南东安县文物管理所传来好消息，永州市政府正式下文批准王甲本墓地为市级文物保护单位，可喜可贺!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讯号对话</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入Marked.js用于Markdown解析 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* 历史战争风变量 - 减少彩色，增强历史感 */
+        :root {
+            --paper: #f0e6d2;   /* 泛黄纸 */
+            --paper-dark: #e0d6c2;
+            --border: #4A3627;  /* 深棕边框 */
+            --border-light: #6d5d4f;
+            --text: #3A2E21;    /* 文字色 */
+            --text-light: #5a4e40;
+            --accent-gold: #b8860b; /* 金色装饰（降低饱和度） */
+            --shadow: rgba(58, 46, 33, 0.3);
+            --shadow-dark: rgba(29, 23, 17, 0.5);
+            --accent-neutral: #9e8a72; /* 中性强调色 */
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Noto Serif SC', 'Times New Roman', serif; /* 复古字体 */
+        }
+        body {
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(240,230,210,0.2) 0%, rgba(240,230,210,0) 20%),
+                radial-gradient(circle at 90% 80%, rgba(210,190,170,0.1) 0%, rgba(240,230,210,0) 30%),
+                linear-gradient(to bottom, #f5eedc, #e8ddc1);
+            color: var(--text);
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+        }
+          /* 工具箱样式 */
+        .toolbox-container {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 1000;
+        }
+        
+        .toolbox-toggle {
+            width: 60px;
+            height: 60px;
+            background: #b89f7a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f4e9;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(90, 70, 50, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 2px solid #8c6d46;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toolbox-toggle:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toolbox-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(90, 70, 50, 0.4);
+        }
+        
+        .toolbox-toggle:hover:before {
+            opacity: 1;
+        }
+        
+        .toolbox-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #f8f4e9;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(90, 70, 50, 0.2);
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 10px 0;
+            border: 1px solid #d9c7a6;
+        }
+        
+        .toolbox-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .toolbox-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #5a4a30;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .toolbox-item:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d9c7a6, transparent);
+        }
+        
+        .toolbox-item:last-child:before {
+            display: none;
+        }
+        
+        .toolbox-item:hover {
+            background: rgba(184, 159, 122, 0.1);
+            border-left: 4px solid #8c6d46;
+            padding-left: 24px;
+        }
+        
+        .toolbox-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: #8c6d46;
+        }
+        
+        .toolbox-header {
+            padding: 10px 20px;
+            font-weight: bold;
+            color: #6b4c2a;
+            text-align: center;
+            border-bottom: 1px solid #d9c7a6;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+        }
+        /* ========== 侧边栏 ========== */
+        .sidebar {
+            width: 260px;
+            background: rgba(210, 190, 170, 0.85);
+            border-right: 3px solid var(--border);
+            padding: 20px 0;
+            height: 100vh;
+            position: relative;
+            z-index: 5;
+            box-shadow: 5px 0 15px var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 20px;
+        }
+        .sidebar-header h1 {
+            font-size: 1.8rem;
+            color: var(--border);
+            text-align: center;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .sidebar-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+        .nav-item {
+            padding: 14px 25px;
+            margin: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: var(--text);
+            font-size: 1.1rem;
+            background: rgba(240, 230, 210, 0.4);
+            border-left: 4px solid transparent;
+        }
+        .nav-item:hover {
+            background: rgba(240, 230, 210, 0.8);
+            border-left: 4px solid var(--accent-gold);
+            transform: translateX(5px);
+        }
+        .nav-item i {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            color: var(--border);
+        }
+        .nav-item.active {
+            background: rgba(240, 230, 210, 0.9);
+            border-left: 4px solid var(--accent-neutral);
+            font-weight: bold;
+        }
+        .history-section {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px 5px;
+        }
+        .history-item {
+            padding: 12px 20px;
+            margin: 8px 10px;
+            background: rgba(240, 230, 210, 0.5);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .history-item:hover {
+            background: rgba(240, 230, 210, 0.9);
+            transform: translateX(3px);
+        }
+        .history-item .date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .sidebar-footer {
+            padding: 15px 20px;
+            border-top: 2px solid var(--border-light);
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--border);
+            font-size: 1.2rem;
+        }
+        /* ========== 装饰图（姿势驱动定位） ========== */
+        .decor-img {
+            position: absolute;
+            z-index: 1; /* 固定底层，避免遮挡功能区 */
+            filter: sepia(60%) contrast(1.1) brightness(0.9); /* 增强复古感 */
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px var(--shadow-dark);
+            border-radius: 5px;
+        }
+        .decor-img:hover {
+            filter: sepia(40%) contrast(1.2) brightness(1.05);
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-dark);
+            z-index: 3; /* hover时临时提升，不影响核心交互 */
+        }
+        /* 1. 背对孩童（调整位置使其不遮挡核心内容） */
+        .decor-1 {
+            top: 50px;   left: -30px;
+            width: 220px; 
+            transform: rotate(-8deg);
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+        }
+        /* 2. 吹号战士（调整位置） */
+        .decor-2 {
+            top: 100px;    right: -25px;
+            width: 280px; 
+            transform: rotate(5deg);
+            border-top-left-radius: 100px;
+            border-bottom-left-radius: 100px;
+        }
+        /* 3. 受伤战士（调整位置） */
+        .decor-3 {
+            bottom: -10px; left: -40px;
+            width: 250px; 
+            transform: rotate(-3deg);
+            border-top-right-radius: 100px;
+            border-bottom-right-radius: 100px;
+        }
+    
+        /*  主内容区 */
+        .main-content {
+            flex-grow: 1;
+            position: relative;
+            overflow: auto;
+            padding: 30px;
+        }
+        /* 角色选择区（核心交互，z=2覆盖装饰图） */
+        .role-section {
+            position: relative;
+            z-index: 2; 
+            width: 85%;
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 70px 50px 50px;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%234A3627" stroke-width="2" x="10" y="10" width="80" height="80" rx="10" ry="10"/></svg>'),
+                linear-gradient(145deg, var(--paper), var(--paper-dark));
+            border: 12px double var(--border);
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 50px var(--shadow-dark),
+                inset 0 0 30px rgba(210, 180, 140, 0.5);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .role-section:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 35px 60px var(--shadow-dark),
+                inset 0 0 40px rgba(210, 180, 140, 0.7);
+        }
+        .role-section::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px;
+            right: -15px; bottom: -15px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 25px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .role-section h2 {
+            font-size: 2.4rem;
+            margin-bottom: 50px;
+            letter-spacing: 3px;
+            position: relative;
+            color: var(--border);
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+        }
+        .role-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -18px; left: 50%;
+            transform: translateX(-50%);
+            width: 150px; height: 5px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            border-radius: 3px;
+        }
+        /* 仅2个角色卡片（上下排列） */
+        .role-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .role-card {
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 8px solid var(--accent-neutral); /* 统一使用中性色边框 */
+            background: rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            box-shadow: 
+                0 8px 16px rgba(58, 46, 33, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                linear-gradient(120deg, 
+                    transparent 0%, 
+                    rgba(255,255,255,0.1) 50%, 
+                    transparent 100%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .role-card:hover::before {
+            opacity: 1;
+        }
+        
+        /* 统一角色卡片样式，去除彩色区分 */
+        .role-card.nannan, .role-card.chenyi { 
+            border-color: var(--accent-neutral);
+            background: linear-gradient(to right, rgba(158, 138, 114, 0.05), rgba(255,255,255,0.1));
+        }
+        .role-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 
+                0 15px 30px var(--shadow),
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .card-title i {
+            font-size: 1.5rem;
+            color: var(--border);
+        }
+        
+        .card-desc {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        /* ========== 聊天界面（历史风格延续） ========== */
+        .chat-section {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            padding: 20px 40px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2; /* 确保高于装饰图，不被遮挡 */
+        }
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .back-btn {
+            background: var(--accent-gold);
+            border: none;
+            width: 40px;
+            height: 40px;
+            borderRadius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: 15px;
+            color: var(--border);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.1) rotate(-15deg);
+            background: var(--accent-gold);
+            color: var(--border);
+        }
+        
+        .chat-title {
+            font-size: 1.8rem;
+            color: var(--border);
+        }
+        .chat-history {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 10px;
+            background: rgba(240, 230, 210, 0.4);
+            border-radius: 15px;
+            border: 2px solid var(--border-light);
+            box-shadow: inset 0 0 15px rgba(90, 70, 50, 0.1);
+            margin-bottom: 25px;
+        }
+        .message {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 3px solid var(--accent-neutral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--paper);
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+        /* 统一头像样式，去除彩色区分 */
+        .message-avatar.nannan, .message-avatar.chenyi { 
+            border-color: var(--accent-neutral);
+            background: linear-gradient(135deg, var(--paper), var(--paper-dark));
+        }
+        
+        .message-avatar i {
+            font-size: 1.8rem;
+            color: var(--border);
+        }
+        .message-bubble {
+            padding: 18px 22px;
+            max-width: 75%;
+            border-radius: 12px;
+            line-height: 1.7;
+            background: white;
+            border: 2px solid var(--border-light);
+            box-shadow: 0 5px 15px rgba(90, 70, 50, 0.1);
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        .message-bubble::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            width: 15px;
+            height: 15px;
+            background: inherit;
+            transform: rotate(45deg);
+            border-bottom: inherit;
+            border-left: inherit;
+        }
+        
+        .ai-bubble::before {
+            left: -8px;
+        }
+        
+        .user-bubble::before {
+            right: -8px;
+        }
+        
+        /* 调整用户消息气泡为棕色系，符合整体风格 */
+        .user-bubble {
+            margin-left: auto;
+            background: #6d5d4f;
+            color: white;
+            border-color: #4A3627;
+        }
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            background: rgba(240, 230, 210, 0.6);
+            border-radius: 15px;
+            border: 2px solid var(--border-light);
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(90, 70, 50, 0.1);
+        }
+        
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .input-header h3 {
+            color: var(--border);
+            font-size: 1.2rem;
+        }
+        
+        /* 简化输入区域操作按钮 */
+        .input-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            color: var(--accent-gold);
+            transform: scale(1.15);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 18px;
+            background: var(--paper);
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            color: var(--text);
+            min-height: 120px;
+            resize: vertical;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* 发送按钮保持金色系，作为主要交互点 */
+        .send-btn {
+            padding: 14px 28px;
+            background: linear-gradient(to right, var(--accent-gold), #9e7c0a);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            align-self: flex-end;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        /* 动画与响应式 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 220px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-header h1,
+            .nav-text,
+            .user-name,
+            .history-item .text {
+                display: none;
+            }
+            
+            .nav-item {
+                justify-content: center;
+                padding: 18px 0;
+            }
+            
+            .nav-item i {
+                margin-right: 0;
+                font-size: 1.4rem;
+            }
+            
+            .history-item {
+                padding: 15px 5px;
+                text-align: center;
+            }
+            
+            .user-profile {
+                justify-content: center;
+            }
+            
+            .sidebar-footer {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .decor-img { 
+                width: 150px; 
+            }
+            
+            .decor-1 { top: 50px; left: -20px; }
+            .decor-2 { top: 100px; right: -15px; }
+            .decor-3 { bottom: -15px; left: -25px; }
+            
+            .role-section { 
+                width: 95%; 
+                margin: 80px auto;
+                padding: 50px 25px 30px;
+            }
+            
+            .role-section h2 {
+                font-size: 2rem;
+            }
+            
+            .card-title {
+                font-size: 1.6rem;
+            }
+            
+            .card-desc {
+                font-size: 1rem;
+            }
+            
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                transition: left 0.4s ease;
+                z-index: 10;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 9;
+                background: var(--accent-gold);
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: var(--border);
+                cursor: pointer;
+                box-shadow: 0 5px 15px rgba(90,70,50,0.3);
+            }
+        }
+        /* 新增加载动画样式 */
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 20px;
+        }
+        .loading-dots div {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+        .loading-dots div:nth-child(1) {
+            left: 8px;
+            animation: loading-dots1 0.6s infinite;
+        }
+        .loading-dots div:nth-child(2) {
+            left: 8px;
+            animation: loading-dots2 0.6s infinite;
+        }
+        .loading-dots div:nth-child(3) {
+            left: 32px;
+            animation: loading-dots2 0.6s infinite;
+        }
+        .loading-dots div:nth-child(4) {
+            left: 56px;
+            animation: loading-dots3 0.6s infinite;
+        }
+        @keyframes loading-dots1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        @keyframes loading-dots3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+        @keyframes loading-dots2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(24px, 0); }
+        }
+        
+        /* 音频播放器样式 - 调整为符合整体风格 */
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .play-btn:hover {
+            background: #9e7c0a;
+            transform: scale(1.05);
+        }
+        .audio-wave {
+            flex-grow: 1;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 20"><path d="M0,10 Q15,5 30,10 T60,10 T90,10" stroke="%234A3627" stroke-width="2" fill="none"/></svg>') repeat-x;
+            background-size: 100px 30px;
+            animation: waveMove 1s linear infinite;
+        }
+        @keyframes waveMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 0; }
+        }
+        .playing .audio-wave {
+            animation: waveMove 0.5s linear infinite;
+        }
+        /* Markdown内容样式 */
+        .markdown-content {
+            line-height: 1.6;
+        }
+        .markdown-content h1, 
+        .markdown-content h2, 
+        .markdown-content h3, 
+        .markdown-content h4 {
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+            color: var(--border);
+        }
+        .markdown-content p {
+            margin-bottom: 1em;
+        }
+        .markdown-content ul, 
+        .markdown-content ol {
+            margin-left: 1.5em;
+            margin-bottom: 1em;
+        }
+        .markdown-content blockquote {
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 1em;
+            margin-left: 0;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        .markdown-content code {
+            background-color: rgba(158, 138, 114, 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .markdown-content pre {
+            background-color: rgba(158, 138, 114, 0.1);
+            padding: 1em;
+            border-radius: 5px;
+            overflow: auto;
+        }
+        .markdown-content pre code {
+            background: none;
+            padding: 0;
+        }
+        /* 参考内容样式 - 修复链接换行问题 */
+        .reference-container {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(240, 230, 210, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+        }
+        .reference-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .reference-content {
+            font-size: 0.9em;
+            color: var(--text-light);
+            line-height: 1.5;
+            word-break: break-word; /* 修复链接换行问题 */
+            overflow-wrap: break-word; /* 确保长单词和URL正确换行 */
+        }
+        .reference-content .markdown-content {
+            font-size: 0.95em;
+        }
+        /* 空历史记录样式 */
+        .history-item.empty {
+            text-align: center;
+            color: var(--text-light);
+            font-style: italic;
+            background: transparent;
+            border: none;
+            transform: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 - 仅保留动态历史记录容器 -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>讯号对话</h1>
+        </div>
+        
+        <!-- 导航项 -->
+        <div class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span class="nav-text">主界面</span>
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-history"></i>
+            <span class="nav-text">对话历史</span>
+        </div>
+        
+        <!-- 历史对话区域：动态渲染真实记录 -->
+        <div class="history-section">
+            <h3 style="padding: 10px 20px; color: var(--border);">最近对话</h3>
+            <div class="history-list"></div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">访客用户</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+    <!-- 工具箱导航栏 -->
+   <div class="toolbox-container">
+    <div class="toolbox-toggle" id="toolboxToggle">
+        <i class="fas fa-tools"></i>
+    </div>
+    <div class="toolbox-menu" id="toolboxMenu">
+        <div class="toolbox-header">情报导航</div>
+        <a href="AI.html" class="toolbox-item">
+            <i class="fas fa-comments"></i>讯号对话
+        </a>
+        <a href="Kgraph.html" class="toolbox-item">
+            <i class="fas fa-project-diagram"></i>情报图谱
+        </a>
+        <a href="map selection.html" class="toolbox-item">
+            <i class="fas fa-map-marked-alt"></i>战地坐标
+        </a>
+        <a href="music AI.html" class="toolbox-item">
+            <i class="fas fa-music"></i>频段旋律
+        </a>
+        <a href="today history.html" class="toolbox-item">
+            <i class="fas fa-history"></i>电波记忆
+        </a>
+        <a href="3D book.html" class="toolbox-item">
+            <i class="fas fa-newspaper"></i>抗战简报
+        </a>
+        <a href="mail board.html" class="toolbox-item">
+            <i class="fas fa-envelope"></i>心声电文
+        </a>
+    </div>
+</div>
+    
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 装饰图 -->
+        <img src="image/AI (1).png" alt="背对孩童" class="decor-img decor-1 floating">
+        <img src="image/AI (2).png" alt="吹号战士" class="decor-img decor-2 floating">
+        <img src="image/AI (3).png" alt="受伤战士" class="decor-img decor-3 floating">
+    
+        <!-- 角色选择区 -->
+        <div class="role-section" id="roleSection">
+            <h2>选择历史对话角色</h2>
+            <div class="role-cards">
+                <!-- 角色1：小女孩 囡囡 -->
+                <div class="role-card nannan" data-role="xiaonvhai">
+                    <div class="card-title">
+                        <i class="fas fa-child"></i>
+                        小女孩 · 囡囡
+                    </div>
+                    <div class="card-desc">
+                        战火中长大的10岁孩子，藏着防空洞的秘密、母亲的红布包，和对"天亮"的期待。用孩子的眼睛，看战争的残酷与温暖。她的故事里有弹壳做的玩具，有防空洞壁画上的太阳，还有对和平最纯真的向往。
+                    </div>
+                </div>
+                <!-- 角色2：陈毅 元帅 -->
+                <div class="role-card chenyi" data-role="chenyi">
+                    <div class="card-title">
+                        <i class="fas fa-medal"></i>
+                        陈毅 · 元帅
+                    </div>
+                    <div class="card-desc">
+                        从黄桥战役到淮海战场，他是运筹帷幄的将军，也是写下"此去泉台招旧部"的诗人。剖析战争，更剖解人心。他不仅能讲述战场上的硝烟与谋略，还能分享战地诗人的浪漫与革命者的坚定信念。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 聊天界面（默认隐藏） -->
+        <div class="chat-section" id="chatSection">
+            <div class="chat-header">
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="chat-title" id="chatTitle">与 囡囡 对话中</h2>
+            </div>
+            <div class="chat-history" id="chatHistory"></div>
+            <div class="input-area">
+                <div class="input-header">
+                    <h3>与 <span id="currentRoleName">囡囡</span> 对话</h3>
+                    <div class="input-actions">
+                        <button class="action-btn" title="重新输入"><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+                <textarea id="userInput" placeholder="输入你想了解的历史故事或问题..."></textarea>
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    发送消息
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 1. 角色配置（保留原有定义）
+        const roleConfigs = {
+            xiaonvhai: {
+                name: "小女孩 · 囡囡",
+                icon: "fas fa-child",
+                welcome: "叔叔/阿姨好～ 我是囡囡，你想看看我藏在铁盒里的玻璃弹珠吗？那是我用十个弹壳跟小兵哥哥换的。防空洞里虽然黑，但我画了好多太阳在墙上呢！",
+                voice: "longling_v2",
+                borderColor: "border-nannan"
+            },
+            chenyi: {
+                name: "陈毅元帅",
+                icon: "fas fa-medal",
+                welcome: "同志你好！陈毅在此。无论是黄桥战役的细节，还是淮海大战的运筹帷幄，抑或是战地月下的小诗，都愿与同志分享。",
+                voice: "cosyvoice-v2-chenyi-798dd2b8014f4654a388570aafa442fd",
+                borderColor: "border-chenyi"
+            }
+        };
+
+        // 2. DOM元素获取（保留原有定义）
+        const roleSection = document.getElementById('roleSection');
+        const chatSection = document.getElementById('chatSection');
+        const chatHistory = document.getElementById('chatHistory');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const backBtn = document.getElementById('backBtn');
+        const chatTitle = document.getElementById('chatTitle');
+        const currentRoleName = document.getElementById('currentRoleName');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        
+        // 3. 全局状态变量
+        let currentRole = null;
+        let currentConversationId = null;
+        let audioPlayers = [];
+
+        // 4. 对话数据管理（核心修改：标题提取逻辑）
+        const ConversationManager = {
+            init() {
+                if (!localStorage.getItem('chatHistories')) {
+                    localStorage.setItem('chatHistories', JSON.stringify([]));
+                }
+            },
+            
+            getAll() {
+                return JSON.parse(localStorage.getItem('chatHistories') || '[]');
+            },
+            
+            // 创建新对话：初始消息为空（AI欢迎语后续单独处理）
+            createNew(role) {
+                const newConversation = {
+                    id: Date.now().toString(),
+                    role: role,
+                    title: `与${role.name}的对话`, // 默认标题（无用户消息时）
+                    createdAt: new Date().toLocaleString(),
+                    messages: [] // 初始为空，不包含AI欢迎语
+                };
+                
+                const histories = this.getAll();
+                histories.unshift(newConversation);
+                localStorage.setItem('chatHistories', JSON.stringify(histories));
+                
+                return newConversation.id;
+            },
+            
+            // 添加消息：仅用户首条消息触发标题更新
+            addMessage(conversationId, message) {
+                const histories = this.getAll();
+                const targetIndex = histories.findIndex(h => h.id === conversationId);
+                
+                if (targetIndex !== -1) {
+                    // 1. 添加消息到列表
+                    histories[targetIndex].messages.push(message);
+                    
+                    // 2. 标题更新逻辑：仅当用户发送第一条消息时
+                    const userMessages = histories[targetIndex].messages.filter(msg => msg.sender === 'user');
+
+                    if (userMessages.length === 1) {
+                        // 用用户首条消息前10字生成标题
+                        const firstUserMsg = userMessages[0].content;
+                        const title = `与${histories[targetIndex].role.name}：${
+                            firstUserMsg.substring(0, 10) + (firstUserMsg.length > 10 ? '...' : '')
+                        }`;
+                        histories[targetIndex].title = title;
+                    }
+                    
+                    // 3. 同步到localStorage
+                    localStorage.setItem('chatHistories', JSON.stringify(histories));
+                }
+            },
+            
+            getConversation(id) {
+                return this.getAll().find(h => h.id === id);
+            },
+            
+            deleteConversation(id) {
+                let histories = this.getAll();
+                histories = histories.filter(h => h.id !== id);
+                localStorage.setItem('chatHistories', JSON.stringify(histories));
+            }
+        };
+
+        // 5. 初始化存储
+        ConversationManager.init();
+
+        // 6. 角色选择逻辑（修改：AI欢迎语单独处理，不参与标题）
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const roleKey = card.dataset.role;
+                currentRole = roleConfigs[roleKey];
+                
+                // 创建新对话（初始无消息）
+                currentConversationId = ConversationManager.createNew(currentRole);
+                
+                // 界面切换
+                roleSection.style.display = 'none';
+                chatSection.style.display = 'flex';
+                chatTitle.textContent = `与 ${currentRole.name} 对话中`;
+                currentRoleName.textContent = currentRole.name;
+                
+                // 显示AI欢迎语（仅界面显示，暂不保存到对话消息）
+                addMessage('ai', currentRole.welcome);
+                
+                // 刷新历史记录（此时标题为默认值）
+                renderHistoryList();
+            });
+        });
+
+        // 7. 返回按钮逻辑
+        backBtn.addEventListener('click', () => {
+            chatSection.style.display = 'none';
+            roleSection.style.display = 'block';
+            chatHistory.innerHTML = '';
+            stopAllAudio();
+        });
+
+        // 8. 发送消息逻辑（修改：先保存AI欢迎语，再保存用户消息）
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // 9. 重新输入按钮功能
+        document.querySelector('.input-actions .action-btn').addEventListener('click', () => {
+            userInput.value = '';
+            userInput.focus();
+        });
+
+        // 10. 消息渲染函数（修复音频播放问题）
+        function addMessage(sender, content, isPending = false, audioData = null, reference = null) {
+            const msgEl = document.createElement('div');
+            msgEl.className = 'message';
+            
+            if (sender === 'user') {
+                msgEl.innerHTML = `
+                    <div style="flex-grow: 1;"></div>
+                    <div class="message-bubble user-bubble">${content}</div>
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                `;
+            } else {
+                const isNannan = currentRole.name.includes('囡囡');
+                const loading = isPending ? `
+                    <div class="loading-dots">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                ` : '';
+                
+                const markdownContent = marked.parse(content);
+                let referenceHtml = '';
+                if (reference) {
+                    const markdownReference = marked.parse(reference);
+                    referenceHtml = `
+                        <div class="reference-container">
+                            <div class="reference-title">
+                                <i class="fas fa-book"></i>
+                                参考信息
+                            </div>
+                            <div class="reference-content">
+                                <div class="markdown-content">${markdownReference}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // 音频播放器（修复播放问题）
+                let audioHtml = '';
+                if (audioData) {
+                    // 使用更简单的音频控制方式
+                    audioHtml = `
+                        <div class="audio-player">
+                            <button class="play-btn" data-audio="${audioData}">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="audio-wave"></div>
+                        </div>
+                    `;
+                }
+                
+                msgEl.innerHTML = `
+                    <div class="message-avatar ${isNannan ? 'nannan' : 'chenyi'}">
+                        <i class="${currentRole.icon}"></i>
+                    </div>
+                    <div>
+                        <div class="message-bubble ai-bubble">
+                            <div class="markdown-content">${isPending ? loading : markdownContent}</div>
+                            ${audioData ? audioHtml : ''}
+                            ${reference ? referenceHtml : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatHistory.appendChild(msgEl);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+            
+            // 绑定音频播放事件（修复播放问题）
+            if (audioData) {
+                const playBtn = msgEl.querySelector('.play-btn');
+                playBtn.addEventListener('click', function() {
+                    toggleAudio(this);
+                });
+            }
+            
+            return msgEl;
+        }
+
+        // 11. 音频控制函数（修复播放问题）
+        function toggleAudio(button) {
+            const audioUrl = button.getAttribute('data-audio');
+            const icon = button.querySelector('i');
+            const audioPlayer = button.parentElement;
+            
+            // 停止其他音频
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                if (btn !== button) {
+                    btn.querySelector('i').className = 'fas fa-play';
+                    btn.parentElement.classList.remove('playing');
+                }
+            });
+            
+            // 创建新的音频元素（更可靠的方式）
+            let audioElement = document.querySelector('.current-playing-audio');
+            if (!audioElement) {
+                audioElement = document.createElement('audio');
+                audioElement.className = 'current-playing-audio';
+                audioElement.style.display = 'none';
+                document.body.appendChild(audioElement);
+            }
+            
+            // 切换播放状态
+            if (audioElement.src !== audioUrl) {
+                // 新音频
+                audioElement.src = audioUrl;
+                audioElement.play()
+                    .then(() => {
+                        icon.className = 'fas fa-pause';
+                        audioPlayer.classList.add('playing');
+                    })
+                    .catch(error => {
+                        console.error('音频播放失败:', error);
+                        alert('音频播放失败，请检查音频链接');
+                    });
+            } else if (audioElement.paused) {
+                // 继续播放
+                audioElement.play()
+                    .then(() => {
+                        icon.className = 'fas fa-pause';
+                        audioPlayer.classList.add('playing');
+                    });
+            } else {
+                // 暂停
+                audioElement.pause();
+                icon.className = 'fas fa-play';
+                audioPlayer.classList.remove('playing');
+            }
+            
+            // 音频结束事件
+            audioElement.onended = function() {
+                icon.className = 'fas fa-play';
+                audioPlayer.classList.remove('playing');
+            };
+        }
+
+        // 12. 停止所有音频
+        function stopAllAudio() {
+            const audioElement = document.querySelector('.current-playing-audio');
+            if (audioElement) {
+                audioElement.pause();
+                audioElement.currentTime = 0;
+            }
+            
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+            });
+            
+            document.querySelectorAll('.audio-player').forEach(player => {
+                player.classList.remove('playing');
+            });
+        }
+
+        // 13. 发送消息核心逻辑（修改：补存AI欢迎语+用户消息）
+        async function sendMessage() {
+            const content = userInput.value.trim();
+            if (!content || !currentRole) return;
+
+            // 步骤1：获取当前对话（用于判断是否需要补存AI欢迎语）
+            const currentConversation = ConversationManager.getConversation(currentConversationId);
+            
+            // 步骤2：补存AI欢迎语（仅当用户首次发送消息时）
+            if (currentConversation.messages.length === 0) {
+                const welcomeMsg = {
+                    sender: 'ai', // 标记为AI消息
+                    type: 'welcome', // 标记为欢迎语（便于后续识别）
+                    content: currentRole.welcome,
+                    timestamp: new Date().toLocaleString()
+                };
+                // 保存AI欢迎语到对话
+                ConversationManager.addMessage(currentConversationId, welcomeMsg);
+            }
+
+            // 步骤3：添加用户消息到界面
+            addMessage('user', content);
+            userInput.value = '';
+
+            // 步骤4：保存用户消息到localStorage（触发标题更新）
+            const userMsg = {
+                sender: 'user',
+                content: content,
+                timestamp: new Date().toLocaleString()
+            };
+            ConversationManager.addMessage(currentConversationId, userMsg);
+
+            // 步骤5：显示AI加载状态
+            const loadingEl = addMessage('ai', '', true);
+
+            try {
+                // 步骤6：调用后端API
+                const response = await fetch('http://127.0.0.1:5000/generate_response', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        prompt: content,
+                        role: currentRole.name.includes('囡囡') ? 'xiaonvhai' : 'chenyi'
+                    })
+                });
+                
+                if (!response.ok) throw new Error('API响应错误');
+                const data = await response.json();
+
+                // 步骤7：移除加载状态，添加AI回复
+                loadingEl.remove();
+                addMessage('ai', data.answer, false, data.audio, data.reference);
+
+                // 步骤8：保存AI回复到localStorage
+                const aiMsg = {
+                    sender: 'ai',
+                    content: data.answer,
+                    timestamp: new Date().toLocaleString(),
+                    audio: data.audio || null,
+                    reference: data.reference || null
+                };
+                ConversationManager.addMessage(currentConversationId, aiMsg);
+
+            } catch (error) {
+                // 错误处理
+                console.error('API调用失败:', error);
+                loadingEl.remove();
+                
+                const errorReply = '哎呀，我好像有点卡住了，你能再问一次吗？';
+                addMessage('ai', errorReply);
+                
+                const errorMsg = {
+                    sender: 'ai',
+                    content: errorReply,
+                    timestamp: new Date().toLocaleString()
+                };
+                ConversationManager.addMessage(currentConversationId, errorMsg);
+            }
+
+            // 步骤9：刷新历史记录（此时标题已更新为用户首条消息）
+            renderHistoryList();
+        }
+
+        // 14. 渲染历史记录列表（无变化，仅显示更新后的标题）
+        function renderHistoryList() {
+            const historyList = document.querySelector('.history-section .history-list');
+            historyList.innerHTML = '';
+            
+            const histories = ConversationManager.getAll();
+            
+            if (histories.length === 0) {
+                historyList.innerHTML = `
+                    <div class="history-item empty">
+                        <div class="text">暂无对话记录</div>
+                        <div class="date">选择角色开始对话吧～</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            histories.forEach(history => {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <div class="text">${history.title}</div>
+                    <div class="date">${history.createdAt}</div>
+                `;
+                
+                // 点击加载历史对话
+                item.addEventListener('click', () => {
+                    loadConversation(history.id);
+                });
+                
+                historyList.appendChild(item);
+            });
+        }
+
+        // 15. 加载历史对话（保留完整还原）
+        function loadConversation(conversationId) {
+            const conversation = ConversationManager.getConversation(conversationId);
+            if (!conversation) return;
+            
+            stopAllAudio();
+            currentRole = conversation.role;
+            currentConversationId = conversationId;
+            
+            // 界面切换
+            roleSection.style.display = 'none';
+            chatSection.style.display = 'flex';
+            chatTitle.textContent = `与 ${currentRole.name} 对话中`;
+            currentRoleName.textContent = currentRole.name;
+            
+            // 清空并还原所有消息（含AI欢迎语）
+            chatHistory.innerHTML = '';
+            conversation.messages.forEach(msg => {
+                addMessage(
+                    msg.sender, 
+                    msg.content, 
+                    false, 
+                    msg.audio || null, 
+                    msg.reference || null
+                );
+            });
+        }
+
+        // 16. 移动端菜单切换
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // 17. 导航项切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                if (item.querySelector('i').classList.contains('fa-history')) {
+                    renderHistoryList();
+                } else {
+                    roleSection.style.display = 'block';
+                    chatSection.style.display = 'none';
+                }
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const toolboxToggle = document.getElementById('toolboxToggle');
+            const toolboxMenu = document.getElementById('toolboxMenu');
+            
+            // 点击切换菜单显示状态
+            toolboxToggle.addEventListener('click', function() {
+                toolboxMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!toolboxToggle.contains(event.target) && !toolboxMenu.contains(event.target)) {
+                    toolboxMenu.classList.remove('active');
+                }
+            });
+            
+            // 防止菜单内部点击事件冒泡
+            toolboxMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+
+        // 18. 页面初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHistoryList();
+        });
+    </script>
+</body>
+</html>

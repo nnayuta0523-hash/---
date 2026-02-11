@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>频段1931</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sepia: {
+              50: '#FCF9F0',
+              100: '#F8F1E0',
+              200: '#F0E0B8',
+              300: '#E6C888',
+              400: '#D9A856',
+              500: '#C88A32',
+              600: '#B06D28',
+              700: '#8C5421',
+              800: '#6E431C',
+              900: '#5A381A',
+            },
+            military: {
+              green: '#2C3E2F',
+              brown: '#5D4037',
+              gray: '#4A4A48',
+            }
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            typewriter: ['Special Elite', 'monospace'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      
+      .wave-pulse {
+        animation: wave 3s infinite ease-in-out;
+      }
+      
+      .paper-texture {
+        background-image: url('https://picsum.photos/seed/paper/1000/1000');
+        background-blend-mode: overlay;
+        background-size: 400px;
+      }
+      
+      .torn-edge {
+        position: relative;
+      }
+      
+      .torn-edge::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000000' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,229.3C1248,224,1344,160,1392,128L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: 100% 15px;
+        background-repeat: no-repeat;
+        bottom: -15px;
+        left: 0;
+        transform: rotate(180deg);
+      }
+      
+      .torn-edge-reverse {
+        position: relative;
+      }
+      
+      .torn-edge-reverse::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23000000' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,229.3C1248,224,1344,160,1392,128L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: 100% 15px;
+        background-repeat: no-repeat;
+        top: -15px;
+        left: 0;
+      }
+      
+      .torn-edge-left {
+        position: relative;
+      }
+      
+      .torn-edge-left::after {
+        content: '';
+        position: absolute;
+        width: 15px;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 1440'%3E%3Cpath fill='%23000000' fill-opacity='1' d='M0,64L80,80C160,96,320,128,480,122.7C640,117,800,75,960,80C1120,85,1280,139,1440,138.7C1600,139,1760,85,1920,80C2080,75,2240,117,2400,122.7C2560,128,2720,96,2880,85.3C3040,75,3200,85,3360,117.3C3520,149,3680,203,3760,229.3L3840,256L3840,1440L3760,1440C3680,1440,3520,1440,3360,1440C3200,1440,3040,1440,2880,1440C2720,1440,2560,1440,2400,1440C2240,1440,2080,1440,1920,1440C1760,1440,1600,1440,1440,1440C1280,1440,1120,1440,960,1440C800,1440,640,1440,480,1440C320,1440,160,1440,80,1440L0,1440Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: 15px 100%;
+        background-repeat: no-repeat;
+        left: -15px;
+        top: 0;
+        transform: rotate(180deg);
+      }
+      
+      .torn-edge-right {
+        position: relative;
+      }
+      
+      .torn-edge-right::after {
+        content: '';
+        position: absolute;
+        width: 15px;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 1440'%3E%3Cpath fill='%23000000' fill-opacity='1' d='M0,64L80,80C160,96,320,128,480,122.7C640,117,800,75,960,80C1120,85,1280,139,1440,138.7C1600,139,1760,85,1920,80C2080,75,2240,117,2400,122.7C2560,128,2720,96,2880,85.3C3040,75,3200,85,3360,117.3C3520,149,3680,203,3760,229.3L3840,256L3840,1440L3760,1440C3680,1440,3520,1440,3360,1440C3200,1440,3040,1440,2880,1440C2720,1440,2560,1440,2400,1440C2240,1440,2080,1440,1920,1440C1760,1440,1600,1440,1440,1440C1280,1440,1120,1440,960,1440C800,1440,640,1440,480,1440C320,1440,160,1440,80,1440L0,1440Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: 15px 100%;
+        background-repeat: no-repeat;
+        right: -15px;
+        top: 0;
+      }
+      
+      .vintage-button {
+        position: relative;
+        background-color:#b89f7a;
+        overflow: hidden;
+        box-shadow: 0 4px 0 rgba(0,0,0,0.3), 
+                    inset 0 2px 0 rgba(255,255,255,0.2),
+                    inset 0 -2px 0 rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+       border-radius:30px;
+      }
+      
+      .vintage-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: linear-gradient(rgba(255,255,255,0.1), transparent);
+      }
+      
+      .vintage-button:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 rgba(0,0,0,0.3), 
+                    inset 0 2px 0 rgba(255,255,255,0.2),
+                    inset 0 -2px 0 rgba(0,0,0,0.3);
+      }
+      
+      .nav-reveal {
+        animation: reveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        transform-origin: top center;
+        transform: scaleY(0);
+        opacity: 0;
+      }
+      
+      @keyframes reveal {
+        0% { transform: scaleY(0); opacity: 0; }
+        100% { transform: scaleY(1); opacity: 1; }
+      }
+      
+      .nav-item {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.5s forwards;
+      }
+      
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .morse-code {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin: 0 3px;
+        background-color: rgba(229, 62, 62, 0.8);
+        animation: dot 2s infinite;
+      }
+      
+      .morse-code:nth-child(2) {
+        animation: dash 2s infinite;
+      }
+      
+      .morse-code:nth-child(3) {
+        animation: dot 2s infinite 0.5s;
+      }
+      
+      @keyframes dot {
+        0%, 20%, 100% { opacity: 0.4; }
+        10% { opacity: 1; }
+      }
+      
+      @keyframes dash {
+        0%, 40%, 100% { opacity: 0.4; }
+        20%, 30% { opacity: 1; }
+      }
+      
+      @keyframes wave {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.1); opacity: 0.9; }
+      }
+
+      /* 斜切背景图片样式 */
+      .diagonal-bg {
+        position: absolute;
+        background-size: cover;
+        background-position: center;
+        transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: sepia(0.2) brightness(0.85);
+        z-index: 1;
+        overflow: hidden;
+      }
+      
+      .diagonal-bg::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.2) 100%);
+        transition: all 0.5s ease;
+      }
+      
+      .diagonal-bg:hover {
+        transform: scale(1.02) rotate(1deg);
+        filter: sepia(0.1) brightness(0.95);
+        z-index: 5;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      }
+      
+      .diagonal-bg:hover::before {
+        background: linear-gradient(45deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.1) 100%);
+      }
+      
+      /* 背景图片悬停内容 */
+      .bg-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        color: white;
+        transform: translateY(100%);
+        transition: transform 0.5s ease;
+        z-index: 2;
+      }
+      
+      .diagonal-bg:hover .bg-content {
+        transform: translateY(0);
+      }
+      
+      .bg-content h3 {
+        font-family: 'Special Elite', monospace;
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+      }
+      
+      .bg-content p {
+        font-size: 0.95rem;
+        font-family: 'Noto Serif SC', serif;
+      }
+      
+     /* 动图容器样式 */
+.gif-container {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px; /* 设置容器固定宽度 */
+  height: 200px; /* 调整高度 */
+  z-index: 10; /* 添加此属性，值大于背景图片的z-index(1) */
+}
+
+.gif-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 保持比例，完整显示 */
+  z-index: 3000;
+  overflow: hidden;
+}
+      
+      /* 中心标题图片样式 */
+      .title-image-container {
+        position: absolute;
+        top: 35%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 25;
+        width: clamp(280px, 65vw, 900px);
+        max-width: 80%; /* 限制最大宽度 */
+        max-height: 40vh; /* 调整最大高度 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s ease;
+      }
+      
+      .title-image-container:hover {
+        transform: translate(-50%, -50%) scale(1.02);
+      }
+      
+      .title-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* 确保图片完整显示 */
+        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+        transition: all 0.5s ease;
+      }
+      
+      /* 增强文字设计感 */
+      .title-text {
+        position: absolute;
+        top: 35%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Noto Serif SC', serif;
+        font-weight: 900;
+        color: #f0e8d0;
+        text-shadow: 3px 3px 0px rgba(0,0,0,0.8), 
+                     5px 5px 10px rgba(0,0,0,0.5);
+        letter-spacing: 0.1em;
+        line-height: 1.2;
+        text-align: center;
+        padding: 1rem;
+        z-index: 21;
+      }
+      
+      .main-title {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        margin-bottom: 0.5rem;
+      }
+      
+      .subtitle {
+        font-size: clamp(1.2rem, 4vw, 2.2rem);
+        font-weight: 700;
+        font-style: italic;
+      }
+    }
+    
+    #navigationMenu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    #navigationMenu.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .menu-content {
+      background-color: #f0e8d0;
+      border: 2px solid #8C5421;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      width: 90%;
+      max-width: 1200px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 30px; /* 弹窗圆角 */
+    }
+    
+    .menu-header {
+      background-color: #8C5421;
+      color: #f0e8d0;
+      border-bottom: 2px solid #5A381A;
+      position: relative;
+      border-radius: 28px 28px 0 0; /* 顶部圆角与容器匹配 */
+    }
+    
+    .menu-paper-texture {
+      background-image: url('');
+      background-blend-mode: overlay;
+      background-size: 300px;
+      background-color: #f0e8d0;
+    }
+    
+    .menu-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: transparent;
+      border: 3px solid #5A381A;
+      display: none; /* 移除角落装饰以配合圆角 */
+    }
+    
+    .menu-corner-tl {
+      top: -2px;
+      left: -2px;
+      border-right: none;
+      border-bottom: none;
+    }
+    
+    .menu-corner-tr {
+      top: -2px;
+      right: -2px;
+      border-left: none;
+      border-bottom: none;
+    }
+    
+    .menu-corner-bl {
+      bottom: -2px;
+      left: -2px;
+      border-right: none;
+      border-top: none;
+    }
+    
+    .menu-corner-br {
+      bottom: -2px;
+      right: -2px;
+      border-left: none;
+      border-top: none;
+    }
+     /* 工具箱样式 */
+        .toolbox-container {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 1000;
+        }
+        
+        .toolbox-toggle {
+            width: 60px;
+            height: 60px;
+            background: #b89f7a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f4e9;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(90, 70, 50, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 2px solid #8c6d46;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toolbox-toggle:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toolbox-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(90, 70, 50, 0.4);
+        }
+        
+        .toolbox-toggle:hover:before {
+            opacity: 1;
+        }
+        
+        .toolbox-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #f8f4e9;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(90, 70, 50, 0.2);
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 10px 0;
+            border: 1px solid #d9c7a6;
+        }
+        
+        .toolbox-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .toolbox-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #5a4a30;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .toolbox-item:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d9c7a6, transparent);
+        }
+        
+        .toolbox-item:last-child:before {
+            display: none;
+        }
+        
+        .toolbox-item:hover {
+            background: rgba(184, 159, 122, 0.1);
+            border-left: 4px solid #8c6d46;
+            padding-left: 24px;
+        }
+        
+        .toolbox-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: #8c6d46;
+        }
+        
+        .toolbox-header {
+            padding: 10px 20px;
+            font-weight: bold;
+            color: #6b4c2a;
+            text-align: center;
+            border-bottom: 1px solid #d9c7a6;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+        }
+        
+    
+    /* 导航项描述样式 */
+    .nav-item-description {
+      font-size: 0.95rem;
+      color: #6E431C;
+      margin-top: 0.5rem;
+      font-family: 'Georgia', serif; /* 统一为工具栏字体 */
+      line-height: 1.6;
+    }
+    
+    /* 弹窗内文字统一字体 */
+    .menu-header h2 {
+      font-family: 'Georgia', serif !important;
+    }
+    
+    .nav-item span {
+      font-family: 'Georgia', serif !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden relative bg-sepia-100 paper-texture">
+  <!-- 垂直斜切背景图片（6个） -->
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 100%); background-image: url('image/pieces (1).jpg');">
+    <div class="bg-content">
+      <h3>讯号对号</h3>
+      <p>电报嘀嘀作响，桥接起跨越时空的对话</p>
+    </div>
+  </div>
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 15%; clip-path: polygon(30% 0, 100% 0, 70% 100%, 0% 100%); background-image: url('image/pieces (2).jpg');">
+    <div class="bg-content">
+      <h3>情报图谱</h3>
+      <p>数不清的节点是英雄与历史故事的线索交织</p>
+    </div>
+  </div>
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 30%; clip-path: polygon(30% 0, 100% 0, 70% 100%, 0% 100%); background-image: url('image/bkgdmap.jpg');">
+    <div class="bg-content">
+      <h3>战地坐标</h3>
+      <p>地图上的东南西北诉说着过去闯南征北的铁血壮歌</p>
+    </div>
+  </div>
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 45%; clip-path: polygon(30% 0, 100% 0, 70% 100%, 0% 100%); background-image: url('image/pieces (3).jpg');">
+    <div class="bg-content">
+      <h3>频段旋律</h3>
+      <p>智慧推荐系统中的歌曲是对英雄气魄的弦歌缅怀</p>
+    </div>
+  </div>
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 60%; clip-path: polygon(30% 0, 100% 0, 70% 100%, 0% 100%); background-image: url('image/bkgd3.jpg');">
+    <div class="bg-content">
+      <h3>电波记忆</h3>
+      <p>那年今日，我们难以忘记</p>
+    </div>
+  </div>
+  <div class="diagonal-bg" style="width: 25%; height: 100%; top: 0; left: 75%; clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%); background-image: url('image/pieces (5).png');">
+    <div class="bg-content">
+      <h3>抗战简报</h3>
+      <p>有些记忆在历史书中，更在我们的心里</p>
+    </div>
+  </div>
+  
+  <!-- 标题图片容器（垂直居中，可点击） -->
+  <div class="title-image-container"> <!-- 添加容器确保居中 -->
+    <img src="image/texture.png" alt="历史电波探索背景" class="title-image">
+  </div>
+  <div class="title-text">
+  </div>
+  
+  <!-- 动图容器 - 放在标题图片与探索按钮之间 -->
+  <div class="gif-container">
+    <img src="image/sticker.gif" alt="动态内容" class="w-full h-full object-contain">
+  </div>
+
+
+  <!-- 电报电波特效 -->
+  <div class="telegraph-container absolute top-1/4 left-1/2 w-20 h-20 flex items-center justify-center">
+    <div class="telegraph-indicator w-16 h-16"></div>
+    <div class="telegraph-indicator w-24 h-24" style="animation-delay: 1s;"></div>
+    <div class="telegraph-indicator w-32 h-32" style="animation-delay: 2s;"></div>
+    <div class="flex items-center justify-center gap-1 relative z-10">
+      <div class="morse-code"></div>
+      <div class="morse-code"></div>
+      <div class="morse-code"></div>
+    </div>
+  </div>
+
+  <!-- 历史风格交互按钮（在动图下方） -->
+  <button id="exploreBtn" class="vintage-button absolute top-[80%] left-1/2 transform -translate-x-1/2 z-20 bg-military-brown hover:bg-opacity-90 text-sepia-50 font-typewriter py-5 px-10 rounded-full transition duration-300 flex items-center gap-3">
+    <i class="fa fa-envelope-open text-lg"></i>
+    <span class="text-lg tracking-widest">探索频段</span>
+    <i class="fa fa-arrow-right text-sm"></i>
+  </button>
+     <!-- 工具箱导航栏 -->
+   <div class="toolbox-container">
+    <div class="toolbox-toggle" id="toolboxToggle">
+        <i class="fas fa-tools"></i>
+    </div>
+    <div class="toolbox-menu" id="toolboxMenu">
+        <div class="toolbox-header">情报导航</div>
+        <a href="AI.html" class="toolbox-item">
+            <i class="fas fa-comments"></i>讯号对话
+        </a>
+        <a href="Kgraph.html" class="toolbox-item">
+            <i class="fas fa-project-diagram"></i>情报图谱
+        </a>
+        <a href="map selection.html" class="toolbox-item">
+            <i class="fas fa-map-marked-alt"></i>战地坐标
+        </a>
+        <a href="music AI.html" class="toolbox-item">
+            <i class="fas fa-music"></i>频段旋律
+        </a>
+        <a href="today history.html" class="toolbox-item">
+            <i class="fas fa-history"></i>电波记忆
+        </a>
+        <a href="3D book.html" class="toolbox-item">
+            <i class="fas fa-newspaper"></i>抗战简报
+        </a>
+        <a href="mail board.html" class="toolbox-item">
+            <i class="fas fa-envelope"></i>心声电文
+        </a>
+    </div>
+</div>
+
+  <!-- 导航菜单 -->
+  <div id="navigationMenu">
+    <div class="menu-content nav-reveal">
+      <div class="menu-header py-4 px-6 flex justify-between items-center">
+        <h2 class="font-typewriter text-2xl tracking-widest">情报导航</h2>
+        <button id="closeMenu" class="text-sepia-100 hover:text-white transition-colors">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+        <div class="menu-corner menu-corner-tl"></div>
+        <div class="menu-corner menu-corner-tr"></div>
+      </div>
+      
+      <div class="menu-paper-texture p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <a href="AI.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.1s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-comments text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">讯号对话</span>
+            </div>
+            <p class="nav-item-description">通过人工智能技术，模拟还原历史人物的对话，让你与历史直接对话，感受那个年代的思想与情感。</p>
+          </a>
+          
+          <a href="Kgraph.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.2s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-project-diagram text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">情报图谱</span>
+            </div>
+            <p class="nav-item-description">可视化展示历史事件之间的关联，构建完整的历史脉络图谱，帮助你理解事件的前因后果与相互影响。</p>
+          </a>
+          
+          <a href="map selection.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-map-marker-alt text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">战地坐标</span>
+            </div>
+            <p class="nav-item-description">交互式地图展示重要战役与历史事件发生地，带你重温历史现场，了解地理环境对历史进程的影响。</p>
+          </a>
+          
+          <a href="3D book.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.4s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-newspaper text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">抗战简报</span>
+            </div>
+            <p class="nav-item-description">3D交互式报刊阅读体验，还原历史报刊内容，让你身临其境感受当时的新闻报道与社会舆论。</p>
+          </a>
+          
+          <a href="music AI.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.5s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-music text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">频段旋律</span>
+            </div>
+            <p class="nav-item-description">基于历史素材的AI音乐创作，通过旋律重现那个年代的情感与记忆，聆听历史的声音。</p>
+          </a>
+          
+          <a href="today history.html" class="nav-item p-6 border border-sepia-300 bg-sepia-50 hover:bg-sepia-100 transition-colors rounded-sm shadow-md flex flex-col gap-3" style="animation-delay: 0.6s;">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-envelope text-military-green text-2xl"></i>
+              <span class="font-serif text-xl">电波记忆</span>
+            </div>
+            <p class="nav-item-description">全景式英烈交互图景，感受他们的家国情怀与革命信念，传承英雄精神。</p>
+          </a>
+          
+        </div>
+      </div>
+      
+      <div class="menu-corner menu-corner-bl"></div>
+      <div class="menu-corner menu-corner-br"></div>
+    </div>
+  </div>
+
+  <script>
+    // 按钮与导航菜单的交互逻辑
+    const exploreBtn = document.getElementById('exploreBtn');
+
+    const navigationMenu = document.getElementById('navigationMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    let menuOpen = false;
+
+    function openMenu() {
+      navigationMenu.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      // 重置动画以便重新触发
+      const menuContent = document.querySelector('.menu-content');
+      menuContent.classList.remove('nav-reveal');
+      void menuContent.offsetWidth; // 触发重绘
+      menuContent.classList.add('nav-reveal');
+      
+      // 为导航项添加动画延迟
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach((item, index) => {
+        item.style.animationDelay = `${0.1 + index * 0.1}s`;
+      });
+      
+      menuOpen = true;
+    }
+
+    function closeMenuFunc() {
+      const menuContent = document.querySelector('.menu-content');
+      menuContent.classList.remove('nav-reveal');
+      setTimeout(() => {
+        navigationMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }, 300);
+      menuOpen = false;
+    }
+
+    exploreBtn.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFunc);
+
+    // 点击导航菜单外部关闭
+    navigationMenu.addEventListener('click', (e) => {
+      if (e.target === navigationMenu && menuOpen) {
+        closeMenuFunc();
+      }
+    });
+
+    // 按ESC键关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) {
+        closeMenuFunc();
+      }
+    });
+
+    // 窗口大小变化时调整元素位置
+    function adjustLayout() {
+      const windowHeight = window.innerHeight;
+      const windowWidth = window.innerWidth;
+      
+      // 调整按钮位置以保持在动图下方
+      const gifContainer = document.querySelector('.gif-container');
+      const exploreBtn = document.getElementById('exploreBtn');
+      if (gifContainer && exploreBtn) {
+        const gifRect = gifContainer.getBoundingClientRect();
+        exploreBtn.style.top = `${gifRect.bottom + 30}px`;
+      }
+      
+      // 调整背景图片大小
+      const diagonalBgs = document.querySelectorAll('.diagonal-bg');
+      const sizePercentage = windowWidth < 768 ? 40 : 25;
+      diagonalBgs.forEach(bg => {
+        bg.style.width = `${sizePercentage}%`;
+      });
+    }
+    
+    // 初始化时调整
+    adjustLayout();
+    // 窗口大小改变时调整
+    window.addEventListener('resize', adjustLayout);
+    document.addEventListener('DOMContentLoaded', function() {
+            const toolboxToggle = document.getElementById('toolboxToggle');
+            const toolboxMenu = document.getElementById('toolboxMenu');
+            
+            // 点击切换菜单显示状态
+            toolboxToggle.addEventListener('click', function() {
+                toolboxMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!toolboxToggle.contains(event.target) && !toolboxMenu.contains(event.target)) {
+                    toolboxMenu.classList.remove('active');
+                }
+            });
+            
+            // 防止菜单内部点击事件冒泡
+            toolboxMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+    
+    // 为背景图片添加进入动画
+    window.addEventListener('load', () => {
+      const diagonalBgs = document.querySelectorAll('.diagonal-bg');
+      diagonalBgs.forEach((bg, index) => {
+        bg.style.opacity = '0';
+        bg.style.transform = 'scale(0.95)';
+        
+        setTimeout(() => {
+          bg.style.transition = 'opacity 1s ease, transform 1s ease';
+          bg.style.opacity = '1';
+          bg.style.transform = 'scale(1)';
+        }, 100 + index * 200);
+      });
+    });
+  </script>
+</body>
+</html>

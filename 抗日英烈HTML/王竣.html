@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王竣 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>王竣</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1902 - 1941</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1902年 - 1941年</span></div><div class="info-item"><strong>籍贯</strong><span>陕西省人</span></div><div class="info-item"><strong>职务</strong><span>国民革命军陆军少将</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>王竣(1902—1941)，陕西蒲城人，著名抗日英雄，国民革命军陆军少将，毕业于黄埔军校第三期。历任国民党第17路军营长、陕西警备第1旅1团团长、陕西警备第1旅旅长等职。1939年晋升为第80军27师副师长，不久又升任27师师长。1937年卢沟桥事变爆发后，王竣立即请缨抗战，同年11月，王竣亲率部队血战永济，奋勇杀敌。1941年5月，日寇为歼灭驻守晋豫地区国民党军队主力，控制黄河以北地区，发动中条山战役。5月7日凌晨，日寇分东、北、西三路在飞机、大炮掩护下，向中条山地区各隘口猛烈进攻。王竣在阵前高呼：“未歼敌耻尔!何面目见人?军人不成功，便成仁，当与诸军死此!王竣率部背水作战，死守阵地。次日，北路日军坂垣师团向王竣所部右翼阵地发起进攻。王竣率部拼死抵抗，战至黄昏，所部官兵伤亡惨重。5月9日，王竣在与日寇激战中，壮烈牺牲，国民政府追赠为陆军中将。2014年9月1日，被列入民政部公布的第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>王竣(1902—1941)，陕西蒲城人，著名抗日英雄，自幼入本县高小读书，勤奋好学，聪明异常，深为老师喜爱。以后王竣以优异成绩考入陕西省同州师范学校，在学校里，他接触到民主革命思想，目睹了国家的衰败，帝国主义和北洋军阀横行霸道，人民生活十分困苦，遂立志投身军旅，救国救民，富国强兵。</p>
+                    <p>1924年秋，王竣从师范学校毕业后，不顾父亲的挽留和反对，毅然踏上了去广州的路途，决心跟随孙中山先生从事国民革命，参加北伐军，打倒帝国主义和北洋军阀，统一中国。到达广州革命根据地后，王竣考入黄埔军校第三期。在黄埔军校受训期间，王竣学习努力，刻苦训练，历次考试成绩优良，深为同学敬仰和校方喜爱。</p>
+                    <p>毕业以后，王竣到陕西部队服役。1929年，到陆军第34师中任职。后又调入第17路军，任营长。1930年王竣随第17路军入陕西。1933年，王竣担任陕西警备第一旅第一团团长。1935年，王竣升任陕西警备第一旅旅长。</p>
+                    <p>1937年，日军发动全面侵华战争。王竣将军听闻，愤怒万分，他立即请缨上书，要求上阵杀敌，报效国家。</p>
+                    <p>1937年10月，太原失守后，敌军沿同蒲路南下进犯，企图渡河南侵。王竣奉命率部开抵黄河西岸，警戒黄河河防，支持山西境内我各路大军与敌军作战。在山西我军正面战场受挫、各路大军转进、开辟山区根据地之时，王竣曾指挥其属下的第一团东渡黄河，进入山西，支援友军作战，并且在山西永济一线狠狠打击了南下的敌军。敌军进攻受阻，立即率领一个师团的重兵围攻永济我方守军，第一团抗战将士在王竣将军的指挥下血战永济，奋勇杀敌，与敌重兵对峙，大部分将士在激烈的战斗中壮烈捐躯，以鲜血和生命捍卫了祖国的神圣领土。</p>
+                    <p>1938年，陕西警备第一旅因为抗战作战有功，被国民政府军事委员会编为陆军新编第27师，王竣将军担任副师长之职，不久之后，又被任命为师长。</p>
+                    <p>1940年，王竣将军奉命率部渡过黄河，进入中条山区，去支援这块敌后游击根据地浴血奋战的将士们。他们进入中条山根据地后，屡次出击，破坏敌军的运输补给线，炸毁敌军的仓库，歼灭小股活动的敌军，有效杀伤了敌军的有生力量，给敌军造成了很大的威胁。</p>
+                    <p>敌军曾经对中条山国军发动了十数次扫荡和进攻，但都被国军成功击溃。中条山根据地得到了巩固和发展，此根据地被敌军称之为“盲肠”，成为他们渡过黄河，向我中原腹地进犯难以逾越的障碍。</p>
+                    <p>为此，日军华北派遣军司令部决心集中优势兵力，消灭我军中条山根据地，挖掉这块在其占领区中的“盲肠”，并且消灭中条山根据地的我军部队，以解除国军对平汉铁路和同蒲路的威胁，稳定其华北占领区侧翼，大举南进，渡过黄河，夺取中原腹地，胁迫中国抗战政府投降，结束中国战场，好转移主力南下作战，与英、美军队争夺南洋。为达到突然袭击的战略目的，日军制定了详细的作战计划，并且秘密从东北抽调了包括第5师团在内的几个主力师团，还进行了大规模战役佯攻。表面上在风陵渡集结渡河器材，作渡河南进的准备，暗中在夜间秘密集结主力，把数百里之长的中条山根据给封锁得水泄不通。</p>
+                    <p>1941年5月9日，王竣壮烈牺牲。</p>
+                    <p>抗日事迹</p>
+                    <p>1941年5月7日，中条山战役的序幕揭开了，大批的敌军在密集的飞机、重炮等优势火力装备的掩护下，向我中条山根据地发起了疯狂地进攻。我军将士面队敌军猛烈地进攻，奋勇抵抗，战斗十分激烈。</p>
+                    <p>王竣将军率部扼守中条山根据地的黄家庄、羊皮岭、门坎山、曹家川、马泉沟、台岩一带，依山背水为阵，且为死守之地。王竣将军得知敌军即将发起大规模进攻的消息，立即进入指挥位置，通知并督促部下作好战斗准备。当大批敌军在其各种重型火器的支援下，向我军新27师阵地发动猛烈进攻时，我军将士顽强抵抗，与敌军展开了殊死搏斗，阻止敌军的进攻。王竣将军亲临战斗前线，用保卫祖国光荣等爱国思想教育将士们，鼓励他们奋勇杀敌，报效国家。在他的带动和鼓励下，全体将士士气振奋，勇士倍增，丝毫无畏惧之色，冒着敌军飞机猛烈的轰炸和密集的炮火攻击，誓死守卫阵地，捍卫国土。双方战斗之激烈程度，使阵地在两军反复争夺下，阵地几度易手，损失惨重。但是经过了两昼夜的激战，我军将士顽强地守卫住了阵地，没有让敌军得逞。可是由于处于内线作战，人员和弹药的消耗无法得到及时补充，消耗严重，而敌军拥有优势的兵力和装备火力压制，使得我军在激烈的战斗消耗下，战斗力逐渐减弱，渐落下风。</p>
+                    <p>5月9日，敌军在得到补给之后，重新集结，在飞机和炮火的支援下，再次猛扑国军阵地，双方拼死搏斗，杀声震天，战局直下，逐渐对我军不利。敌军拥有炮火打击和空中支援，轰炸我军阵地，阵地周围拥满了进攻的敌军，在这危急时刻，有人劝说王竣将军向上级请示，转移阵地，向后撤退。王竣将军慨然回答到：“未歼敌耻尔!何面目见人?军人不成功，便成仁，当与诸军死此!”众将士听此豪言壮语，深为长官所感动，激动得热泪盈眶，当即纷纷表示，誓死与敌血战到底，与长官同生死，阵地共存亡。在王竣将军的带领下，全体将士视死如归，与敌人展开了近乎残酷的血战。战斗，王竣将军与将士们英勇作战，在残酷的战斗中，王竣最终身受重伤，由于伤势严重，壮烈牺牲在台岩阵地上。国民政府为表彰王竣壮烈殉国的事迹，追赠王竣为陆军中将。</p>
+                    <p>追认烈士</p>
+                    <p>1987年5月7日，陕西省人民政府追认王竣为革命烈士。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

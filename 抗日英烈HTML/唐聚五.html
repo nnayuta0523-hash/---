@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐聚五 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>唐聚五</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1898 - 1939</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <img src="../images/唐聚五.png" alt="英烈照片">
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1898年 - 1939年</span></div><div class="info-item"><strong>籍贯</strong><span>大力鼓舞了沦陷地区的人</span></div><div class="info-item"><strong>职务</strong><span>曾担任辽宁民众自卫军总司令、辽宁省代理主席、东北游击中将总司令等职务</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物生平</div>
+                    <div class="tab " onclick="switchTab(2)">人物年表</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>唐聚五(1898—1939)，出生于吉林省双城县(今属黑龙江省哈尔滨市双城区兰棱镇)。著名抗日将领，曾担任辽宁民众自卫军总司令、辽宁省代理主席、东北游击中将总司令等职务。抗战期间，多次率部与日寇激战，屡立战功。1939年5月18日在迁安平台山一带率部与日寇血战，与所部官兵一起壮烈殉国。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>青少年时代</p>
+                    <p>唐聚五，1898年出生于吉林省双城县(今属黑龙江)，11岁进私塾念书，16岁到城里学木工手艺。 后怀着富国强兵的愿望，投身军旅，投奔奉军后，并随奉系新兵队伍到达奉天(今沈阳)。不久，编入奉军第27师卫队旅。</p>
+                    <p>从军后的经历</p>
+                    <p>1921年5月，奉军扩编为10个旅，张学良将军任第3旅旅长时，唐聚五因作战勇敢，被提拔为排长。1924年第二次直奉战争中，唐聚五升任营长。1926年春，张学良保送唐聚五到东北讲武堂第6期步兵科深造。1928年12月29日任辽宁省防军1旅1团中校团附，驻防凤城。</p>
+                    <p>举起抗战旗帜</p>
+                    <p>1931年9月18日，“九一八事变”爆发，事变后 ，日军发动了对东北守军的攻击。事变的第二天，日军突袭凤城，1团团长被俘后投降。这时唐聚五未在凤城，他惊闻事变后，只身来到北平，向东北军司令张学良面陈抗日殷情。张学良升任他为第1团团长，让他回东北就职。事变后，东北三省很快被敌占领，唐聚五将军率领部队，在辽宁省桓仁县举起了抗日的旗帜，开始了反对帝国主义侵略的战斗，前后与敌相持了约八个月之久。</p>
+                    <p>1932年3月21日，唐聚五等人在桓仁召开秘密会议，出席会议的代表达30余人。经过会议研究决定，成立辽宁民众救国会和辽宁民众自卫队。救国会设政治委员会和军事委员会，唐聚五为军事委员会委员长。军事委员会，设辽宁民众自卫军总司令部，公推唐聚五为总司令。会议决定4月21日，举行起义。辽宁民众自卫军在唐聚五的领导下，队伍日益强盛，至8月份队伍已扩大到37路，近20万人，与日伪军战斗100多次，收复东边道14个县。辽宁民众自卫军成为东北义勇军的一支生力军。</p>
+                    <p>1932年8月，张学良决定在通化成立辽宁省临时政府，领导辽宁人民进行抗日斗争，并委任唐聚五为辽宁省政府代理省主席兼辽宁民众自卫军总司令，授中将军衔。</p>
+                    <p>长城抗战</p>
+                    <p>以后，由于种种压力，以及敌军的残酷围剿，唐聚五将军只好率部退入关内。1933年，他担任了北平军分会中将参议，东北义勇军第三军团军团长 。在东北地区沦陷之后，日本帝国主义势力便立即把侵略的矛头指向了华北地区。1933年，日军发动了对山海关的进攻。不久之后，长城抗战爆发，抗战中我军守军将士为了保卫国土，与敌人展开了殊死战斗。唐聚五将军也率领部队参加了著名的长城抗战。长城抗战期间，我军广大官兵与敌战斗了多次，付出了重大的牺牲，同时也沉重打击了敌人的侵略气焰。激战中，战况十分激烈，为了反复争夺阵地，残酷的白刃战也经常发生，我军将士为了保卫阵地，部队整排、整连、整营的牺牲和重创状况经常发生。许多爱国将领和官兵在战斗中以自己的生命捍卫了国土的尊严，表达了不容侵略的决心。</p>
+                    <p>长城抗战乃“九一八事变”之后首次较大规模的反击日本帝国主义侵略的战役，体现了广大爱国官兵和群众的抗战热情和决心。虽然抗战最终失败结束，但是长城抗战体现出了中国将士顽强的抗击侵略者的能力。</p>
+                    <p>请缨上阵</p>
+                    <p>1937年7月7日芦沟桥附近，“七七事变” 爆发，日本帝国主义开始了蓄谋已久的全面侵华战争，日本帝国主义侵略势力妄图以武力迅速占领中国，守军将士奋起反击，与敌展开了激烈战斗。唐聚五将军面对敌人的侵略，义愤填膺，立即请缨要求上阵杀敌，报效国家，誓与侵略者决一死战，消灭侵略者，收复国土，将敌人全部赶出中国。为此，唐聚五将军，他两次晋见国民政府军事委员会委员长蒋介石先生，请求上阵杀敌。</p>
+                    <p>游击战斗</p>
+                    <p>1938年8月，唐聚五将军被任命为东北游击队总司令，率领部队从汉口北上 。于9月到达冀东宝坻石臼窝，并且开始宣传抗战，同时开展组建游击队的工作。唐将军亲自动员群众，用抗战必胜等道理教育群众，动员大家有钱者出钱，有力者出力，积极参加抗战工作。</p>
+                    <p>在唐将军的动员和努力工作下，三个月后，就组建成了一支下辖6个纵队，每纵队约一千二百人的游击队伍。他率领部队，分别驻守迁安、玉田、宝坻、遵化、青龙等县。同时寻找战机，不时地出击袭击敌人的据点，破坏敌人的运输线，炸毁敌人的仓库，给予敌人沉重的打击，扰乱了敌人的后方，大力鼓舞了沦陷地区的人民的抗战必胜信心，有利地配合了友军队伍的作战和斗争，出色地完成了游击任务。一时间，投身抗日队伍，在当地形成一股热潮，就连“九一八”事变前拉杆子聚山头的土匪，也都为东北父老的抗日热情感化，带队伍下山，投入了抗日义勇军的阵营。</p>
+                    <p>1939年1月、2月期间，唐聚五将军率领部队在迁安平台山一带，前后作战9次，击毙敌人约两百余人，缴获了轻机枪4挺、步枪200余枝。4月期间，唐聚五将军所部又在热河青龙县、都山县一带作战5次，歼敌一部，而国军则无一伤亡，屡立战功。</p>
+                    <p>最后的战斗</p>
+                    <p>唐将军所率领的游击部队，袭击敌军，打击敌人，给敌人的后方造成了严重的威胁。1939年5月18日晨8时，日军为了消灭唐聚五将军所率领的抗战部队，消除我军游击部队对其后方的威胁，秘密集中了优势兵力，乘着大雾天气，暗中包围了迁安县平台山国军驻扎地区，发动了对国军的进攻。</p>
+                    <p>唐将军得知日军发动进攻的消息后，立即率部队应战，顽强阻击进犯的敌军。他镇定地判断敌情，深知敌众我寡，不适宜久战，立即决定转移目标，将部队分成两部进行突围。大部队向北突围，唐将军亲自率领指挥部向南移动，准备杀出重围，转移到其他地区。</p>
+                    <p>不料，在唐将军率领部队成功突破敌人第一层包围圈之后，刚行至山腰上，与敌军增援部队发生了遭遇战。双方立即投入了战斗，展开了血战。唐聚五将军见情况危急，立即带头率部队杀向敌群，与敌人展开了殊死搏斗。激战中，唐聚五将军身先士卒，奋勇冲杀，不幸被流弹击中了腰部，血染战袍。为了不影响部队作战士气，唐聚五将军立即撕下衣襟，裹伤再战，亲自毙、伤敌军多人，并且指挥我军将士继续作战杀敌。经过了两个多小时的激烈战斗，我军消灭了大量的敌军，冲破了敌军封锁线继续向南突破。但是在最后突破日军外层封锁线的战斗中，再次遭遇大批敌人的阻击。敌军拥有优势的兵力和武器装备，以密集的重机枪火力封锁我军突围的通道，唐聚五将军已经负伤，他不顾伤痛，指挥部队冲锋，与敌人展开了殊死的战斗。双方血战多时，由于敌我双方兵力、火力差距悬殊，国军将士多次冲锋均失利。血战中，唐聚五将军，重伤殉国。其部下二百余官兵，也在战斗中全部壮烈牺牲，与唐聚五将军一同殉国。战斗至了生命的最后一刻。牺牲时，时年41岁。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1898年唐聚五将军生于吉林省双城县。</p>
+                    <p>1915年入奉军27师当兵，历任排长、连长、营长等职。</p>
+                    <p>1926年春，张学良保送唐聚五到东北讲武堂第6期步兵科深造。</p>
+                    <p>1927年军校毕业后任第3军团卫队旅4团团长、4军团卫队旅4团团长。</p>
+                    <p>1928年任辽宁省防军1旅1团中校团附，驻防凤城。</p>
+                    <p>1931年升任辽宁省防军1旅第1团团长，回东北就职。</p>
+                    <p>1932年担任辽宁民众自卫军总司令，率部作战。</p>
+                    <p>1932年8月，担任辽宁省政府代理省主席兼辽宁民众自卫军总司令，授中将军衔。</p>
+                    <p>1933年率领部队参加长城抗战。</p>
+                    <p>1937年全面抗战爆发，请缨上阵，率部与敌作战。</p>
+                    <p>1938年8月被任命为东北游击队总司令，率部从汉口北上，开展抗战宣传工作，组建游击队伍，与敌作战，配合友军作战。</p>
+                    <p>1938年至1939年4月屡次率部作战，做出了重要贡献。</p>
+                    <p>1939年5月在迁安一带的战斗中，与所部官兵在突围战斗中壮烈牺牲。</p>
+                    <p>1940年延安和国民政府相继发表专题，明令褒奖唐聚五将军。后被追认为抗战烈士。</p>
+                    <p>历史评价</p>
+                    <p>唐聚五将军牺牲后，国民党的军政要员，在重庆为其举行了隆重的追悼会。冯玉祥将军和孙科分别送来挽联：“气壮山河，忠光简册，早复东北，告慰英灵”和“忠烈壮千秋，自有殊勋腾上国，乾坤存正气，那堪挥泪吊忠魂。”当时的东北著名人士李杜、莫德惠、刘尚清等也送了挽联。</p>
+                    <p>1940年2月18日，延安《新华日报》发表专题社论，指出：“唐聚五将军是‘九一八’后揭起抗日旗帜的民族英雄之一。”1940年4月10日，中华民国政府特以1260号褒扬令明令褒扬。</p>
+                    <p>唐聚五将军为抗战做出了重大贡献，他高尚的爱国主义精神，值得后人学习。唐聚五将军后被追认为抗战烈士，以纪念他为抗战所做的贡献和他的爱国精神。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄梅兴 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>黄梅兴</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1897 - 1937</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <img src="../images/黄梅兴.png" alt="英烈照片">
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1897年 - 1937年</span></div><div class="info-item"><strong>籍贯</strong><span>广东平远县东石镇坳上村人</span></div><div class="info-item"><strong>职务</strong><span>任团长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">生平经历</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>黄梅兴(1897—1937)，广东平远县东石镇坳上村人，1917年考入县立平远中学初中部就读。两年后辍学回本村富有小学任教。1921年前往广州宪兵学校读书，一年后投奔粤军第一师。1924年5月，考入黄埔军校第一期。毕业后历任排长，连长，营长，参加两次东征。1926年，参加北伐与军阀孙传芳作战，在激战中受伤。伤愈后奉命招募新兵，任团长。1931年1月，任国民革命军第八十八师264旅528团团长。1932年，“一二八事变”上海淞沪抗战爆发，任264 旅副旅长兼528团团长，奉命防守庙行以南一带阵地，多次与日寇较量，屡建奇功，敌人称他为“黄老虎”。因立功升为264旅旅长，驻防鄂西。后调驻闽、赣、皖南石埭，川东万兴一带。 “八一三”淞沪会战爆发，黄梅兴率领驻扎在持志大学等地的264旅与日寇展开生死博斗，率本旅奋起抗击，并身先士卒，亲临前线指挥作战，连续攻破敌军十几个堡垒。1937年8月14日下午6时，进攻日军设在爱国女子大学的据点时，日军炮火密集，并加百架飞机轰炸。黄梅兴率部冲到八字桥，不幸被炮弹击中，经抢救无效而壮烈牺牲，年仅40岁，是淞沪会战中第一位为国捐躯的国民党高级将领，追授陆军中将。2014年9月1日，列入民政部公布的第一批300名著名抗日英烈和英雄群体名录。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1897年7月21日出生在一个贫苦农民家里。</p>
+                    <p>1917年秋，考入县立平远中学初中部就读。两年后辍学回本村富有小学任教。</p>
+                    <p>1921年，辞去小学教员职务，前往广州，在宪兵学校读书，一年后投奔粤军第一师。</p>
+                    <p>1924年5月，考入黄埔军校第一期第四队。</p>
+                    <p>1925年，参加讨伐陈炯明叛军的东征，在军校学生教导第一团任见习排长。因在揭西棉湖战役中战功卓著升为连长。到达平远大柘时，率3个连兵力夜袭陈军，他发动群众虚张声势，并分3路包抄袭击，把敌残部1万多人赶得丢盔弃甲。</p>
+                    <p>1925年10月，黄梅兴参加第二次东征，任第十四师第四十团第三营营长，后任黄埔军校第六期一个大队的大队长。</p>
+                    <p>1926年，参加北伐与军阀孙传芳作战，在激战中受伤。伤愈后奉命招募新兵，任团长。</p>
+                    <p>1927年春，任宪兵大队长。同年冬，调任第四军暂编第二师副官长。</p>
+                    <p>1928年，历任江苏省属缉私内河游巡队长、第四军教导第一师政治部主任、山东总司令部征募处第二区主任、中央军事政治学校第七期学生中队长。</p>
+                    <p>1930年春，升任陆军第四十五师三六六团团长。同年9月，任国民政府警卫旅第六团团长。</p>
+                    <p>1931年1月，黄梅兴任陆军八十八师二六四旅五二八团团长。次年，“一二八事变”上海抗战爆发，黄任264 旅副旅长兼528团团长，奉命防守庙行以南一带阵地，多次与日军较量，屡建奇功，敌人称他为“黄老虎”。因立功升为二六四旅旅长，驻防鄂西。后调驻闽、赣、皖南石埭，川东万兴一带。</p>
+                    <p>1932年，擢升为国民革命军第八十八师二六四旅旅长。</p>
+                    <p>1936年，调驻南京。1937年“七七事变”后，参加国民政府在庐山召开的高级军事会议，会后率264旅从镇江开往上海江湾大场一带驻防。</p>
+                    <p>“八一三”淞沪会战爆发，黄梅兴率领驻扎在持志大学(今水电路广灵二路西首)等地的88师264旅与日军展开生死博斗，率本旅奋起抗击，并身先士卒，亲临前线指挥作战，连续攻破敌军十几个堡垒。</p>
+                    <p>1937年8月14日下午6时，进攻日军设在爱国女子大学的据点时，日军炮火密集，并加百架飞机轰炸。他率部冲到八字桥，不幸被炮弹击中，经抢救无效而壮烈牺牲，年仅41岁。</p>
+                    <p>1937年8月14日，黄梅兴在对敌奋战中，不幸身中炸弹壮烈牺牲，成为淞沪战役中第一个为国捐躯的国民党爱国将领。为表彰他为国家民族英勇献身的精神， 国民政府追赠黄梅兴为陆军中将。</p>
+                    <p>主要事迹</p>
+                    <p>成长求学</p>
+                    <p>黄梅兴出生于广东平远县，黄梅兴因家庭贫苦，十岁才进本村私立富有学校读书，性格沉默内向，天资聪颖。</p>
+                    <p>1910年初小毕业后，又因家贫辍学，在家帮助父母种田。辛亥革命推翻了封建帝制，建立民国，全国各地废除私塾，纷纷兴办学校，学习风气盛行。因他求学心切，要求继续升学，再得其父亲支持，到邻乡的大柘景清高级小学(现在的墩背小学)读书。</p>
+                    <p>高小毕业后，因成绩优异，于1917年秋考入县立平远中学初中部就读。终因家贫，只读两年再次辍学，被其族人推荐到本村富有学校任教。</p>
+                    <p>他边教边学，上进心强，关心国家大事，怀着为国为民志向，于1921年辞去小学教员职业赴广州，在宪兵学校读书一年后投奔粤军第一师。从此开始了他的戎马生涯。曾任广东宪兵司令部第一队司务长，广东讨贼军第一师第三团上士。</p>
+                    <p>1924年5月，1924年春由粤军第一师第三团团长邓演达保荐投考黄埔军校，同年5月入黄埔军校第一期第四队学习。后任黄埔军校教导团第一营副连长，国民革命军北伐东路军第二师六团副营长。在黄埔军校时，受革命思想影响，目睹军阀割据，生灵涂炭、民不聊生，就已下定救国救民不惜血染沙场的决心。</p>
+                    <p>军旅生涯</p>
+                    <p>1925年，第一次东征，右路军步步为营，节节胜利，黄梅兴当时属黄埔军校学生军教导团，在建国粤军二军薛岳团部下当见习排长，在揭西棉湖战役中，因作勇敢，战功卓著，荣升连长，后转战兴梅。该团由·兴宁合水开拔，经一天急行军，于大拓战斗胜利结束的3月24日傍晚抵大柘。黄梅兴不顾疲劳主动请战，夜袭陈军。经团部批准，由他率领三个连的兵力追至东石。他对这次战斗作了周密部署，派出先头部队到东石发动群众配合，半夜过后，兵分东、西、中三路包抄袭击。他亲率一个连打中路，在东石圩附近首先打响，黄连长高喊：“冲啊!杀啊!”激励战士冲锋陷阵，猛攻驻曾屋的敌团部。东西两路的部队同时冲杀，事先布置好的群众便点燃鞭炮、杉枝等虚张声势助威，顿时杀声震天，敌人一时不知虚实，官兵混作一团。黄梅兴率三个连的兵力乘胜在天亮前便把林虎、李易标两个军的残部一万多人赶得丢盔弃甲，逐出平远县境。</p>
+                    <p>1925年10月上旬，国民革命军举行了第二次东征，黄梅兴又转战兴梅，在兴宁合水战役再次立功，即提拔为第十四师第四十团第三营营长。东征结束驻防梅州。这时与家中的童养媳赖伴梅结婚。后回广州，任黄埔军校第六期的一个大队长，积极完成军事训练任务。</p>
+                    <p>北伐战争</p>
+                    <p>1926年夏，回师广州。是年7月，国民革命军誓师北伐，黄梅兴率部参加北伐。在江西乐化车站，与敌孙传芳部劲旅孟昭月部作战，奋勇杀敌，身负枪伤，入后方医院治疗。梅兴伤愈后，奉令招募新兵，任六团团长。民国16年春，任学兵大队长。同年冬，调任第四军暂编第二师副官长，兼汕头达豪盐场知事。</p>
+                    <p>民国17年春，任东苏属缉私内河游巡队长，旋调充第四军教导第一师政治部主任，随军北伐。甫抵山东省境，又奉令调任总司令部征募处第二区主任，驻苏皖边境征募，于10月调任中央军事政治学校第七期学生中队长。</p>
+                    <p>1930年春;奉令升陆军第四十五师二六六团团长，驻苏属实应、淮阴;皖属泗阳、宿迁二带。</p>
+                    <p>9月，国民政府警卫团扩充成旅，调兼该旅第六团团长。</p>
+                    <p>1931年1月，黄梅兴任国民革命军第八十八师264旅528团团长。这一年，日本帝国主义发动了侵略中国东北的“九一八”事变，至1932年1月28日，日本又在上海的闸北、江湾、吴淞等处发动进攻，于是爆发了上海的 “一·二八事变”之役，他率部与日军作战，勇猛异常，屡挫笨重锋，敌人称他为“黄老虎”。梅兴率领部队配合蔡廷锴所部十九路军、张治中部第五军作战，重创日军。待战事结束，以功擢升为国民革命军第八十八师264旅旅长，驻防鄂西。</p>
+                    <p>民国22年11月，奉令率队入闽，后转赣“围剿”苏区。民国24年，由赣移驻皖南石埭整训。4月又奉令入川，驻川东万县一带。</p>
+                    <p>民国25年，调回南京训练。</p>
+                    <p>抗日战争</p>
+                    <p>1937年7月7日卢沟桥事变，全国抗日民族解放战争爆发后，黄梅兴奉令率旅移驻淞沪。黄梅兴于11日奉国民党政府命令率旅从镇江开往上海江湾大场一带驻防，立即部署兵力，加固工事，以御日寇侵袭。</p>
+                    <p>殉国</p>
+                    <p>8月13日上午，日军在淞沪启衅，从虹口用大炮向我军发起进攻，一批批陆战队从天通庵、横浜桥跨越淞沪铁路冲到宝山路口，即被二六四旅所部奋力将敌击退，并连续破敌十余个碉堡。敌军用战车开路，强行穿过八字桥(八字桥在水电路、同心路口，处在通往江湾路原日本侵略军海军司令部的咽喉地带)开枪开炮，肆无忌惮地杀害手无寸铁的中国人民，这就是震惊中外的“八·一三”淞沪抗日战争。梅兴满腔怒火，迅速率领国民党八十八师二六四旅三个团的将士奋起抗击。他身先士卒，亲临前线指挥战斗。官兵同仇敌忾，浴血奋战，连续攻破了日军十多个堡垒，乘胜追击。</p>
+                    <p>于14日下午6时，在进攻日军最后一个堡垒一一爱国女子大学，胜利在望时，日军炮火密集，加之从航空母舰起飞近百架轰炸机进行轰炸，当黄梅兴率部冲到八字桥的地方时，不幸身中炸弹，壮烈殉国，成为淞沪战役中第一个为国捐躯的国民党将领，为中华民族献出了宝贵的生命，时年40岁。</p>
+                    <p>性格</p>
+                    <p>黄梅兴身材魁梧，学识渊博，文武双全，为人和蔼可亲，同学、同仁经常到他家里聚会，节假日更是宾客满座。他和徐向前、陈赓是同窗，和杜聿明、黄维、宋希濂、孙元良等交游甚密。黄梅兴牺牲后，上海各界深表哀悼。国民政府在南京中国殡仪馆设灵堂悼念;蒋介石慰勉其遗孀，并派人安顿其家人生活。将军的遗体由夫人赖伴梅、子黄崇武护送至南京雨花台安葬。夫人亲写挽联：“马革裹尸还，是男儿得意收场;可怜母殁半年，瞑目尚多身后事。鹃声啼血尽，痛夫子抬魂不返;最苦孤生匝月，伤心犹剩未亡人”。国民政府追赠黄梅兴为陆军中将。</p>
+                    <p>社会评价</p>
+                    <p>国民政府追赠黄梅兴为陆军中将。</p>
+                    <p>1938年3月12日，毛泽东在延安各界举行悼念抗日阵亡将士的大会上发表演说，高度评价黄梅兴、姚子青等抗日烈士是全国人民崇高伟大的模范。</p>
+                    <p>1942年，在东石乡开办县立梅兴农校。抗战胜利后，在大柘河陂水兴办“梅青农校”。</p>
+                    <p>1944年，为纪念抗日烈士黄梅兴，他的家乡东石办起了“平远县立梅兴初级农业学校”;</p>
+                    <p>1947年，梅兴农业学校与子青学校合并为“广东省立梅青学校”。校址从东石迁到坝头河陂水，一直到解放。</p>
+                    <p>1957年，平远县人民政府在县城新建烈士陵园，将军的名字勒刻在纪念碑上。国家民政部追认黄梅兴为革命烈士。</p>
+                    <p>1985年，中央军委副主席、黄埔军校同学会会长徐向前元帅发表《谈发扬黄埔精神》讲话时，高度评价黄梅兴等在抗日战争中“为中华民族的解放事业建立了不朽功勋”。近半个世纪以来，黄将军的故乡平远县，以各种形式纪念黄梅兴、姚子青这两位抗日英雄。民国28年(1939)，梅兴的名字入祀县城忠烈祠。</p>
+                    <p>1985年6月，中共平远县委、平远县政府为纪念著名抗日将领黄梅兴、姚子青烈士，发出关于成立兴办“梅青中学”筹备委员会的通知，平远县人民政府把城镇中学更名为“梅青中学”。民革中央副主席屈武为学校题词：“梅花自有冲寒骨，青史长留英烈名”。以培育后代，发扬爱国主义精神。</p>
+                    <p>1986年9月，梅青中学新建一座三层教学大楼落成剪彩之日，旅居香港台湾的同胞及省内外工作的干部、专家、学者300多人参加庆典活动、缅怀前辈献身精神，共商增进家乡。</p>
+                    <p>2004年8月12日，一位瘦削的老人用满是皱纹的双手，轻轻地掀开一块红布。红布下，青铜铸成的光头将军一身戎装，豪情满怀地望着远方。他就是在“八·一三”淞沪会战中第一位壮烈殉国的高级将领黄梅兴将军。为其塑像揭幕的老人，则是将军的儿子黄崇武。</p>
+                    <p>在上海隆重纪念“八·一三”淞沪抗战67周年之际。历时3个月的淞沪抗战沉重打击了日本侵略者的嚣张气焰，粉碎了其“三天占领上海，三月灭亡中国”的阴谋。为褒扬黄梅兴将军的功绩，当时的国民政府追授其为陆军中将，并特准其灵柩安葬于南京雨花台。1938年3月12日，毛泽东在延安纪念孙中山逝世13周年及追悼抗日阵亡将士大会上，称赞黄梅兴将军是“全国人民崇高伟大的模范”。</p>
+                    <p>将军牺牲时儿子黄崇武才12岁，如今他已是年近八旬的老人。作为上海黄埔军校同学会副会长，他与20多位黄埔校友一起参加了黄梅兴将军塑像的揭幕仪式。老人说：“父亲虽然已经离开了半个多世纪，可他为民族独立和解放建立的功勋永远值得后人铭记。”</p>
+                    <p>在将军的塑像前，一群白发苍苍的老人高唱起赞颂淞沪会战的《歌八百壮士》。“四面都是炮火，四面都是豺狼。宁战死，不投降。我们的行动伟烈，我们的气节豪壮。中国不会亡，中国不会亡……”。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

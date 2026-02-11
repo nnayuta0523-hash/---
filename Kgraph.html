@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<title>情报图谱</title>
+<style>
+  :root {
+    --bg: #1a1208;
+    --surface: #251a0f;
+    --surface-2: #302015;
+    --fg: #f0e6d9;
+    --muted: #a08c6c;
+    --primary: #c8a971;
+    --primary-600: #b8975f;
+    --border: #4a3c2a;
+    --success: #58d499;
+    --danger: #b33a2d;
+    --shadow: 0 10px 30px rgba(0,0,0,.5);
+    --parchment: #f5ecd2;
+    --sepia: #704214;
+  }
+  * { box-sizing: border-box; }
+  body { 
+    margin:0; 
+    background: 
+      radial-gradient(1200px 600px at 10% -10%, #3a2819 0%, transparent 55%), 
+      radial-gradient(900px 500px at 100% -20%, #2a1e12 0%, transparent 60%), 
+      var(--bg); 
+    color: var(--fg); 
+    font-family: "Noto Serif SC", serif, system-ui, -apple-system;
+    line-height: 1.6;
+  }
+  header { 
+    display:flex; 
+    align-items:center; 
+    gap:.5rem; 
+    padding:.75rem 1rem; 
+    border-bottom:1px solid var(--border); 
+    position:sticky; 
+    top:0; 
+    background: rgba(30, 22, 12, 0.92);
+    backdrop-filter: saturate(120%) blur(10px); 
+    z-index:10; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  header h1 { 
+    font-size:18px; 
+    margin:0; 
+    font-weight:700; 
+    letter-spacing:.5px; 
+    white-space:nowrap; 
+    overflow:hidden; 
+    text-overflow:ellipsis; 
+    color: var(--parchment);
+  }
+  .brand { display:flex; align-items:center; gap:.5rem; }
+  .badge { 
+    width:26px; 
+    height:26px; 
+    border-radius:6px; 
+    background: linear-gradient(135deg, var(--primary) 0%, #9e7d4a 100%);
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center; 
+    color: #2a1e12;
+    font-weight:800; 
+    box-shadow:0 4px 14px rgba(200, 169, 113, 0.35); 
+    font-size:14px; 
+    border: 1px solid #9e7d4a;
+  }
+  .spacer { flex:1; }
+  button, .link-btn { 
+    cursor:pointer; 
+    border:1px solid var(--border); 
+    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); 
+    color:var(--fg); 
+    padding:.5rem .75rem; 
+    border-radius:8px; 
+    font-size:14px; 
+    transition:all .18s ease; 
+    box-shadow:0 4px 12px rgba(0,0,0,.2) inset; 
+    font-family: inherit;
+  }
+  button:hover, .link-btn:hover { 
+    border-color:#7d6a4f; 
+    transform:translateY(-1px); 
+    box-shadow:0 10px 26px rgba(0,0,0,.28), 0 4px 12px rgba(0,0,0,.2) inset; 
+    background:linear-gradient(180deg, #302015 0%, #251a0f 100%);
+  }
+  .btn-primary { 
+    background:linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%); 
+    color:#2a1e12; 
+    border:1px solid #9e7d4a;
+    box-shadow:0 10px 22px rgba(200, 169, 113, 0.35); 
+    font-weight: 600;
+  }
+  .btn-primary:hover { 
+    filter:brightness(110%);
+    box-shadow:0 10px 22px rgba(200, 169, 113, 0.45); 
+  }
+  .container { position:relative; width:100%; }
+  iframe { width:100%; border:0; background:#1a1208; }
+  .loading, .error { 
+    position:absolute; 
+    inset:0; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    flex-direction:column; 
+    gap:.75rem; 
+    background:linear-gradient(180deg, rgba(30, 22, 12, 0.94), rgba(20, 14, 7, 0.96)); 
+    color: var(--parchment); 
+  }
+  .spinner { 
+    width:38px; 
+    height:38px; 
+    border-radius:50%; 
+    border:3px solid rgba(200, 169, 113, 0.22); 
+    border-top-color:var(--primary); 
+    animation:spin 1s linear infinite; 
+    box-shadow:0 0 0 3px rgba(200, 169, 113, 0.09) inset; 
+  }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  .tips { font-size:12px; color:var(--muted); }
+  .footer { 
+    padding:.8rem 1rem; 
+    font-size:12px; 
+    color: #a08c6c; 
+    border-top:1px solid var(--border); 
+    background:rgba(30, 22, 12, 0.4); 
+    text-align: center;
+  }
+
+  /* 历史感装饰元素 */
+  .historical-border {
+    position: relative;
+
+  }
+  .historical-border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+  
+  /* 纸张纹理效果 */
+  .parchment-effect {
+    background-color: var(--parchment);
+    background-image: 
+      linear-gradient(rgba(200, 169, 113, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 169, 113, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--sepia);
+    padding: 1rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(112, 66, 20, 0.1);
+    border: 1px solid #d6c7a6;
+  }
+            /* 工具箱样式 */
+        .toolbox-container {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 1000;
+        }
+        
+        .toolbox-toggle {
+            width: 60px;
+            height: 60px;
+            background: #b89f7a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f4e9;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(90, 70, 50, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            border: 2px solid #8c6d46;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toolbox-toggle:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toolbox-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(90, 70, 50, 0.4);
+        }
+        
+        .toolbox-toggle:hover:before {
+            opacity: 1;
+        }
+        
+        .toolbox-menu {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #f8f4e9;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(90, 70, 50, 0.2);
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 10px 0;
+            border: 1px solid #d9c7a6;
+        }
+        
+        .toolbox-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .toolbox-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #5a4a30;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+        
+        .toolbox-item:before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15px;
+            right: 15px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d9c7a6, transparent);
+        }
+        
+        .toolbox-item:last-child:before {
+            display: none;
+        }
+        
+        .toolbox-item:hover {
+            background: rgba(184, 159, 122, 0.1);
+            border-left: 4px solid #8c6d46;
+            padding-left: 24px;
+        }
+        
+        .toolbox-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: #8c6d46;
+        }
+        
+        .toolbox-header {
+            padding: 10px 20px;
+            font-weight: bold;
+            color: #6b4c2a;
+            text-align: center;
+            border-bottom: 1px solid #d9c7a6;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+        }
+
+  /* GraphRAG 查询面板样式 - 修改位置和z-index */
+  .qa-panel { 
+    position: fixed; 
+    left: 16px; 
+    top: 80px; 
+    width: min(460px, 92vw); 
+    max-height: 72vh; 
+    background: linear-gradient(180deg, rgba(40, 30, 18, 0.98), rgba(30, 22, 12, 0.98)); 
+    border:1px solid var(--border); 
+    border-radius: 8px; 
+    box-shadow: var(--shadow); 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+    z-index: 1002; /* 提高z-index，确保在工具栏之上 */
+  }
+  
+  /* 响应式设计 - 在小屏幕上调整位置 */
+  @media (max-width: 768px) {
+    .qa-panel {
+      left: 10px;
+      right: 10px;
+      top: 70px;
+      width: auto;
+      max-height: 60vh;
+    }
+  }
+  
+  .qa-header { 
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    background:linear-gradient(180deg, rgba(50, 37, 20, 0.85), rgba(40, 30, 18, 0.85));
+    color: var(--parchment);
+  }
+  .qa-body { 
+    padding:12px; 
+    overflow:auto; 
+    gap:10px; 
+    display:flex; 
+    flex-direction:column; 
+    background: rgba(25, 18, 10, 0.7);
+  }
+  .qa-input { 
+    display:flex; 
+    gap:8px; 
+    padding:10px; 
+    border-top:1px solid var(--border); 
+    background:rgba(30, 22, 12, 0.5); 
+  }
+  .qa-input input { 
+    flex:1; 
+    padding:.65rem .85rem; 
+    border-radius:8px; 
+    border:1px solid #5d4a32; 
+    background:#1a1208; 
+    color:var(--parchment); 
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
+    font-family: inherit;
+  }
+  .pill { 
+    font-size:12px; 
+    padding:4px 8px; 
+    border-radius:999px; 
+    background:rgba(200, 169, 113, 0.16); 
+    color:var(--parchment); 
+    border:1px solid #7d6a4f; 
+  }
+  .msg { display:flex; gap:8px; }
+  .msg .bubble { 
+    max-width: 90%; 
+    padding:.5rem .75rem; 
+    border-radius:8px; 
+    border:1px solid var(--border); 
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.18); 
+  }
+  .msg.user { justify-content:flex-end; }
+  .msg.user .bubble { 
+    background:linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%); 
+    color:#2a1e12; 
+    border-color:transparent; 
+  }
+  .msg.bot .bubble { 
+    background:linear-gradient(180deg, #251a0f, #1f160c); 
+    color: var(--parchment);
+  }
+  .node-item { 
+    padding:8px 10px; 
+    border:1px solid var(--border); 
+    border-radius:8px; 
+    background:rgba(30, 22, 12, 0.7); 
+    color: var(--parchment);
+  }
+  .muted { color:var(--muted); font-size:12px; }
+
+  /* Cypher 弹窗样式 */
+  .modal-backdrop { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,.65); 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1003; /* 高于查询面板和工具栏 */
+  }
+  .modal { 
+    width: min(760px, 92vw); 
+    max-height: 80vh; 
+    background: linear-gradient(180deg, #251a0f, #1f160c); 
+    border:1px solid var(--border); 
+    border-radius: 8px; 
+    box-shadow: var(--shadow); 
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .modal-header { 
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    background:rgba(40, 30, 18, 0.85);
+    color: var(--parchment);
+  }
+  .modal-body { padding:12px; overflow:auto; background: rgba(25, 18, 10, 0.7); }
+  .modal-footer { 
+    padding:10px 12px; 
+    display:flex; 
+    gap:8px; 
+    border-top:1px solid var(--border); 
+    background:rgba(30, 22, 12, 0.5);
+  }
+  .modal pre { margin:0; }
+
+  /* 滚动条优化 */
+  *::-webkit-scrollbar { width: 10px; height:10px; }
+  *::-webkit-scrollbar-thumb { 
+    background: #5d4a32; 
+    border-radius: 10px; 
+    border:2px solid transparent; 
+    background-clip:padding-box; 
+  }
+  *::-webkit-scrollbar-track { background: transparent; }
+  
+  /* 标题样式 */
+  .page-title {
+    text-align: center;
+    margin: 1rem 0;
+    color: var(--parchment);
+    font-weight: 700;
+    font-size: 1.8rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+  }
+  
+  /* 历史时间线装饰 */
+  .timeline-decoration {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    margin: 1rem auto;
+    width: 80%;
+    position: relative;
+  }
+  .timeline-decoration::before,
+  .timeline-decoration::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 50%;
+    top: -4.5px;
+  }
+  .timeline-decoration::before {
+    left: 25%;
+  }
+  .timeline-decoration::after {
+    right: 25%;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css" />
+<body>
+  <header class="historical-border">
+    <div class="brand">
+<h1>抗日战争知识图谱</h1>
+    </div>
+    <button id="btn-toggle-panel" class="btn-primary" title="打开查询">历史查询</button>
+    <div class="spacer"></div>
+    <button id="btn-fullscreen" title="切换全屏">全屏</button>
+    <button id="btn-reload" title="重新加载">重载</button>
+    <a id="btn-open" class="link-btn" rel="noopener">新窗口打开</a>
+    <button id="btn-copy" title="复制页面分享链接">复制链接</button>
+  </header>
+
+  <div class="timeline-decoration"></div>
+  <h1 class="page-title">情报图谱</h1>
+
+  <div class="container" id="viewer-wrap">
+    <iframe id="viewer"></iframe>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <div>正在加载历史知识图谱...</div>
+      <div class="tips">缅怀历史，致敬先烈</div>
+    </div>
+    <div id="error" class="error" style="display:none">
+      <div>加载失败</div>
+      <div class="tips">请检查网络连接或稍后重试</div>
+      <button id="btn-try-again" class="btn-primary">重试</button>
+    </div>
+  </div>
+
+  <!-- GraphRAG 查询面板 -->
+  <div id="qaPanel" class="qa-panel" style="display:none">
+    <div class="qa-header">
+      <div>历史知识查询</div>
+      <div>
+        <span id="cypherPill" class="pill" title="查看本次生成的 Cypher">Cypher</span>
+        <button id="btn-close-panel" class="link-btn" style="margin-left:8px">关闭</button>
+      </div>
+    </div>
+    <div id="qaBody" class="qa-body">
+      <div class="muted parchment-effect">输入问题，探索抗日战争历史知识图谱。例如："八一三事变的相关人物"或"淞沪会战等重要战役"</div>
+    </div>
+    <form id="qaForm" class="qa-input">
+      <input id="qaInput" placeholder="请输入关于抗日战争历史的问题..." />
+      <button type="submit" class="btn-primary">查询</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    铭记历史，珍爱和平 - 抗日战争知识图谱
+  </div>
+
+  <!-- Cypher 弹窗 -->
+  <div id="cypherModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>本次查询生成的 Cypher 语句</div>
+        <div><button id="btn-close-cypher" class="link-btn">关闭</button></div>
+      </div>
+      <div class="modal-body">
+        <pre><code id="cypherCode" class="language-cypher"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-copy-cypher">复制</button>
+        <button id="btn-download-cypher">下载 .cql</button>
+      </div>
+    </div>
+  </div>
+     <!-- 工具箱导航栏 -->
+   <div class="toolbox-container">
+    <div class="toolbox-toggle" id="toolboxToggle">
+        <i class="fas fa-tools"></i>
+    </div>
+    <div class="toolbox-menu" id="toolboxMenu">
+        <div class="toolbox-header">情报导航</div>
+        <a href="AI.html" class="toolbox-item">
+            <i class="fas fa-comments"></i>讯号对话
+        </a>
+        <a href="Kgraph.html" class="toolbox-item">
+            <i class="fas fa-project-diagram"></i>情报图谱
+        </a>
+        <a href="map selection.html" class="toolbox-item">
+            <i class="fas fa-map-marked-alt"></i>战地坐标
+        </a>
+        <a href="music AI.html" class="toolbox-item">
+            <i class="fas fa-music"></i>频段旋律
+        </a>
+        <a href="today history.html" class="toolbox-item">
+            <i class="fas fa-history"></i>电波记忆
+        </a>
+        <a href="3D book.html" class="toolbox-item">
+            <i class="fas fa-newspaper"></i>抗战简报
+        </a>
+        <a href="mail board.html" class="toolbox-item">
+            <i class="fas fa-envelope"></i>心声电文
+        </a>
+    </div>
+</div>
+
+<script>
+  // 上海抗日战争知识图谱分享链接
+  const SHARE_URL = "https://graphxr.kineviz.com/share/689d705c750691c37ff1dcf4/%E7%BA%AA%E5%BF%B5%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E6%8A%97%E6%97%A5%E6%88%98%E4%BA%89%E6%9A%A8%E4%B8%96%E7%95%8C%E5%8F%8D%E6%B3%95%E8%A5%BF%E6%96%AF%E6%88%98%E4%BA%89%E4%BA%8B%E4%BB%B6%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1/689d7826750691c37ff1e3d6";
+
+  const iframe = document.getElementById('viewer');
+  const wrap = document.getElementById('viewer-wrap');
+  const loading = document.getElementById('loading');
+  const errorBox = document.getElementById('error');
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+  const btnReload = document.getElementById('btn-reload');
+  const btnOpen = document.getElementById('btn-open');
+  const btnCopy = document.getElementById('btn-copy');
+
+  btnOpen.href = SHARE_URL;
+
+  function buildPageShareUrl() {
+    const url = new URL(location.href);
+    url.searchParams.set('share', SHARE_URL);
+    return url.toString();
+  }
+
+  function fitHeight() {
+    const header = document.querySelector('header');
+    const h = window.innerHeight - header.offsetHeight - 60; // 减去标题和装饰元素的高度
+    iframe.style.height = Math.max(320, h) + 'px';
+  }
+  window.addEventListener('resize', fitHeight);
+
+  function loadViewer() {
+    errorBox.style.display = 'none';
+    loading.style.display = 'flex';
+    iframe.src = SHARE_URL;
+
+    // 成功加载时隐藏 loading
+    iframe.onload = () => {
+      loading.style.display = 'none';
+    };
+
+    // 超时兜底
+    setTimeout(() => {
+      if (loading.style.display !== 'none') {
+        loading.style.display = 'none';
+        errorBox.style.display = 'flex';
+      }
+    }, 12000);
+  }
+
+  btnReload.addEventListener('click', () => {
+    loadViewer();
+  });
+
+  btnCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(buildPageShareUrl());
+      btnCopy.textContent = '已复制';
+      setTimeout(() => btnCopy.textContent = '复制链接', 1500);
+    } catch {
+      const ok = window.prompt('复制失败，请手动复制：', buildPageShareUrl());
+    }
+  });
+
+  btnFullscreen.addEventListener('click', async () => {
+    const el = wrap;
+    const isFs = document.fullscreenElement != null;
+    try {
+      if (!isFs) { await el.requestFullscreen(); }
+      else { await document.exitFullscreen(); }
+    } catch {}
+  });
+
+  document.getElementById('btn-try-again')?.addEventListener('click', loadViewer);
+
+  // 初始化
+  fitHeight();
+  loadViewer();
+</script>
+
+<!-- GraphRAG 前端逻辑 -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+<script>
+  // 自动采用当前站点同源作为 API 基础路径，避免跨域/协议不一致
+  const apiBase = location.origin;
+  const qaPanel = document.getElementById('qaPanel');
+  const btnToggle = document.getElementById('btn-toggle-panel');
+  const btnClose = document.getElementById('btn-close-panel');
+  const qaForm = document.getElementById('qaForm');
+  const qaInput = document.getElementById('qaInput');
+  const qaBody = document.getElementById('qaBody');
+  const cypherPill = document.getElementById('cypherPill');
+  const cypherModal = document.getElementById('cypherModal');
+  const cypherCode = document.getElementById('cypherCode');
+  const btnCloseCypher = document.getElementById('btn-close-cypher');
+  const btnCopyCypher = document.getElementById('btn-copy-cypher');
+  const btnDownloadCypher = document.getElementById('btn-download-cypher');
+
+  btnToggle?.addEventListener('click', ()=> qaPanel.style.display = qaPanel.style.display === 'none' ? 'flex' : 'none');
+  btnClose?.addEventListener('click', ()=> qaPanel.style.display = 'none');
+    document.addEventListener('DOMContentLoaded', function() {
+            const toolboxToggle = document.getElementById('toolboxToggle');
+            const toolboxMenu = document.getElementById('toolboxMenu');
+            
+            // 点击切换菜单显示状态
+            toolboxToggle.addEventListener('click', function() {
+                toolboxMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(event) {
+                if (!toolboxToggle.contains(event.target) && !toolboxMenu.contains(event.target)) {
+                    toolboxMenu.classList.remove('active');
+                }
+            });
+            
+            // 防止菜单内部点击事件冒泡
+            toolboxMenu.addEventListener('click', function(event) {
+                event.stopPropagation();
+            });
+        });
+
+  function appendMsg(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    qaBody.appendChild(div);
+    qaBody.scrollTop = qaBody.scrollHeight;
+    return div;
+  }
+
+  function showCypherModal(text) {
+    cypherCode.textContent = text || '';
+    cypherModal.style.display = 'flex';
+    try { hljs.highlightElement(cypherCode); } catch {}
+  }
+
+  btnCloseCypher?.addEventListener('click', ()=> cypherModal.style.display = 'none');
+  btnCopyCypher?.addEventListener('click', async ()=>{
+    try {
+      await navigator.clipboard.writeText(cypherCode.textContent || '');
+      btnCopyCypher.textContent = '已复制';
+      setTimeout(()=> btnCopyCypher.textContent = '复制', 1500);
+    } catch {}
+  });
+  btnDownloadCypher?.addEventListener('click', ()=>{
+    const blob = new Blob([cypherCode.textContent || ''], { type:'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'query.cql';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  qaForm?.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const q = qaInput.value.trim();
+    if (!q) return;
+    appendMsg(`<div class="msg user"><div class="bubble">${q}</div></div>`);
+    appendMsg(`<div class="msg bot"><div class="bubble">正在检索历史资料...</div></div>`);
+    try {
+      const resp = await fetch(`${apiBase}/ask`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ question: q })
+      });
+      const data = await resp.json();
+      // Markdown 渲染
+      const raw = data.answer || '';
+      const html = DOMPurify.sanitize(marked.parse(raw));
+      const answerEl = appendMsg(`<div class="msg bot"><div class="bubble answer-md">${html}</div></div>`);
+      try {
+        answerEl.querySelectorAll('pre code').forEach((block)=>{
+          hljs.highlightElement(block);
+        });
+      } catch {}
+      if (data.nodes?.length) {
+        appendMsg(`<div class="muted">找到相关历史节点（${data.nodes.length}）</div>`);
+        data.nodes.slice(0,30).forEach(n=>{
+          const name = n.properties?.name || n.properties?.title || n.properties?.id || n.id;
+          appendMsg(`<div class="node-item">
+            <div><b>${name}</b></div>
+            <div class="muted">${(n.labels||[]).join(', ')}</div>
+            <div class="muted">ID: ${n.id}</div>
+            <div style="margin-top:6px; display:flex; gap:6px;">
+              <button onclick="navigator.clipboard.writeText('${name}');return false;">复制名称</button>
+              <button onclick="navigator.clipboard.writeText('${n.id}');return false;">复制ID</button>
+            </div>
+          </div>`);
+        });
+      } else {
+        appendMsg(`<div class="muted">未找到相关历史节点</div>`);
+      }
+      cypherPill.onclick = () => {
+        showCypherModal(data.cypher || '');
+      };
+    } catch (err) {
+      appendMsg(`<div class="msg bot"><div class="bubble">查询失败：${err}</div></div>`);
+    }
+  });
+</script>
+</body>
+</html>

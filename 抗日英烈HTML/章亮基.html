@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>章亮基 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>章亮基</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">1893 - 1941</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <img src="../images/章亮基.png" alt="英烈照片">
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>生卒</strong><span>1893年 - 1941年</span></div><div class="info-item"><strong>籍贯</strong><span>湖南通道县溪口出现了许多人</span></div><div class="info-item"><strong>职务</strong><span>一九三七年任第十八军副军长</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">人物简介</div>
+                    <div class="tab " onclick="switchTab(2)">生平故事</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>章亮基，湖南长沙人。保定陆军军官学校第三期毕业，一九三七年任第十八军副军长，第九战区中将军法执行总监。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>章亮基(1893-1941)</p>
+                    <p>字伯炎</p>
+                    <p>湖南长沙人</p>
+                    <p>保定陆军军官学校第三期毕业</p>
+                    <p>历任排长、连长、警长、团长、旅长，国民革命军第二十八军十六师少将师长等职。</p>
+                    <p>1937年4月2日晋中将衔，7月24日调任军事参议院参议。</p>
+                    <p>1939年4月24日任十八军副军长，第九战区军法执行总监。</p>
+                    <p>1941年8月，在江西宜春检查抗日防护工程时，遇日军飞机轰炸，不幸以身殉职。</p>
+                    <p>年四十八岁。</p>
+                    <p>葬南岳忠烈祠烈士公墓区。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>长征路上</p>
+                    <p>历史上，红军长征时期**四次流泪。其中地一次就发生在剑河：一个干人老婆婆倒毙在路旁，她的小孙子站在一边向红军乞讨。**见此情景禁不住落泪。让红军战士掩埋了老婆婆，带走了那个小干人。</p>
+                    <p>在剑河各村镇宿营的红军部队，严格遵守纪律，秋毫不</p>
+                    <p>剑河的各族群众好奇地打量着这支来自远方的部队：公买公卖，说话和气。听说有个老百姓以23块大洋的价钱卖给红军一头猪。乖乖，足足比平时多卖6块大洋。这下。消息在各村寨传开了。相对比较富裕的人家和生意人都出来了，招呼红军宿营的。帮助红军采买物资的，拿出自己的特产和红军交换地。贫穷落后的剑河竟然出现了短暂地小繁荣。</p>
+                    <p>17日，红一军团占领台前，台前县长携带税银逃跑。红军主力在剑河、台前广泛发动群众，镇压土豪，开仓放粮。</p>
+                    <p>17日下午，就在红军主力在剑河、台前轰轰烈烈的发动群众的时候，湖南通道县溪口出现了许多人都想不到的一幕：湘军刘建绪部骑兵团在高级参议刘晴初的带领下，正在向红军移交武器弹药。</p>
+                    <p>刘一民给何健和李宗仁、白崇禧地信，蔡中、刘建立、李清、吴征都是看过的。给何健地信大家只是认为不可能达到目的，因为何健太反动，对红军一向是赶尽杀绝。不过，以湘军俘虏和何健交换武器弹药，虽说不大可能，但总算是有点由头。至于给李宗仁、白崇禧地信，简直就是痴人说梦。那两个人是什么人?随时都敢和蒋介石翻脸开仗，刘一民竟敢去太岁头上动土，也有点太不知高低了。所以，当17日早上一起床，刘一民安排部队准备去溪口和牙头堡接受武器、交换俘虏时，几个人都认为新师长是不是昨天晚上激动的没睡好，好像还在发癔症呢。</p>
+                    <p>刘一民也不解释，命令李清率工兵营前往溪口接受湘军武器弹药，特别注意俘虏押送中不能出现伤亡，部队出发前，他要和湘军俘虏见个面。接着又命令吴征率辎重营前往牙屯堡接受桂军武器弹药。</p>
+                    <p>蔡中提出，二人各带一个营太少，万一湘军或桂军翻脸，恐怕会吃大亏。应该出动主力。</p>
+                    <p>刘一民说：“政委放心，这只是两军正常交易，不会有事情地。假如出动主力，就不是交换战俘、接受武器弹药了，那是打仗。我们和湘军、桂军之间暂时无仗可打。”</p>
+                    <p>蔡中问：“你怎么就知道湘军和桂军不会趁机设伏消灭我们呢?”</p>
+                    <p>刘一民说：“军阀都是那个德性，欺软怕硬。何健是被我们打怕了，又急于利用这些俘虏组建恢复三个师，不但不会伏击我们，估计还会怕蒋介石、中央军知道，所以他会派亲信快速完成交易的。至于李宗仁、白崇禧。更没有问题，他们恐怕还盼望着我们用他们提供的弹药，把中央军打个落花流水呢?”</p>
+                    <p>蔡中疑惑地说：“不可能吧!记得你曾经说过，桂军虽然和蒋介石有矛盾，但是在消灭红军上是一致的。你还说，湘江战役时候我们红军吃了轻敌的亏，没有意识到桂军会和我们拼命。”</p>
+                    <p>刘一民笑了，想不到蔡中把他说过的话记得这么清楚!笑完了，对蔡中说了一句“此一时也。彼一时也”，就拉着蔡中去看即将释放的陶广、章亮基和六个湘军旅长去了。</p>
+                    <p>菁芜州街口地大路上，李清率工兵营已经将湘军俘虏排好了队伍，陶广、章亮基和一群军官站在前面，后面是130名湘军轻伤员排成的三路纵队，全副武装的工兵营战士在队伍前后、左右严密警戒。</p>
+                    <p>看见刘一民和蔡中过来，李清率领工兵营长何明亮、教导员任超然一起跑步上前，敬礼后，李清大声报告：“报告师长、政委，队伍已集合完毕。准备出发，请指示!”</p>
+                    <p>刘一民喊道：“请稍息!”然后就直接来到了湘军俘虏队伍面前。</p>
+                    <p>出现分歧</p>
+                    <p>面对陶广、章亮基。刘一民的心理很复杂。毕竟他是从后世穿越而来的，与红军战士对**的强烈仇恨心理略有不同。他知道，眼前的陶广、章亮基在抗战时期也曾和日寇浴血拼杀，章亮基还以身殉国，都是有功于国家、民族的将领。好在小水、溪口战斗的时候没有把他们打死。不然不知道自己心里会有多后悔。可是红军时期的陶广、章亮基又是剿共急先锋，倒在他们和他们部队枪口下地红军先烈多了去了。杀了他们都不亏。这都是些复杂人物</p>
+                    <p>看着眼前这个年轻的红军师长，包括陶广、章亮基在内的湘军俘虏军官们全都震惊了。虽然王育英曾经说过这支红军部队的指挥官很年轻。陶广和章亮基以及大部分军官都不相信。不可能的，一个20来岁的娃娃怎么能想出这么狠辣的作战计划。一环套一环的，让人捏着鼻子往里跳。</p>
+                    <p>被关押的这几天，这些俘虏军官们已经在吃饭地时候看见过红军训练时的情景，知道这是一支训练有素、异常强悍的部队。虽然内心都感觉自己败的有点冤枉，但是和这样的红军部队交手，就是同等兵力拉开架势打，估计也还是难逃一个“败”字。但是，他们万万想不到，这支红军部队的指挥官竟然真的象王育英说的那样年轻，苍天不公啊，怎么能让他们这些战场宿将败在一个洋学生一样的娃娃师长手里啊?</p>
+                    <p>此时已经是早上7点半了，初升的太阳照在一言不发、犹如一尊雕像一样地刘一民身上，幻化出一圈光晕。现场一片宁静。</p>
+                    <p>站在陶广身边的钟光仁被这种宁静压得有点喘不过气，大胆地问了一句：“这位长官，你是不是想杀我们啊?要杀的话就快点，老子们皱一下眉头就不是革命军人。”</p>
+                    <p>刘一民这才知道湘军俘虏军官们误会了，以为红军也和他们杀**人时候一样，排成队伍带他们出去枪杀呢!</p>
+                    <p>刘一民开口了：“陶广将军、章亮基将军，各位**被俘弟兄们：</p>
+                    <p>今天把你们集中起来，不是要枪毙你们，而是要释放你们!”</p>
+                    <p>这一下，湘军俘虏们一下子就乱了，有高兴的大喊大叫的，有喜极而泣的，还有人已经开始在想回去后如何编造谎话才能逃避上峰地追究。</p>
+                    <p>听着队伍里的嘈杂声。刘一民皱起了眉头。章亮基一看，生怕这个红军娃娃师长生气变卦，马上站出来吼道：“吵什么吵?成何体统?”</p>
+                    <p>队伍安静了，刘一民又开始讲了：“我讲三点意思，算是和各位**将领和弟兄们做个告别吧。第一点，现在日寇已经占领东北乃至长城以外地广大领土，几千万人民沦为日寇的奴隶。这是每一个中国人地耻辱，更是每一个中**人地耻辱。是男人地，就应该拿起枪来，上抗日前线去和日寇来个白刀子进去、红刀子出来。不愿上抗日前线的部队是汉奸部队。不愿抗日的将领是汉奸将领，不愿上前线杀鬼子的士兵是汉奸士兵。一味打内战、打红军和汉奸没什么区别”</p>
+                    <p>李清马上振臂高呼：“打倒日本侵略者!抗日光荣，不抵抗可耻!”</p>
+                    <p>工兵营的战士们跟着高呼口号。震天的口号声冲击着湘军俘虏官兵的心灵，把他们震的心惊肉跳。</p>
+                    <p>等口号声停止，刘一民的声音就想起来了：“第二点，红军是工农武装，不是红匪。我们现在是要北上抗日，去做全民族抗日救亡地先锋队。我们需要全国各族人民的支持，也欢迎包括各位在内的**将士给我们大力支持。第三点。两军交战，互有伤亡是正常的。但是借打仗为名，屠杀普通民众是不能容忍的。陈光中为什么被击毙?还有一些被我们俘虏的军官、士兵为什么被枪毙?就是因为他们双手沾满老百姓的鲜血，比土匪更坏，和日寇相同。因此，我希望诸位回去后，做救国爱民的军人，不做祸国殃民的土匪汉奸。分别在即，我真诚地希望能有一天和诸位在抗日战场上并肩作战，互相支援。共杀日寇。”</p>
+                    <p>刘一民讲完后，也不看陶广、章亮基等人有什么反应。挥挥手，直接命令李清带队伍出发了。</p>
+                    <p>继续前进</p>
+                    <p>李清率工兵营赶到溪口的时候，时间还早，湘军的人还没有到。</p>
+                    <p>李清安排工兵营长何明亮率领一连、二连隐蔽占领溪口南面的高地，教导员任超然率三连两个排看管俘虏。自己带三连一排进入溪口，等着与湘军接洽。</p>
+                    <p>直到这时。李清还不相信湘军会派人来送武器弹药。开什么玩笑，让何健这个老王八蛋释放红军战俘、还要给100万块银元。还要给那么多的武器弹药，可能么?不过。师长的命令是要执行的，反正自己手里有湘军俘虏，如果湘军不派人来交易，老子就让战士们先把那些中下级军官枪毙，至于陶广和章亮基，还带回去交给师长处理就</p>
+                    <p>3点刚过，湘军队伍出现了，前面是一个连的骑兵开路，中间是一溜大车，大车后面是骡马队伍，骡马后面是一群红军战俘，再后面是约一个营的骑兵在压阵。</p>
+                    <p>李清心想，乖乖啊，难道师长真的是诸葛亮转世，掐指一算，就能算准何健这老混蛋地心思?还真来了啊，想不到。</p>
+                    <p>双方见面了，看见李清只带了一个排，刘晴初感到很意外，寒暄过后，试探着问：“这位红军长官，你只带这么点人马，难道不怕我翻脸么?”</p>
+                    <p>李清笑笑：“不怕，我来的时候，我们师长说了，如果湘军敢翻脸，他就直接带部队去长沙和何健练练推手，听说何健是武术名家，推手练地不错，我们师长正为找不到合适的对手发愁呢!”</p>
+                    <p>李清不知道，刘晴初可是大有来历的，他曾经是何健的湘赣剿匪总指挥部参谋长。接到刘一民的信地时候，他正在刘建绪司令部巡查军务，何健就直接让他跑一趟，目的是想看看刘一民和他地中央警卫师到底怎么回事，另外也迎接一下陶广、章亮基，以示何主席对爱将们的体恤和荣宠。</p>
+                    <p>一看刘一民没来，部队也只有一个排，刘晴初就知道这个刘一民可不简单，一步一步把对手吃地死死的。自己确实不敢翻脸，因为自己不知道对方还留有什么后手阴招。得，还是快点移交吧，早完成任务早撤退，尽量不在这是非之地多停。</p>
+                    <p>按照李清地意思。先移交红军战俘。等湘军把这些红军战士押过来的时候，李清看着战士们身上的累累伤痕，当场就想爆发，两眼盯着刘晴初，似乎想把他吃了。最后还是忍住了，完成任务要紧，和这群王八蛋的帐以后又的是机会算。</p>
+                    <p>战俘移交</p>
+                    <p>红军战俘移交完了，总共是1382人。李清挑出700个身体状况略好地战士留下，准备接受骡马和武器弹药，让一排派两个人引导其他战士向溪口南面撤退。</p>
+                    <p>接下来就是移交骡马、钱和武器弹药。经清点，100万银元和武器弹药一样不少。李清立即安排一排长率两个班组织刚刚自由的700名战士，将武器弹药由骡马驮运，撤离溪口。不料想，这700名刚自由的红军战士，上去就先拿枪、子弹、手榴弹，然后就把枪口对准了刘晴初和湘军士兵。</p>
+                    <p>李清一看要糟，马上站到红军战士和行军士兵之间，大声说道：“我是中国工农红军中央警卫师政治处主任李清。同志们冷静点，我理解你们的心情，有什么话回去再说。红军战士最服从命令听指挥，我命令你们把枪背上，赶快搬运武器弹药。”</p>
+                    <p>一个战士哭着喊道：“首长，这帮王八蛋杀了我们多少人，我要毙了他们!(手 机阅 读)”</p>
+                    <p>李清走到这个战士身边，轻声说：“我和你一样想把他们毙了，但是我们红军有纪律，完成任务要紧。好同志。把枪收起来，我们以后有的是和他们算账的机会。”</p>
+                    <p>事情总算是平静了。但是这些战士们在搬运武器弹药和成箱的银元的时候，无论箱子再重、再不方便，基本都是一手持枪，一手和另一个战友抬箱子。无论如何，枪是不会再放手了。</p>
+                    <p>看着眼前这一幕。刘晴初心里一寒，自己的湘军和红军的仇看来真地是无法化解的死仇了。真不知道何主席这招是对是错，这些红军战俘看样子都是死硬分子。这岂不是放虎归山么?</p>
+                    <p>摇摇头，强迫自己不再想这些烦心事。刘晴初对李清说：“我们的诚意已经表达了，人和东西已经移交了，请贵军移交我方被俘人员吧!”</p>
+                    <p>李清看500匹骡马驮着武器弹药在战士们护送下出了溪口，就让一个战士发信号，通知三连长押送俘虏过来。</p>
+                    <p>等湘军俘虏队伍过来了，刘晴初就明白了为什么刚才李清想发火的原因，自己一方把红军战俘折磨得死去活来，看看人家红军，自己的战俘身体都壮壮的，明显是吃的饱、睡的好。心里不觉有点愧疚。</p>
+                    <p>陶广和章亮基过来了，刘晴初走上去，拉着两个人的手说：“思安、伯炎，受苦</p>
+                    <p>陶广和章亮基苦笑一下，同时举手行礼。然后，陶广说道：“败军之将，和谈受苦?只是有劳老参座亲来迎接，愧不敢当啊!”</p>
+                    <p>刘晴初有何被俘地军官们一一握手，军官们也一一敬礼。看看忙完了，时间也不早了，刘晴初就对李清说：“这位红军长官，贵我双方交易已经完成，我们握手分别吧!”说完就伸出手来。</p>
+                    <p>谁知李清笑着说：“贵方似乎还欠我方一点东西吧!”</p>
+                    <p>刘晴初眼底滑过一丝浅笑：“该给的我们都给了，好像不欠什么吧?”</p>
+                    <p>李清知道这家伙开始耍滑头了，就说：“按照我们师长和何健的约定，桂军被俘士兵需要用2个红军被俘战士来交换，我们向你们移交;1300名被俘士兵，你们应该向我方移交2600名红军被俘士兵和被抓的**员，现在你方只移交了1382人，尚欠1218人。按我们刘师长的条件，应该补偿我方60万9千块银元。这个钱刚才移交的时候贵方没有给付。”</p>
+                    <p>湘军被俘官兵们这才明白，原来自己是被何健用武器弹药和钱赎买回来的，一片哗然。</p>
+                    <p>刘晴初的副官见陶广等俘虏已经回来了，觉得没有掣肘了，就恶狠狠敌对李清说：“老子早就受够你了，那些钱，老子不给了，你能怎么样?”</p>
+                    <p>李清笑了笑：“这是你的意思，还是何健的意思?(手 机阅 读)”</p>
+                    <p>刘晴初见李清不受威胁，只好打个哈哈：“老弟啊，我年龄比你大，见地事情也多一点，眼光看远点么，何必斤斤计较呢?”</p>
+                    <p>李清说：“我不和你计较，我怕我回去完不成任务，我们师长一怒，跑去和何健、就见徐计较，到时候说不定还是我们两个来办移交啊!”</p>
+                    <p>刘晴初看李清油盐不进，只好说：“老弟，我说实话吧，我们俘虏的红军俘虏全交给你了，至于抓地其他共党分子都在湘中、湘北关押，你们先顶的时间太紧，来不及运到这里。你看这样行不行，我们抓个壮丁的花费也就两块大洋，最多5块大洋，我给你按10块大洋一个算，给你1万2千块大洋，怎么样?再说，你们师长说的500块大洋也太离谱是无价之宝，怎么能和你的壮丁相提并论。不行!”</p>
+                    <p>刘晴初连忙说：“老弟啊，我说地不是用钱买你的红军宝贝疙瘩，是按照我军被俘人员数量弥补贵方损失么。我都这么大地年龄了，来的时候，何主席也有交待，有地事情我能做主，有的事情我就做不了主了，你别让我为难么!这样吧，什么也不说了，我方弥补贵方5万大洋损失，怎么样?”</p>
+                    <p>李清还是摇摇头。</p>
+                    <p>刘晴初咬咬牙，命令副官把备用地钱箱拿来。等副官拿来后，刘晴初说：“这是2万元，是何主席给我的底线钱，我都给你，你看着办</p>
+                    <p>见李清还在犹豫，陶广说话了：“这位红军长官，我插句话，早上你们刘师长讲的话，我全部听了。我可以向你保证，我陶广假如还能带兵的话，一定不作践无辜百姓，一定不在向红军开一枪，一定上抗日前线去和日军拼个你死我活。不知道这样贵方是否满意，是否能抵得上我方欠贵方的钱?”</p>
+                    <p>见陶广表态，章亮基想想自己是职业军人，老打内战本身就***没意思，真不如去抗日杀敌呢!就也和陶广一样表了态。</p>
+                    <p>这下，李清高兴了，交待战士们把20万银元收起来，和刘晴初、陶广、章亮基等一一握手告别，带着战士们出溪口，沿来路向菁芜州返回。</p>
+                    <p>完成任务</p>
+                    <p>此时在贵州福泉马场坪的黔军前线指挥部里，接到红军主力占领剑河县城的报告的王家烈，已经方寸大乱，他怕红军直入贵阳，占了他的老巢，再也顾不得怕中央军入黔会危及他的统治了，一面令何知重、柏辉章率远在铜仁的主力星夜西返，令候之担部加强乌江防线，令犹国材部无论如何全力增援马场坪一线;一面四处发电告急求援。蒋委员长、何总指挥、薛司令官、桂军、粤军、滇军、川军，凡是周围他能想到的，他都求了个遍。发了一遍电报，感觉不保险，就再发一遍。最后干脆命令电台每隔半小时发报一次，催促中央军快速入黔，催促周围各路追剿军迅速入黔助战。据说，在给桂系的电报上，王家烈甚至说请看在烟土经营利润巨大的份上，拉他一把。</p>
+                    <p>王家烈下台后，有人统计，1934年12月17日一夜之间，王家烈发出的求援电报，比他当省主席后向国民政府发出的电报总数还多。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

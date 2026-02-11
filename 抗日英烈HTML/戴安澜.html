@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戴安澜 - 抗日英烈简介</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5ecd2 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.1"><rect fill="none" stroke="%23986c43" stroke-width="2" x="2" y="2" width="96" height="96" rx="5" ry="5"/></svg>');
+            padding: 20px;
+            font-family: 'Noto Serif SC', serif;
+            color: #4a3c2a;
+        }
+        
+        .book-container {
+            width: 850px;
+            background: #f8f1dc;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(101, 81, 56, 0.2);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #c4a77d;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .book-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23986c43" x="0" y="0" width="100" height="100"/></svg>');
+            pointer-events: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .book-header {
+            background: linear-gradient(to right, #7a5c39, #9b7a4b);
+            color: #f8f1dc;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 2px solid #5d4426;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .book-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .book-header h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f8f1dc, transparent);
+        }
+        
+        .book-header p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .dates {
+            display: inline-block;
+            background: rgba(93, 68, 38, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .book-content {
+            display: flex;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .photo-section {
+            flex: 0 0 280px;
+            padding-right: 30px;
+            position: relative;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 340px;
+            background: #e8d9b7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(101, 81, 56, 0.2), 3px 3px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #c4a77d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+        
+        .photo-frame i {
+            font-size: 60px;
+            color: #9b7a4b;
+            opacity: 0.7;
+        }
+        
+        .basic-info {
+            background: #e8d9b7;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(101, 81, 56, 0.1), 2px 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #c4a77d;
+        }
+        
+        .basic-info h3 {
+            margin-bottom: 20px;
+            color: #5d4426;
+            border-bottom: 2px solid #9b7a4b;
+            padding-bottom: 12px;
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .basic-info h3::after {
+            content: "※";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #9b7a4b;
+            background: #e8d9b7;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #c4a77d;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-item strong {
+            color: #5d4426;
+            min-width: 60px;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .info-item span {
+            color: #655138;
+            flex: 1;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .details-section {
+            flex: 1;
+            position: relative;
+        }
+        
+        .details-section h3 {
+            color: #5d4426;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #9b7a4b;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .details-section p {
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+            color: #4a3c2a;
+            text-indent: 2.2em;
+            font-size: 1.08rem;
+            position: relative;
+        }
+        
+        .tabbed-content p:first-of-type::first-letter {
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 8px;
+            margin-top: 6px;
+            color: #7a5c39;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #9b7a4b;
+            position: relative;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            background: #e8d9b7;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+            color: #5d4426;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #c4a77d;
+            border-bottom: none;
+            position: relative;
+            top: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        
+        .tab:hover {
+            background: #d8c9a7;
+        }
+        
+        .tab.active {
+            background: #5d4426;
+            color: #f8f1dc;
+            border-color: #5d4426;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: rgba(232, 217, 183, 0.3);
+            border-radius: 5px;
+            border: 1px solid #d8c9a7;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: contentFade 0.5s ease;
+        }
+        
+        @keyframes contentFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: rgba(157, 122, 75, 0.1);
+            padding: 25px;
+            border-left: 5px solid #5d4426;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #5d4426;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .highlight::before {
+            content: """;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 80px;
+            color: #9b7a4b;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .book-footer {
+            padding: 25px;
+            background: #e8d9b7;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5d4426;
+            border-top: 2px solid #c4a77d;
+            position: relative;
+        }
+        
+        .book-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #5d4426, #9b7a4b, #5d4426);
+        }
+        
+        .memorial-note {
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .memorial-note::before,
+        .memorial-note::after {
+            content: "◆";
+            color: #9b7a4b;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            position: relative;
+            top: -2px;
+        }
+        
+        .timeline {
+            margin: 25px 0;
+            padding-left: 20px;
+            border-left: 3px solid #9b7a4b;
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5d4426;
+            border: 2px solid #9b7a4b;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #5d4426;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content {
+            color: #4a3c2a;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 900px) {
+            .book-container {
+                width: 95%;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .photo-section {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .photo-frame {
+                height: 280px;
+            }
+        }
+        
+        /* 装饰元素 */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+        }
+        
+        .corner-top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-top-right {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-left: 2px solid #5d4426;
+        }
+        
+        .corner-bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid #5d4426;
+            border-right: 2px solid #5d4426;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c4a77d, transparent);
+            margin: 25px 0;
+        }
+        
+        .quote-mark {
+            font-size: 5rem;
+            color: #9b7a4b;
+            opacity: 0.2;
+            position: absolute;
+            line-height: 1;
+        }
+        
+        .quote-start {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .quote-end {
+            bottom: -40px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+        
+        .text-ornament {
+            text-align: center;
+            margin: 20px 0;
+            color: #9b7a4b;
+            letter-spacing: 10px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        
+        <div class="book-header">
+            <h1>戴安澜</h1>
+            <p>抗日英烈 · 民族英雄</p>
+            <div class="dates">未知 - 未知</div>
+        </div>
+        
+        <div class="book-content">
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <i class="fas fa-portrait"></i>
+                </div>
+                <div class="basic-info">
+                    <h3>生平概要</h3>
+                    <div class="info-item"><strong>籍贯</strong><span>安徽省无为县仁泉乡(今洪巷乡)练溪社区风和自然村人</span></div><div class="info-item"><strong>职务</strong><span>授陆军少将</span></div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab(0)">英烈简介</div>
+                    <div class="tab " onclick="switchTab(1)">生平经历</div>
+                </div>
+                
+                <div class="tab-content active tabbed-content">
+                    <p>戴安澜(1904～1942)，原名戴炳阳、字衍功、自号海鸥，汉族，安徽省无为县仁泉乡(今洪巷乡)练溪社区风和自然村人。国军名将，黄埔系骨干之一。1926年黄埔军校三期毕业。</p>
+                    <p>1942年，率第200师作为中国远征军的先头部队赴缅参战。取得同古会战(歼敌五千余，而日军兵力4倍于戴部)、收复棠吉等战功。1942年5月18日在郎科地区指挥突围战斗中负重伤，26日下午5时40分在缅北茅邦村殉国。1939年6月17日，授陆军少将。1942年10月16日，追赠陆军中将，解放后追认为革命烈士。</p>
+                    <p>戴安澜曾血战古北口，后立下台儿庄战役部分战功(火攻陶墩/智取朱庄/激战郭里集)、击败瑞阳公路日军第九师团主力(属武汉会战)、击退艾山阵地日军进攻(属徐州会战)、攻克昆仑关/击毙中村正雄少将(属昆仑关战役)等战功，因昆仑关一役获得蒋中正"当代之标准青年将领"之赞誉。是二战中第一位获得美国勋章的中国军人。</p>
+                </div>
+                
+                <div class="tab-content  tabbed-content">
+                    <p>1904年11月25日，出生在安徽省无为县仁泉乡(今洪巷乡)练溪社区风和自然村。</p>
+                    <p>1923年，考入陶行知先生创办的安徽公学高中部。</p>
+                    <p>1924年，投奔国民革命军，看到祖国处在危难之中，心中十分难过，为了表达自己镇狂飚于原野，挽巨澜于既倒，誓死振兴中华的凌云壮志，正式改名为“安澜”。</p>
+                    <p>1925年，入黄埔军校第三期学习。</p>
+                    <p>1926年，黄埔军校第三期毕业，历任国民党军队排长、连长、营长、团长。同年参加北伐。</p>
+                    <p>1933年3月，率部参加长城古北口抗战，荣获五等云麾勋章。</p>
+                    <p>1937年8月，升任第25师73旅旅长。</p>
+                    <p>1938年3月，在台儿庄战役中，戴旅火攻陶墩，智取朱庄，激战郭里集，迫使台儿庄之敌后撤，得华胄勋章(一说宝鼎勋章)1枚。</p>
+                    <p>1938年5月，在徐州会战中，曾率部在中艾山与日军激战4昼夜，因战功卓著，升任第89师副师长兼第31集团军总部干训班教育长。</p>
+                    <p>1938年8月，率部投入武汉会战，被第31集团军记大功1次。</p>
+                    <p>1939年1月5日，升任第200师少将师长，接替杜聿明，年仅35岁。该师是新建的第五军的主力师，对外号称是中国军队的第一个，唯一一个机械化师。</p>
+                    <p>1939年5月，率部参加抗击日军进犯的随(县)枣(阳)之战。</p>
+                    <p>1939年6月17日，晋升陆军少将。</p>
+                    <p>1939年9月，参加长沙保卫战。</p>
+                    <p>1939年11月，参加桂南昆仑关战役。</p>
+                    <p>1939年11月25日凌晨，由戴安澜指挥的第200师第600团，在二塘独战日军第21、42两个联队。日军在飞机掩护下猛烈进攻，600团团长邵一之、团附吴其升阵亡。鉴于战况不利，戴安澜决定黄昏后撤退至高峰隘。此次虽然未能阻止日军前进，但这是日军自钦、防登陆后遇到的最激烈抵抗，战斗进行了两天两夜。</p>
+                    <p>1939年12月1日，中国军队失守高峰隘，4日日军占领昆仑关，双方以昆仑关一线山地为界，暂时对峙 [1] 。</p>
+                    <p>1939年12月7日，蒋介石决定反攻，目标是“攻略昆仑关而后收复南宁”。</p>
+                    <p>1939年12月15日，白崇禧以桂林行营名义发出第一号反攻令:以北路军第5军主攻昆仑关。</p>
+                    <p>1939年12月16日，第5军军长杜聿明召开团长以上军事会议，布置对昆仑关之攻坚战，制定了“关门打虎”的包围全歼战术，命令以戴安澜第200师、郑洞国荣誉第1师正面主攻昆仑关。</p>
+                    <p>1939年12月18日凌晨，反攻战斗打响，戴安澜指挥第200师与荣誉第一师开始攻坚，至夜晚，荣一师攻占了昆仑关附近的几个高地，第200师攻占了653、600两个高地，并一举攻占昆仑关主阵地。</p>
+                    <p>1939年12月19日中午，日军再次出动飞机狂轰滥炸，第21旅团的第21联队，由联队长三木吉之助大佐率领，夺回昆仑关。昆仑关得而复失，蒋介石对昆仑关战役进展缓慢不满，12月21日给桂林行营及各参战部队下达命令：“前方各部队与炮兵等，如有不积极努力进攻，或不能如限期达成任务者，应即以畏敌论罪，就地处置可也。”</p>
+                    <p>1939年12月23和24日，仅第5军正面进攻的两个师，伤亡就达2千余人，日本军伤亡也在千人以上。昆仑关日军工事非常坚固，上两层下一层碉堡，构成交叉火力，中国军队攻击受阻。战斗空前惨烈。戴安澜将军亲率两个团兵力，以大刀、铲刀和血肉之躯，一路斩草开路，割破日军设下满山遍野的铁丝网，向昆仑关最后一道大门——界首阵地发起猛攻。界首高地位于昆仑关北，是日军最坚固的据点。戴安澜指挥郑庭笈团，于12月28日晚开始攻击界首高地，尽管敌机在头上扫射、轰炸，该团士气旺盛，不顾牺牲顽强进攻。中国士兵组成敢死队，以手榴弹塞进日军据点的枪眼，不怕牺牲，终于在12月29日上午攻克界首高地，郑庭笈团9个步兵连，其中7个连长伤亡，指挥官身边的司号长也中弹牺牲。</p>
+                    <p>1939年12月31日，中国反攻军队肃清了昆仑关全部残敌。打扫战场时，在中村正雄尸身上搜出了一个日记本，该旅团长在战死前写到：“帝国皇军第5师第21旅团之所以在日俄战争中有‘钢军’称号，那是因为我的顽强战胜了俄国人的顽强。但是，在昆仑关我应该承认，我遇到了一只比俄国军队更顽强的军队”。戴安澜指挥的第200师因在昆仑关战役中战功卓著，全师受国民政府集体嘉奖一次，参战人员提薪饷两级。师长戴安澜因指挥有方和重伤不下火线，荣获四级青天白日宝鼎勋章一枚，被蒋介石称赞为“当代之标准青年将领”。</p>
+                    <p>1940年1月，在坚守的战斗中，戴部确保441高地，毙敌百余人，毁敌坦克2辆、炮4门，缴获枪械百余支，击毙日军旅团长中村正雄少将，取得重大胜利。</p>
+                    <p>1940年11日，戴安澜身负重伤。国民党政府颁授四等宝鼎勋章(一说青天白日勋章)1枚嘉奖之。</p>
+                    <p>1941年12月16日，第200师开赴缅甸协同英军作战。他率领200师不惜冒孤军深入的危险，开进同古，逐次接替了英军的防务。为了掩护英军安全撤退，充分作好迎战准备，戴安澜率部日夜抢修工事，布下三道防线，阻击迟滞敌军前进。</p>
+                    <p>1942年初，应美国和英国的一再要求，中国政府组建中国远征军。</p>
+                    <p>1942年2月，参加东瓜保卫战。蒋介石单独招见了戴安澜，询问第200师能否在东瓜坚守一两周，打个胜仗?戴安澜甘立军令：“此次远征，系唐明以来扬威国外之盛举，戴某虽战至一兵一卒，也必定挫敌凶焰，固守东瓜。”戴安澜在战前宣布：“本师长立遗嘱在先：如果师长战死，以副师长代之，副师长战死，参谋长代之，团长战死，营长代之……以此类推，各级皆然。”在没有空军协同作战的情况下，同4倍于己、配备有步兵特种兵和空军的日军苦战12天，完全是以步兵对抗日军的立体进攻，掩护了英军的安全撤退，并歼敌5000余人。</p>
+                    <p>1942年2月19日拂晓，当最后一批英缅败兵涌过东瓜附近的皮尤河大桥，中国远征军第200师先遣营刚好赶到大桥北岸，与日军前锋部队相遇，军配属给200师的骑兵团装甲车也向日军发起冲击。3小时之后，先遣营向师长戴安澜发来首战告捷的捷报：“击退日军一个大队，歼灭一小队”。</p>
+                    <p>1942年3月19日，同古保卫战开始。200师全体官兵坚守阵地，勇猛还击。虽是孤军作战，后援困难，但师长戴安澜决心誓死抵御到底。他在致夫人王荷馨的信中写道：“余此次奉命固守同古，因上面大计未定，后方联络过远，敌人行动又快，现孤军奋斗，决心全部牺牲，以报国家养育。为国战死，事极光荣。”他带头立下遗嘱：只要还有一兵一卒，亦需坚守到底。如本师长战死，以副师长代之，副师长战死以参谋长代之。参谋长战死，以某某团长代之。全师各级指挥官纷纷效仿，誓与同古共存亡。敌人的猛烈进攻，造成伤亡猛增，掩体被毁。戴安澜指挥将士利用残垣断壁、炸弹坑继续抵抗。他还采取百米决斗术，等攻击的敌人到达50米处时，才从战壕里一跃而出，或用手榴弹集中投掷，或用刺刀进行肉搏。同古保卫战历时12天，200师以高昂的斗志与敌鏖战，以牺牲800人的代价，打退了日军20多次冲锋，歼灭敌军4000多人，俘敌400多人，予敌重创，打出了国威。</p>
+                    <p>1942年3月29日，戴安澜率200师趁势突围，战到次日凌晨，中国守军大部分渡过锡塘河，跳出日军包围圈 [1] 。至此，东瓜保卫战终于以中国军队主动撤退宣告结束。此役戴安澜率200师孤军奋战，毙伤日军5000余人，掩护了英军的撤退，取得了出国参战的首次胜利。东瓜保卫战，日军只获得一座空城。撤退前，戴安澜命令步兵指挥官郑庭笈对日军实施佯攻，撤退后仍留少数部队牵制日军。最后牵制日军的小部队也安全渡河，全师而归。东瓜保卫战为戴安澜在盟军中赢得声誉。美国军方认为，东瓜保卫战是“所有缅甸保卫战所坚持的最长的防卫行动，并为该师和他的指挥官赢得了巨大的荣誉”。英国的《泰晤士报》称之：“东瓜之命运如何，姑且不论。但被围守军，以寡敌众与其英勇作战之经过，实使中国军队光荣簿中增一新页。”国内的舆论也对戴安澜赞誉有加。蒋介石把此次战役称做是“中国军队的黄埔精神战胜了日军的武士道精神”，重庆的报纸称东瓜保卫战“无论在中国抗战史或世界大战史均有其不朽的价值”。</p>
+                    <p>1942年4月，缅甸战场的局势瞬息万变。由于英缅军连连丢城失地，中国远征军与英缅军间结成的中英盟军，正一步步走向失败。</p>
+                    <p>1942年4月5日上午，缅甸眉苗。时任中缅印战区总司令的蒋介石，乘飞机抵达设在这里的远征军前线指挥部，部署作战。蒋与含戴安澜在内的远征军第五军、第六军重要将领商定作战方案外，“特意召见戴安澜，一同进餐，留宿行辕，勉慰有加，甚为倚重”。</p>
+                    <p>1942年4月24日拂晓，棠吉之战爆发。负责收复棠吉的第200师将士率先向日军发起进攻。鉴于敌守军强大，戴安澜便命部队先行强攻棠吉西侧的敌警戒阵地，并一举夺下。然而，此时局部战斗的胜利，已无法遏止整个缅甸战场上中英盟军疾速溃败的车轮。日军第56军团除策应正面之敌外，继续秘密穿越缅泰边境1500公里的原始大森林，并出现在后方腊戍、密支那等城的中国守军面前。戴安澜在收复棠吉的战斗中亲临前线指挥，攻克棠吉，不仅使中国远征军以极大的鼓舞，而且也使东线战局的转危为安有了希望 [1] 。戴安澜的名字再次出现在中国、美国和英国的各家报纸上。毛泽东在挽戴安澜的诗中，也盛赞了这一战斗：“浴血东瓜守，驱倭棠吉归。”</p>
+                    <p>1942年5月初，中英盟军全面溃败。</p>
+                    <p>1942年5月10日，远征军大部队退至胡康河谷，受到日军第56师团阻击。在进行地面攻击的同时，大批日机还屡屡向路面俯冲而来，对着人群密集扫射。于是，大军不战自乱，争相逃入山林。负责在温佐一带掩护撤退的戴安澜第200师，一时与军部失去了联系。</p>
+                    <p>在后有追兵、前路不通的情形下，戴安澜决定带部队进入缅甸中北部山区打游击，并寻隙退回国内。18日，第200师兵分两路，横穿细抹公路。前卫部队突然遭到大股日军伏击，意欲逃跑的缅甸向导被士兵抓了回来。向导坚决拒绝为中国军队带路，戴安澜气极，不停用马鞭猛击自己的马靴，随后命令部队立即分散突围。副师长郑庭笈劝阻：“白天突围目标太大，是否改到晚上?”戴悲怆不已，“关公走麦城，也不过如此。缅甸非久留之地，今天只能不是鱼死，就是网破!”</p>
+                    <p>迎着日军用机关枪、步枪和炮火交叉组织的密集火网，数千名中国士兵端着刺刀冲了上去。敌人以逸待劳，据险伏击，200师伤亡惨重。激战中，一梭机枪子弹射中了戴安澜胸腹部，身后将士赶紧将其救起。师长受重伤，剩余官兵便轮流用担架抬着他，一边与日军周旋，一边艰难奔波在缅北的高山峡谷和原始密林之中。</p>
+                    <p>1942年5月26日，第200师残部行至缅甸北部的茅邦的克钦山寨。此地离国境不过三四十里地，可戴安澜已经心力交瘁，几次昏厥。他已经感到生时有限，于是吩咐卫士整理衣冠。1942年5月26日下午5时，戴安澜伤重去世，享年38岁。官兵按照戴安澜的遗愿，将他的遗体轮流抬回国内。</p>
+                    <p>戴安澜在写给妻子王荷馨的遗书，说：“现在孤军奋斗，决以全部牺牲，以报国家养育!为国战死，事极光荣。”</p>
+                    <p>1942年7月31日，在广西全州，上万人为壮烈殉国的抗日英雄戴安澜举行隆重的安葬悼念仪式。中国共产党高度颂扬戴安澜将军的英雄气概和壮烈事迹。</p>
+                    <p>1942年10月16日，国民党政府追赠戴安澜为陆军中将，并批准戴安澜的英名入祀南京忠烈祠。29日，美国国会授权罗斯福总统追授戴安澜一枚懋绩勋章(Legion of Merit，即功绩勋章又称军功勋章，戴将军获得之为军官级)。美国政府为表彰他在第二次世界大战中作出的巨大贡献，1942年10月29日向其颁授懋绩勋章一枚，戴安澜将军成为第二次世界大战反法西斯斗争中第一位获得美国勋章的中国军人。</p>
+                    <p>1943年4月1日，蒋介石委托李济深主持，为戴安澜在广西全州湘山寺前举行有1万多人参加的国葬。国共两党领袖均亲撰挽词。</p>
+                    <p>1943年的秋天，戴安澜的灵柩由广西全州迁葬于安徽芜湖小赭山 [2] 故里。</p>
+                    <p>1956年9月21日，被中央人民政府内务部追认为革命烈士。10月3日，毛泽东主席向戴安澜的遗属颁发了《革命牺牲军人家属光荣纪念证》。</p>
+                    <p>2009年9月10日，在“100位为新中国成立作出突出贡献的英雄模范人物和100位新中国成立以来感动中国人物”评选活动中，戴安澜被评为“100位为新中国成立作出突出贡献的英雄模范人物”。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-footer">
+            <p class="memorial-note">缅怀英烈 · 铭记历史 · 珍爱和平</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(index) {
+            // 隐藏所有标签内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // 取消所有标签的激活状态
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // 激活选中的标签和内容
+            tabContents[index].classList.add('active');
+            tabs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>
